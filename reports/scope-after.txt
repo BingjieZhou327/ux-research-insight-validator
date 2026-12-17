@@ -1,0 +1,23 @@
+test_duplicate_source (test_citation_checker.CitationTests.test_duplicate_source) ... ok
+test_empty (test_citation_checker.CitationTests.test_empty) ... ok
+test_exact (test_citation_checker.CitationTests.test_exact) ... ok
+test_generated_unknown_source (test_citation_checker.CitationTests.test_generated_unknown_source) ... ok
+test_generated_valid (test_citation_checker.CitationTests.test_generated_valid) ... ok
+test_generated_wrong_quote (test_citation_checker.CitationTests.test_generated_wrong_quote) ... ok
+test_generated_wrong_source (test_citation_checker.CitationTests.test_generated_wrong_source) ... ok
+test_not_found (test_citation_checker.CitationTests.test_not_found) ... ok
+test_whitespace (test_citation_checker.CitationTests.test_whitespace) ... ok
+test_wrong_participant (test_citation_checker.CitationTests.test_wrong_participant) ... ok
+test_empty_index_is_rejected (test_scope_probe.ScopeTests.test_empty_index_is_rejected) ... ok
+test_every_participant_triggers_review (test_scope_probe.ScopeTests.test_every_participant_triggers_review) ... ok
+test_full_coverage_does_not_establish_agreement (test_scope_probe.ScopeTests.test_full_coverage_does_not_establish_agreement) ... ok
+test_invalid_citations_do_not_count (test_scope_probe.ScopeTests.test_invalid_citations_do_not_count) ... ok
+test_no_citations_requires_review (test_scope_probe.ScopeTests.test_no_citations_requires_review) ... ok
+test_non_universal_openings (test_scope_probe.ScopeTests.test_non_universal_openings) ... ok
+test_repetition_does_not_add_speakers (test_scope_probe.ScopeTests.test_repetition_does_not_add_speakers) ... ok
+test_same_quote_different_scope (test_scope_probe.ScopeTests.test_same_quote_different_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+OK

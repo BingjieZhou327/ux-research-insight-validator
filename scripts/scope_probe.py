@@ -1,4 +1,4 @@
-"""Compare two claims with identical citations on the synthetic Tonightly pilot."""
+"""Compare claim wording with a fixed citation on the synthetic Tonightly pilot."""
 
 import hashlib
 import json
@@ -15,7 +15,7 @@ COMMAND = "python3 -m scripts.scope_probe"
 
 
 def check_scope(index, finding, citations):
-    """Flag incomplete citation coverage for an explicit 'All participants' claim."""
+    """Check coverage for claims beginning with All participants or Every participant."""
     participants = {row["participant_id"] for row in index.values()}
     if not participants:
         raise ValueError("Cannot assess coverage without participants")
@@ -29,7 +29,9 @@ def check_scope(index, finding, citations):
         if result["status"] == "exact_match":
             cited.add(speaker)
 
-    universal = re.match(r"^all\s+participants\b", finding.strip(), re.IGNORECASE)
+    universal = re.match(
+        r"^(?:all\s+participants|every\s+participant)\b", finding.strip(), re.IGNORECASE
+    )
     missing = sorted(participants - cited)
     if not universal:
         scope = "rule_not_triggered"
@@ -57,6 +59,7 @@ def main():
     findings = [
         "P01 explicitly requested personalized event recommendations.",
         "All participants explicitly requested personalized event recommendations.",
+        "Every participant explicitly requested personalized event recommendations.",
     ]
     results = [check_scope(index, finding, citations) for finding in findings]
     now = datetime.now(timezone.utc)
