@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Tonightly · UX Research Insight Validator</title>
+<style>
+:root {
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #172e36;
+  background: #f2f5f5;
+  --teal: #096860;
+  --grey: #506569;
+  --rule: #dbe4e4;
+  --amber: #89410c;
+}
+* {box-sizing:border-box}
+body,h1,h2,p,blockquote {margin:0}
+header {background:#fff;border-bottom:1px solid var(--rule)}
+main,.top {width:min(1120px,92%);margin:auto}
+.top,.row,.segments,.facts {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top,.row {justify-content:space-between}
+.top {padding:17px 0;font-weight:650}
+.top span {display:flex;align-items:center}
+.top span::before {content:"“";margin-right:10px;background:var(--teal);color:white;font:bold 30px/36px Georgia;text-align:center;border-radius:7px;width:27px;height:27px}
+a {color:var(--teal);font-size:.9rem;text-underline-offset:4px}
+.title {padding:26px 0 20px}
+h1 {font-size:2.1rem;letter-spacing:-.04em}
+h2 {font-size:1.17rem;letter-spacing:-.02em}
+.subtle,footer {color:var(--grey);font-size:.9rem}
+.segments {background:#e4ebeb;padding:4px;border-radius:10px;gap:2px}
+button {background:transparent;color:#3e565c;border:0;padding:7px 13px;font:inherit;font-size:.9rem;font-weight:600;border-radius:7px;cursor:pointer}
+button:hover {background:white;color:var(--teal)}
+button[aria-pressed=true] {background:var(--teal);color:white}
+button:focus-visible {outline:3px solid #bb741c;outline-offset:2px}
+section {background:#fff;padding:22px 24px;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.finding {background:#143d42;color:#fff;border:0}
+.eyebrow {text-transform:uppercase;font-size:.74rem;letter-spacing:.09em;font-weight:700;color:var(--grey)}
+.finding .eyebrow {color:#a7dcd2}
+#claim {max-width:900px;font-size:1.36rem;line-height:1.4;margin:8px 0 14px;overflow-wrap:anywhere}
+.facts {border-top:1px solid #ffffff35;padding-top:13px;gap:0;color:#d9edeb;font-size:.95rem}
+.facts span:not(:last-child) {margin-right:24px}
+#scope {color:#ffe0ac}
+.grid {display:grid;grid-template-columns:1.38fr 1fr;gap:16px;margin-top:16px}
+#speakers {margin:15px 0;display:flex}
+#speakers button {flex:1;padding-inline:8px}
+#speakers .gap::after {content:"";display:inline-block;background:#f6ab42;width:7px;height:7px;border-radius:50%;margin-left:6px}
+#theme {font-weight:600;color:var(--grey)}
+#status {font-size:.84rem;font-weight:650}
+.issue {color:var(--amber)}
+.good {color:var(--teal)}
+.passage {margin-top:15px}
+blockquote {margin-top:4px;line-height:1.55;overflow-wrap:anywhere}
+.original {background:#f3f7f7;padding:14px 16px;border-radius:8px}
+mark {background:#ffe2ac;color:#63340c;padding:1px 0}
+mark.retained {background:#c3efe4;color:#174f47}
+#features {margin:10px 0 17px}
+.feature {font-size:.93rem;padding:9px 0;border-bottom:1px solid var(--rule)}
+.feature b {font-size:.85rem}
+.prompt {padding:14px 16px;background:#f3f7f7;border-radius:9px;margin-top:10px}
+.prompt.warning {background:#fff5e6}
+.prompt p + p {margin-top:5px}
+footer {padding:18px 0 28px}
+@media(max-width:850px) {.grid{grid-template-columns:1fr}.title{padding:18px 0}section{padding:17px}#claim{font-size:1.15rem}}
+@media(max-width:490px) {body{font-size:14px}.segments{width:100%}.segments button{flex:1;padding:7px 5px;font-size:.8rem}.facts{gap:7px}.top{font-size:.87rem}#speakers button{padding-inline:2px}}
+</style>
+</head>
+<body>
+<header><div class="top"><span>UX Research Insight Validator</span><a href="{{AUDIT_FILE}}">View audit JSON</a></div></header>
+<main>
+  <div class="row title">
+    <div><h1>Tonightly</h1><p class="subtle" id="question"></p></div>
+    <div class="segments" role="group" aria-label="Summary draft" id="drafts"></div>
+  </div>
+  <section class="finding" aria-live="polite">
+    <p class="eyebrow">Draft finding</p>
+    <p id="claim"></p>
+    <div class="facts"><span id="counts"></span><span id="views"></span><span id="scope"></span></div>
+  </section>
+  <div class="grid">
+    <section>
+      <h2>Interview evidence</h2>
+      <div class="segments" role="group" aria-label="Interview participant" id="speakers"></div>
+      <div aria-live="polite">
+        <div class="row"><span id="theme"></span><span id="status"></span></div>
+        <div id="passages"></div>
+      </div>
+    </section>
+    <section>
+      <div class="row"><h2>Design review</h2><div class="segments" role="group" aria-label="Design proposal" id="designs"></div></div>
+      <div id="features"></div>
+      <div id="risks" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer>Synthetic interviews · AI-proposed themes and design assumptions. Check the meaning of each quote by hand. Actual user impact is unmeasured.</footer>
+</main>
+<script id="audit" type="application/json">{{AUDIT_DATA}}</script>
+<script>
+"use strict";
+const audit = JSON.parse(document.getElementById("audit").textContent);
+const byId = id => document.getElementById(id);
+const label = key => key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, " ");
+let draftId = audit.drafts.clipped ? "clipped" : Object.keys(audit.drafts)[0];
+let designId = Object.keys(audit.proposals)[0];
+const initial = audit.drafts[draftId];
+let participant = initial.views.find(view => !view.excerpt_found)?.participant_id || initial.participants[0];
+
+function add(parent, tag, text, style = "") {
+  const node = document.createElement(tag);
+  node.className = style;
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function buttons(id, values, choose) {
+  for (const value of values) {
+    const button = add(byId(id), "button", label(value));
+    button.value = value;
+    button.onclick = () => {
+      choose(value);
+      display();
+    };
+  }
+}
+
+function select(id, value) {
+  for (const button of byId(id).children) {
+    button.setAttribute("aria-pressed", button.value === value);
+  }
+}
+
+function evidence(draft) {
+  const gaps = draft.views.filter(view => !view.excerpt_found);
+  for (const button of byId("speakers").children) {
+    const missing = gaps.some(view => view.participant_id === button.value);
+    button.classList.toggle("gap", missing);
+    button.title = missing ? "Key excerpt missing from the citations" : "";
+  }
+  const gap = gaps.find(view => view.participant_id === participant);
+  const citations = draft.citation_checks.map(check => check.citation)
+    .filter(citation => citation.participant_id === participant);
+  const status = byId("status");
+  status.className = gap || !citations.length ? "issue" : "good";
+  status.textContent = citations.length ? "Exact source match" : "No citation from this speaker";
+  if (gap && citations.length) status.textContent = "Exact match · Key excerpt missing";
+  const sources = Object.entries(audit.sources).filter(([, row]) => row.participant_id === participant);
+  const themes = audit.anchors.filter(item => item.participant_id === participant).map(item => label(item.topic));
+  byId("theme").textContent = [...new Set(themes)].join(" · ");
+  const panel = byId("passages");
+  panel.textContent = "";
+  const quotes = add(panel, "div", "", "passage");
+  add(quotes, "p", "Cited in the draft", "eyebrow");
+  if (!citations.length) add(quotes, "blockquote", "No excerpt supplied.");
+  for (const citation of citations) add(quotes, "blockquote", citation.quote);
+  for (const [id, row] of sources) {
+    const original = add(panel, "div", "", "passage original");
+    add(original, "p", "Original response · " + id, "eyebrow");
+    const anchor = audit.anchors.find(item => item.source_id === id);
+    const start = anchor ? row.text.indexOf(anchor.quote) : -1;
+    const quote = add(original, "blockquote", "");
+    if (start < 0) {
+      quote.textContent = row.text;
+    } else {
+      quote.append(row.text.slice(0, start));
+      const retained = citations.some(item => item.source_id === id && item.quote.includes(anchor.quote));
+      add(quote, "mark", anchor.quote, retained ? "retained" : "");
+      quote.append(row.text.slice(start + anchor.quote.length));
+    }
+  }
+}
+
+function designReview() {
+  const result = audit.comparisons.find(row => row.proposal === designId && row.draft === draftId);
+  const features = byId("features");
+  const risks = byId("risks");
+  features.textContent = "";
+  risks.textContent = "";
+  for (const {rule} of Object.values(audit.topics)) {
+    const missing = result.missing_features.includes(rule.feature);
+    const unknown = result.unspecified_features.includes(rule.feature);
+    const feature = add(features, "div", "", "row feature");
+    add(feature, "span", label(rule.feature));
+    const state = unknown ? "Unspecified" : missing ? "Missing" : "Included";
+    add(feature, "b", state, missing || unknown ? "issue" : "good");
+    if (missing || unknown) {
+      const prompt = add(risks, "div", "", "prompt warning");
+      add(prompt, "p", (unknown ? "Clarify " : "Possible impact · ") + label(rule.feature), "eyebrow");
+      add(prompt, "p", unknown ? "Confirm the feature with the design team." : rule.hypothesis);
+      add(prompt, "p", "Usability task", "eyebrow");
+      add(prompt, "p", rule.usability_task);
+    }
+  }
+  if (!risks.children.length) {
+    const prompt = add(risks, "div", "", "prompt");
+    add(prompt, "p", "Next check", "eyebrow");
+    add(prompt, "p", "The proposal lists every reviewed feature. Test whether people can find and use them in the prototype.");
+  }
+}
+
+function display() {
+  const draft = audit.drafts[draftId];
+  select("drafts", draftId);
+  select("speakers", participant);
+  select("designs", designId);
+  byId("claim").textContent = draft.finding;
+  byId("counts").textContent = draft.verified_speakers.length + "/" + draft.participants.length + " speakers cited";
+  const linked = draft.views.filter(view => view.excerpt_found).length;
+  byId("views").textContent = linked + "/" + draft.views.length + " single-speaker excerpts retained";
+  const scope = byId("scope");
+  scope.textContent = "";
+  if (draft.scope === "review_missing_citations") {
+    scope.textContent = "Universal claim · Missing " + draft.without_verified_citation.join(", ");
+  } else if (draft.scope === "all_cited_review_meaning") {
+    scope.textContent = "Universal claim · Check agreement";
+  }
+  evidence(draft);
+  designReview();
+}
+
+byId("question").textContent = "Synthetic pilot · " + audit.question;
+buttons("drafts", Object.keys(audit.drafts), value => draftId = value);
+buttons("speakers", initial.participants, value => participant = value);
+buttons("designs", Object.keys(audit.proposals), value => designId = value);
+display();
+</script>
+</body>
+</html>

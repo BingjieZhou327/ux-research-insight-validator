@@ -1,0 +1,54 @@
+# Reviewing a Tonightly finding
+
+Use the report before turning a claim about event discovery into a feature
+recommendation. It shows who was quoted and lets you compare a draft with
+the full answer and a proposed design.
+
+## Run it
+
+Use Python 3.10+ from the repository root. The code and tests use the
+standard library and work offline. Use a browser with JavaScript for the
+interactive page. Keep private interviews out of this synthetic pilot.
+
+| Command | What to look for |
+| --- | --- |
+| `git status --short --branch` | Check which files changed before running. Stop if real interviews or credentials are present. |
+| `python3 -m unittest discover -s tests -v` | Check that the integration tests run and the suite ends in OK. Resolve any failure before proceeding. |
+| `python3 -m scripts.validate` | Read the terminal summary and open the local HTML path printed beside Review. |
+| `python3 -m scripts.validate --open` | Use this form on a desktop to generate and open the review in one step. |
+
+Each review writes a timestamped JSON audit under `reports/` and appends
+the command and output to `RUN_LOG.md`. A successful run writes a matching
+HTML file. A rejected input produces a stopped audit without a new page.
+The page embeds the original responses. Check the contents before sharing.
+
+## Try one comparison
+
+1. In **Clipped**, select **P04** and **A**. Read the highlighted condition at the end of the original response. The shortened quote matches the source, but it loses the condition.
+2. Select **Restored**. The speaker count stays fixed while one more selected passage is present. Proposal A still omits privacy controls.
+3. Select **B**. The proposal now lists those controls. Ask someone to find and use them in a prototype before claiming they work.
+
+## What the evidence supports
+
+The checker verifies the source ID, speaker and contiguous wording after
+whitespace and outer quotation mark normalization. It counts cited speakers
+and checks for passages selected from themes assigned to a single speaker.
+It reads feature flags from the supplied design proposals.
+
+People must judge whether the selected themes are fair, whether a summary
+preserves meaning and whether an actual product is usable. A flagged omission
+can also occur when a draft paraphrases an idea accurately. The pilot has no
+formal accuracy score.
+
+## Failure modes and recovery
+
+| Failure mode | What you may see | What to do |
+| --- | --- | --- |
+| Drift | The draft or rules changed since the audit. | Run again and compare the new input hashes before using the counts. |
+| Contract-violation | A real quote has the wrong speaker or source. The review stops. | Check the original turn, repair the attribution and rerun. |
+| Scope blind spot | A claim such as “Everyone agreed” triggers no warning. | Check broad claims manually. The rule only catches opening “All participants” or “Every participant”. |
+| Truncated condition | Every speaker is cited but the excerpt loses a qualification. | Read the complete response and restore the qualifier if relevant. |
+| Unspecified feature | A missing or null flag appears as Unspecified. | Ask the designer for evidence before classifying the feature. |
+| Stale page | A stopped run leaves an earlier HTML file in the reports folder. | Use the paths printed by the current run. A failed run has no new page. |
+
+For reproducible checks and stop conditions, see [the operating instructions](AGENTS.md).

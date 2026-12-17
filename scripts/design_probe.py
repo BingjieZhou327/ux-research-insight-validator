@@ -33,6 +33,11 @@ def review_proposal(features, rules):
 def compare_designs(data, examples, plan):
     # Recheck original quotes on every run. A previous report can be stale.
     pilot = viewpoint_probe.run_pilot(data, examples)
+    return compare_reviewed(build_index(data), pilot, plan)
+
+
+def compare_reviewed(index, pilot, plan):
+    """Compare proposals using the verified excerpts from this run."""
     if any(plan[key] != pilot[key] for key in ("dataset_id", "question_id")):
         raise ValueError("Design plan and interview scope differ")
     by_id = {case["id"]: case for case in pilot["cases"]}
@@ -47,7 +52,6 @@ def compare_designs(data, examples, plan):
     if not checks or {check["topic"] for check in checks} != set(rules):
         raise ValueError("Review the design rules against the current single-speaker topics")
 
-    index = build_index(data)
     topics = {}
     for check in checks:
         topic = check["topic"]

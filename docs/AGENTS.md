@@ -1,0 +1,91 @@
+# Tonightly pilot review instructions
+
+## 1. Executive summary
+
+Check the supplied summary drafts against the fictional Tonightly interviews.
+Report source matches, missing citations, retained passages and proposal gaps
+separately. Leave interpretation and approval to a human researcher.
+
+## 2. Required reads
+
+Read these in order from the repository root.
+
+1. Read `README.md` for scope and `docs/review.card.md` for limits.
+2. Inspect `data/development/transcripts.json` for the synthetic marker, dataset ID, question and speakers.
+3. Compare `data/development/viewpoints.json` to the turns. Treat the summaries and selected passages as proposed examples.
+4. Read `data/development/designs.json` for assumptions, rules and tasks.
+5. Check `FRICTIONAL.md` for prior failures and `RUN_LOG.md` for the last command. Use a fresh run for new conclusions.
+
+## 3. Phase gates
+
+| Gate | Continue when | On failure |
+| --- | --- | --- |
+| Inputs | Only the fictional development files are in use and contain no sensitive material. | Stop before running. Isolate private material and ask the maintainer to review the files. |
+| Regression | The full test command exits zero and discovers the integration tests. | Preserve the failure output without sensitive content. Fix the failing check before review. |
+| Evidence | Each submitted citation matches its source, speaker and wording. Topic and design inputs agree. | Inspect the stopped audit. Correct the original mismatch and rerun. Never silently drop a citation. |
+| Output | The current JSON and HTML share one timestamp and the audit records the command and input hashes. | Withhold the handoff. Check paths, write access and the template, then rerun. |
+| Interpretation | A reviewer can follow each reported observation to the same run and its source. | Flag unresolved meaning or usability for a human. Do not claim that the result was verified by a person. |
+
+## 4. Primary stored tools
+
+Use `scripts/validate.py` as the entry point. It uses `citation_checker.py`
+and the scope, viewpoint and design probes under `scripts/`. The recorder in
+`scripts/pilot.py` writes the audit, HTML report and run log. Use the existing
+code for counts. Do not generate counts by reading prose.
+
+## 5. Workflow
+
+Run each command from the project root. Inspect the result before continuing.
+
+```sh
+git status --short --branch
+python3 -m unittest discover -s tests -v
+python3 -m scripts.validate
+```
+
+Read the exact audit printed by the final command. Open the matching local
+HTML page if a browser is available. Compare Clipped to Restored for P04
+with A fixed, then compare A to B with Restored fixed. Check Universal
+independently for missing speakers. Do not load the evaluation labels.
+
+## 6. Output contract
+
+On success, return the audit and review paths, dataset and question IDs,
+draft ID, cited speaker count and denominator, retained excerpt count and
+denominator, missing speaker IDs for a triggered scope warning, and the
+selected proposal's missing and unspecified features. Cite the matching
+source IDs. Label impacts as hypotheses and keep `human_review_required`.
+
+On a stopped run, give only the failure stage, audit path if available and
+next corrective action. Do not present an earlier report as current.
+
+## 7. Verification checks
+
+- Match the command and UTC time to `RUN_LOG.md`. Check each hash in `sha256` against that run's files.
+- Recount distinct IDs in `drafts[case].verified_speakers` against `participants`. Count true `excerpt_found` values against all entries in `views`.
+- Trace the P04 condition to `D-P04-Q1`. Check the citation text itself before interpreting the summary.
+- Match the selected draft and proposal in `comparisons`. Confirm that a missing or null feature stays unspecified.
+- Preserve `semantic_verdict = not_evaluated`. Passing tests do not measure real user impact.
+
+## 8. Logging rules
+
+Keep the recorder's actual command, output and audit path intact. If an
+operator needs to record a failed preflight or missing artifact, append this
+template to `RUN_LOG.md` using observed values. Redact private text and keys.
+Document changes and the reason for each correction in `FRICTIONAL.md`.
+
+```text
+## <UTC time> — <stage>
+Command or manual check: <actual action>
+Observed result: <exit status or precise reason for stopping>
+Evidence: <relative path or unavailable>
+Next action: <correction or open question for reviewer>
+```
+
+## 9. Stop conditions
+
+Stop on private or unexpected inputs, exposure of evaluation labels, failed
+tests, a nonzero run, inconsistent records, missing outputs or changed inputs
+since the audit. Never sign an attestation, claim measured impact or invent
+a semantic verdict. Keep this file and the human card in the same commit
+when changing their shared workflow.

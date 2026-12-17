@@ -84,18 +84,22 @@ def review_citations(index, groups, citations):
     }
 
 
+def question_index(data, question_id):
+    sources = {
+        turn["source_id"]
+        for participant in data["participants"]
+        for turn in participant["turns"]
+        if turn["question_id"] == question_id
+    }
+    return {sid: row for sid, row in build_index(data).items() if sid in sources}
+
+
 def run_pilot(data, examples):
     if data["dataset_id"] != examples["dataset_id"]:
         raise ValueError("Example and transcript datasets differ")
     if not examples.get("drafts"):
         raise ValueError("Supply at least one draft")
-    sources = {
-        turn["source_id"]
-        for participant in data["participants"]
-        for turn in participant["turns"]
-        if turn["question_id"] == examples["question_id"]
-    }
-    index = {sid: row for sid, row in build_index(data).items() if sid in sources}
+    index = question_index(data, examples["question_id"])
     groups = group_views(index, examples["anchors"])
     cases = []
     seen = set()

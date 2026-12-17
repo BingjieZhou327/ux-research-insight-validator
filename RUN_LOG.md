@@ -63,3 +63,20 @@ Usability task: Before using recommendations, change which personal data the app
 Human review required. Actual user impact is unmeasured.
 Audit: reports/design-20261217T161528665603Z.json
 ```
+
+## 2026-12-17T16:30:06.458111+00:00 — Integrated Tonightly pilot review
+
+Command: `python3 -m scripts.validate --open`
+
+```text
+Tonightly | Synthetic development data | Human review required
+selective  | speakers 2/5 | excerpts 0/3 | rule_not_triggered
+universal  | speakers 1/5 | excerpts 0/3 | review_missing_citations
+clipped    | speakers 5/5 | excerpts 2/3 | rule_not_triggered
+restored   | speakers 5/5 | excerpts 3/3 | rule_not_triggered
+Design A | missing: privacy_controls | unknown: -
+Design B | missing: - | unknown: -
+Check meaning against the interviews. Design impacts are hypotheses.
+Review: reports/review-20261217T163006458111Z.html
+Audit: reports/review-20261217T163006458111Z.json
+```

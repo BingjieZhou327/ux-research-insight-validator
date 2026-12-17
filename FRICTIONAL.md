@@ -103,3 +103,25 @@ ChatGPT proposed the fictional options, review rules and usability tasks
 and helped implement and test the comparison. A reviewer needs to check the
 rules against the original answers. Whether participants can actually use
 the controls requires a prototype and a usability test.
+
+## 2026-12-17 — Reading a claim, its citations and a design together
+
+### Friction
+Separate probe outputs made it easy to lose track of which draft the design
+review used. Both versions of P04's quote matched the source, so counting
+speakers alone hid the missing condition.
+
+### Decision and evidence
+The integrated review uses one set of interview records for all four checks.
+It keeps citation counts, excerpt counts and design gaps separate. Switch
+from Clipped to Restored while keeping proposal A selected. The passage
+changes and the feature gap remains. The JSON linked in the page records
+the inputs, their hashes and the comparisons for that run.
+
+### Break attempt and limits
+The integration test changes the speaker on an otherwise correct quote in
+a temporary copy. The expected result is a stopped audit and no HTML review.
+Run `python3 -m unittest discover -s tests -v` to repeat it. ChatGPT helped
+implement the page, the tests and both guides and checked them on a project
+copy. Local review runs are recorded separately in `RUN_LOG.md`. The draft
+themes and the proposed design impacts still need human review.

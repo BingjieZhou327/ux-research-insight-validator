@@ -44,6 +44,13 @@
       ]
     },
     {
+      "id": "universal",
+      "summary": "All participants explicitly requested personalized event recommendations.",
+      "citations": [
+        {"participant_id": "P01", "source_id": "D-P01-Q1", "quote": "I want personalized event recommendations."}
+      ]
+    },
+    {
       "id": "clipped",
       "summary": "Two participants saw benefits. One preferred browsing, one would consider recommendations and one prioritized price.",
       "citations": [

@@ -19,10 +19,15 @@ def load_pilot():
     return data
 
 
-def record_run(name, command, title, files, audit, lines):
+def record_run(name, command, title, files, audit, lines, *, render_html=None):
     now = datetime.now(timezone.utc)
     report = ROOT / "reports" / f"{name}-{now:%Y%m%dT%H%M%S%fZ}.json"
     paths = [DATA, Path(citation_checker.__file__), Path(__file__), *files]
+    if audit.get("status") == "stopped":
+        audit["missing_files"] = [
+            str(path.resolve().relative_to(ROOT)) for path in paths if not path.is_file()
+        ]
+        paths = [path for path in paths if path.is_file()]
     audit = {
         **audit,
         "time_utc": now.isoformat(),
@@ -32,12 +37,27 @@ def record_run(name, command, title, files, audit, lines):
             for path in paths
         },
     }
-    report.parent.mkdir(exist_ok=True)
-    with report.open("x", encoding="utf-8") as output:
-        json.dump(audit, output, indent=2, ensure_ascii=False)
-        output.write("\n")
+    artifacts = {report: json.dumps(audit, indent=2, ensure_ascii=False) + "\n"}
+    if render_html:
+        page = report.with_suffix(".html")
+        artifacts[page] = render_html(audit, report.name)
+        lines = [*lines, f"Review: {page.relative_to(ROOT)}"]
     text = "\n".join([*lines, f"Audit: {report.relative_to(ROOT)}"])
-    with (ROOT / "RUN_LOG.md").open("a", encoding="utf-8") as log:
-        log.write(f"\n## {now.isoformat()} — {title}\n\n")
-        log.write(f"Command: `{command}`\n\n```text\n{text}\n```\n")
+    report.parent.mkdir(exist_ok=True)
+    created = []
+    try:
+        for path, contents in artifacts.items():
+            with path.open("x", encoding="utf-8") as output:
+                created.append(path)
+                output.write(contents)
+        with (ROOT / "RUN_LOG.md").open("a", encoding="utf-8") as log:
+            log.write(
+                f"\n## {now.isoformat()} — {title}\n\n"
+                f"Command: `{command}`\n\n```text\n{text}\n```\n"
+            )
+    except OSError:
+        for path in created:
+            path.unlink(missing_ok=True)
+        raise
     print(text)
+    return report
