@@ -213,3 +213,17 @@ ChatGPT assisted with the protocol, code and offline test doubles. Break
 tests remove the last answer, duplicate a source ID and change a saved
 prediction. A complete response can still contain a mistaken judgment.
 Only the live pair and offline score audits can establish observed counts.
+
+## 2026-12-17 — How much did the reference decision matter?
+
+The first live comparison singled out T05 as the only verdict gain.
+Its reference verdict had changed before inference. Both methods matched
+the quotation status, so the observed gap cannot be credited to finding
+the right speaker alone. The direct method did not return an explanation.
+
+After seeing this result, a separate offline analysis was added with
+ChatGPT assistance. It replays the existing pair against the original
+draft and checks agreement on unchanged verdicts. These checks explore
+sensitivity to a judgment call. They leave the frozen primary score,
+model replies, prompts and original comparison plan untouched. They
+supply no independent replication or evidence of general superiority.

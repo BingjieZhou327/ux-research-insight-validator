@@ -216,3 +216,20 @@ verdict_losses: none
 One paired run. Review mismatches and evidence by hand.
 Audit: reports/score-20261217T215239062610Z.json
 ```
+
+## 2026-12-17T21:59:44.256292+00:00 — Post-hoc reference sensitivity
+
+Command: `python3 -m scripts.review_pair --open`
+
+```text
+Offline replay matches the saved score | no new model calls
+T05 | draft contradicted -> frozen insufficient_evidence
+  direct | contradicted | wrong_participant
+  validator | insufficient_evidence | wrong_participant
+frozen_v2 | direct 11/12 | validator 12/12
+original_draft | direct 12/12 | validator 11/12
+unchanged_verdicts | direct 11/11 | validator 11/11
+Frozen v2 is primary. The other two rows are post-hoc checks only.
+Review: reports/sensitivity-20261217T215944256292Z.html
+Audit: reports/sensitivity-20261217T215944256292Z.json
+```

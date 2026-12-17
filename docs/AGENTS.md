@@ -130,3 +130,9 @@ replacing the path with the printed audit. Compare both verdict counts,
 the quoted subset and the gains and losses to the per-case flags. If
 model identity is uncertain, disclose that limitation. Keep failed
 attempts and do not pass a partial pair to the scorer.
+
+For post-run sensitivity only, use `python3 -m scripts.review_pair`
+with the actual live pair and score paths in reports/paired-terminal.txt.
+Stop if the paths are ambiguous or replay disagrees with the recorded
+score. Keep the v2 result primary. Never replace the original run or
+interpret the draft scores as a separate model experiment.

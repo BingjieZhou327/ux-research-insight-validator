@@ -154,3 +154,14 @@ Use the exact printed pair audit path with
 The scoreboard and per-case flags go to a separate score audit. Save
 RUN_LOG.md and actual run reports. Stop if either call failed. Diagnose
 the failure before a new attempt. Never replace prior attempts.
+
+## Inspect the first pair offline
+
+Keep the original live prediction and score terminal lines together in
+`reports/paired-terminal.txt` with exactly one pair and one score audit
+path. Run `python3 -m scripts.review_pair --open` to replay the saved
+results and open an English HTML report. Omit `--open` on a headless
+machine. This command makes no model calls. The original v2 result
+remains primary. Two exploratory checks reuse the predictions with
+the original draft and on cases whose verdict label stayed the same.
+Keep the linked JSON audits alongside the page for source inspection.

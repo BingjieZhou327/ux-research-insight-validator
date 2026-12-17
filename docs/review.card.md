@@ -93,3 +93,10 @@ pair path with `python3 -m scripts.score_pair reports/pair-TIMESTAMP.json`.
 Check the denominators and inspect both gains and losses. A missing
 relation stops scoring. Model drift limits interpretation to counts.
 Preserve failure logs and avoid resampling to improve a score.
+
+For a side-by-side audit, run `python3 -m scripts.review_pair --open`
+offline. Inspect the changed reference cases, both speakers' original
+words and the two saved verdicts. A changed ordering under another
+reference would show sensitivity to that decision. These additional
+calculations reuse the first pair. Keep the original score and note
+any disagreement. A replay failure requires checking the source audits.
