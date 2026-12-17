@@ -167,3 +167,23 @@ CLI responses. The optional live command records its own outcome in RUN_LOG.md.
 A preview, test double or failed call provides no evidence of live model
 performance. Both evidence scopes use the same predictions. The formal
 review records and evaluation set are unchanged.
+
+## 2026-12-17 — Separate what a person said from what they wanted
+
+The first live development attempt stopped when the CLI was unavailable.
+After installation and school sign-in, the live batch completed. Compare
+the semantic audits in RUN_LOG.md. The same response was aggregated twice,
+so changing the evidence included in the summary cannot measure accuracy gain.
+
+The student flagged two draft cases. A misattributed quotation could make
+a researcher believe that the speaker opposed a preference they actually
+expressed. A second case exposed a different ambiguity. A researcher may
+find the words verbatim and still find no evidence for a further inference
+in any of the speaker's answers.
+
+The follow-up form displayed AI suggestions. The student proposed separate
+citation and claim judgments. ChatGPT prepared the accompanying rationale,
+source relationships and checks. The candidate keeps the original draft
+and the revision side by side. A file digest identifies the private record
+used to prepare it. It cannot establish independent review or correctness.
+This step does not freeze the benchmark or run the model on it.

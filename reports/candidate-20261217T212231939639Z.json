@@ -1,0 +1,27 @@
+{
+  "status": "candidate_checked",
+  "counts": {
+    "participants": 5,
+    "answers": 15,
+    "cases": 12,
+    "retained": 10,
+    "proposed": 2
+  },
+  "candidate_sha256": "f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066",
+  "files": {
+    "inputs/test_cases.json": "6dc176d9c533edb0e887a76e923f97f0e9df48fb20a3d0793e6e3ed1adfec078",
+    "inputs/transcripts.json": "9db5e619c9b2a89f108ecbc15a24c9dd6bbe9426a5b4cd2f40085e3f416be56c",
+    "reference/ground_truth.json": "e6d2546ed1b0cffd5a7bd83f4ec9cc689b1278b400ec3e786cce73a0e7d55cb5",
+    "reference/revisions.json": "29f14920aa3f13254af45512dfcba4427c6d9170072dc289d241d117e9a1ef5b",
+    "README.md": "60c12b94ddcb6956c0aeb0a780362ee861ff5e57f4b2a2e1fb4814666ab16aa3"
+  },
+  "model_called": false,
+  "scored": false,
+  "time_utc": "2026-12-17T21:22:31.939639+00:00",
+  "command": "python3 -m scripts.check_review",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/check_review.py": "1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea"
+  }
+}

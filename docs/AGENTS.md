@@ -106,3 +106,8 @@ tests, a nonzero run, inconsistent records, missing outputs or changed inputs
 since the audit. Never sign an attestation, claim measured impact or invent
 a semantic verdict. Keep this file and the human card in the same commit
 when changing their shared workflow.
+
+For the separate offline reference check, run `python3 -m scripts.check_review`.
+Use the version digest and counts only. Stop if it fails, a private export
+is tracked or a reference appears in model inputs. This check authorizes
+no freeze, evaluation or attestation.

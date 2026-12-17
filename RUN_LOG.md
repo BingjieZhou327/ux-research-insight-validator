@@ -129,3 +129,16 @@ conflict: insufficient -> mixed | 3/3 checked
 Same model judgments, two evidence scopes. No accuracy score.
 Audit: reports/semantic-20261217T211315638492Z.json
 ```
+
+## 2026-12-17T21:22:31.939639+00:00 — Reference candidate check
+
+Command: `python3 -m scripts.check_review`
+
+```text
+Candidate v2 | hashes and links checked
+Synthetic data: 5 participants | 15 answers | 12 cases
+Review: 10 retained | 2 proposed revisions
+Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066
+No freeze, model call, score or attestation.
+Audit: reports/candidate-20261217T212231939639Z.json
+```

@@ -69,3 +69,10 @@ formal accuracy score.
 | Stale page | A stopped run leaves an earlier HTML file in the reports folder. | Use the paths printed by the current run. A failed run has no new page. |
 
 For reproducible checks and stop conditions, see [the operating instructions](AGENTS.md).
+
+## Check a reference candidate
+
+Run `python3 -m scripts.check_review` offline. Compare the digest and counts
+in the terminal with the candidate audit. Stop on a mismatch, tracked
+personal exports or reference leakage into model inputs. The check does
+not approve the labels, freeze them, evaluate a model or sign an attestation.

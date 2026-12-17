@@ -8,3 +8,4 @@ venv/
 data/private/
 *.key
 *.pem
+tonightly-review-*.json

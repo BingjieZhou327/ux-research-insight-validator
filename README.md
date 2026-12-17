@@ -101,3 +101,12 @@ To reproduce the design check, compare the `clipped` and `restored` rows for the
 `check_citation` searches answers for the exact contiguous quote after normalizing layout whitespace and outer quotation marks. It preserves punctuation and case, and distinguishes `exact_match`, `wrong_participant` and `not_found`. Invalid IDs and empty quotes are input errors. An empty citation list gives zero cited speakers. `check_generated_evidence` checks the source ID, participant ID and quote together. A person must still decide whether a passage supports the finding.
 
 Keep reference labels separate from the validator. Do not tune on evaluation examples or use their labels as model input.
+
+## Inspect the proposed evaluation reference offline
+
+Run `python3 -m scripts.check_review` in a Git checkout. This administrative
+check validates the candidate inputs, source IDs and revision coverage.
+It saves a dated audit and prints the version digest. See
+[the review protocol](data/evaluation/README.md) before any evaluation.
+Only the synthetic examples are public. Keep personal review exports
+out of Git. Do not give the reference directory or review history to a model.
