@@ -1,0 +1,211 @@
+{
+  "cases": 12,
+  "quoted": 4,
+  "summary": {
+    "direct": {
+      "verdict": 11,
+      "quote": 4,
+      "both": 11,
+      "mixed": 0
+    },
+    "validator": {
+      "verdict": 12,
+      "quote": 4,
+      "both": 12,
+      "mixed": 0
+    }
+  },
+  "per_case": {
+    "direct": {
+      "T01": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T02": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T03": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T04": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T05": {
+        "verdict_match": false,
+        "citation_match": true,
+        "both_match": false,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T06": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T07": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T08": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T09": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T10": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T11": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T12": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      }
+    },
+    "validator": {
+      "T01": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T02": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T03": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T04": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T05": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T06": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T07": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T08": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      },
+      "T09": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T10": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T11": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": false,
+        "needs_review": false
+      },
+      "T12": {
+        "verdict_match": true,
+        "citation_match": true,
+        "both_match": true,
+        "has_quote": true,
+        "needs_review": false
+      }
+    }
+  },
+  "verdict_gains": [
+    "T05"
+  ],
+  "verdict_losses": [],
+  "status": "scored",
+  "pair_file": "pair-20261217T215239014048Z.json",
+  "pair_sha256": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+  "same_single_model_reported": true,
+  "merged_labels_sha256": "98a5ea1d38cbfb9432a0b1c92bd258e3c885384409f0bb598372e015d8a6944a",
+  "time_utc": "2026-12-17T21:52:39.062610+00:00",
+  "command": "python3 -m scripts.score_pair reports/pair-20261217T215239014048Z.json",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "scripts/check_review.py": "1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea",
+    "reports/pair-20261217T215239014048Z.json": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451"
+  }
+}

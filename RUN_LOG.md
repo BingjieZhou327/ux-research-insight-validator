@@ -166,3 +166,53 @@ Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b0
 No model call, score or attestation.
 Audit: reports/version-20261217T214713733680Z.json
 ```
+
+## 2026-12-17T21:52:19.609904+00:00 — Reference version control
+
+Command: `python3 -m scripts.reference_version --verify`
+
+```text
+Reference v2 | verified | 12 cases
+10 retained | 2 revisions
+Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066
+No model call, score or attestation.
+Audit: reports/version-20261217T215219609904Z.json
+```
+
+## 2026-12-17T21:52:19.726275+00:00 — Synthetic paired comparison
+
+Command: `python3 -m scripts.paired_eval`
+
+```text
+PASS | tracked file checks and frozen input hashes
+Synthetic inputs | 12 cases | 15 answers | 180 required validator relations
+Preview only. No model call or predictions.
+Audit: reports/pair-20261217T215219726275Z.json
+```
+
+## 2026-12-17T21:52:39.014048+00:00 — Synthetic paired comparison
+
+Command: `python3 -m scripts.paired_eval --live`
+
+```text
+PASS | tracked file checks and frozen input hashes
+Synthetic inputs | 12 cases | 15 answers | 180 required validator relations
+direct | 12/12 cases | claude-sonnet-5-5
+validator | 12/12 cases | claude-sonnet-5-5
+Pair complete. Score separately from this audit.
+Audit: reports/pair-20261217T215239014048Z.json
+```
+
+## 2026-12-17T21:52:39.062610+00:00 — Offline paired scoring
+
+Command: `python3 -m scripts.score_pair reports/pair-20261217T215239014048Z.json`
+
+```text
+Frozen v2 | synthetic reference agreement | no new model call
+direct | verdict 11/12 | quoted 4/4 | both 11/12 | mixed 0
+validator | verdict 12/12 | quoted 4/4 | both 12/12 | mixed 0
+verdict_gains: T05
+verdict_losses: none
+One paired run. Review mismatches and evidence by hand.
+Audit: reports/score-20261217T215239062610Z.json
+```
