@@ -17,10 +17,12 @@ interactive page. Keep private interviews out of this synthetic pilot.
 | `python3 -m scripts.validate` | Read the terminal summary and open the local HTML path printed beside Review. |
 | `python3 -m scripts.validate --open` | Use this form on a desktop to generate and open the review in one step. |
 | `python3 -m scripts.validate --full-scan` | Compare complete fictional interviews with a fixed quote and different surrounding evidence. The program processes every answer before generating the report. Append `--open` to open it automatically. |
+| `python3 -m scripts.semantic_probe` | Preview the synthetic batch offline in a Git checkout. Inspect the prompt in the JSON. |
+| `python3 -m scripts.semantic_probe --live` | With Claude Code signed into the school account and an internet connection, send one batch of synthetic text. This uses account quota. |
 
 Each review writes a timestamped JSON audit under `reports/` and appends
-the command and output to `RUN_LOG.md`. A successful run writes a matching
-HTML file. A rejected input produces a stopped audit without a new page.
+the command and output to `RUN_LOG.md`. The desktop reviews produce HTML. The semantic comparison prints a table
+and saves JSON only. A rejected input produces a stopped audit without a new page.
 The page embeds the original responses. Check the contents before sharing.
 
 ## Try one comparison
@@ -33,6 +35,13 @@ The reminder example uses AI-authored relations for every answer. The
 program counts processed answers and combines these supplied relations.
 If the same person supplies opposing evidence elsewhere, the report
 shows both source IDs. The coverage count says nothing about accuracy.
+
+## Check the live comparison
+
+Read the model text in the semantic audit. Match each neutral token to the
+interview number and source ID in the source map. Both columns use those
+same predictions. Inspect the original answers if adding a second turn
+changes a decision. A model can assign the wrong meaning to an exact quote.
 
 ## What the evidence supports
 
@@ -51,6 +60,7 @@ formal accuracy score.
 | Failure mode | What you may see | What to do |
 | --- | --- | --- |
 | Incomplete transcript | The reminder run stops without a new page. | Check the named scenario and answer. Restore the reviewed records and run again. An incomplete scan cannot justify an evidence judgment. |
+| Model output error | Missing IDs, extra rows or invalid relations stop the batch. | Check the stop reason. Keep that run separate and do not silently use the demo labels. |
 | Drift | The draft or rules changed since the audit. | Run again and compare the new input hashes before using the counts. |
 | Contract-violation | A real quote has the wrong speaker or source. The review stops. | Check the original turn, repair the attribution and rerun. |
 | Scope blind spot | A claim such as “Everyone agreed” triggers no warning. | Check broad claims manually. The rule only catches opening “All participants” or “Every participant”. |

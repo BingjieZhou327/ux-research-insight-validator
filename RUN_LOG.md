@@ -94,3 +94,23 @@ conflict | 3/3 checked | mixed
 Review: reports/coverage-20261217T210409274042Z.html
 Audit: reports/coverage-20261217T210409274042Z.json
 ```
+
+## 2026-12-17T21:09:52.686621+00:00 — Synthetic evidence relation check
+
+Command: `python3 -m scripts.semantic_probe`
+
+```text
+Development only | 4 scenarios | 9 answer occurrences
+Prompt prepared locally. No model called or predictions issued.
+Audit: reports/semantic-20261217T210952686621Z.json
+```
+
+## 2026-12-17T21:09:52.732230+00:00 — Synthetic evidence relation check
+
+Command: `python3 -m scripts.semantic_probe --live`
+
+```text
+STOP: Claude CLI not found in Terminal. Check the Claude Code installation.
+No findings issued. No fallback labels used.
+Audit: reports/semantic-20261217T210952732230Z.json
+```

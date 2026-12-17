@@ -37,6 +37,44 @@ A missing, invalid or unprocessed answer stops the report. Check the audit
 for the affected scenario and answer. Only a complete run can report
 insufficient evidence. See the regression tests in `tests/test_full_scan.py`.
 
+## Optional live comparison on the reminder examples
+
+Run the offline preview first in a Git checkout with Git installed.
+
+```sh
+python3 -m scripts.semantic_probe
+```
+
+Inspect the printed audit. The prompt contains just the speaker, claim and
+groups of answer texts with neutral IDs. Each group is a different fictional
+interview. Repeated turns count as occurrences. Scenario names, example
+annotations, reference files and reviewer notes are excluded. Preview mode
+does not produce predictions. The existing test suite runs offline.
+
+To make a single live batch request, sign in to Claude Code with the school
+account on your own computer. This command sends only the development prompt
+and synthetic examples through the CLI and uses account quota. It requires
+the Claude CLI on PATH, network access and a signed-in account. No API key is
+required. The command runs outside the repository with built-in tools and
+configured MCP servers disabled. Managed service settings can still apply.
+
+```sh
+python3 -m scripts.semantic_probe --live
+```
+
+The audit under `reports/semantic-*.json` records the exact application
+prompts, flags, turn map, any model names returned by the CLI and the
+successful model response text. It omits the session envelope and account
+information. A malformed reply stops the comparison. Only a fingerprint of
+that reply is kept if the text is available.
+
+For each case, compare the model's relation for the cited answer alone with
+the aggregation of its relations for all answers. Both columns reuse one
+batch in which the model saw the full texts. This comparison isolates the
+aggregation rule. It cannot measure the effect of hiding context from the
+model. Repeated examples, a common claim and synthetic wording also limit
+generalization. Check source IDs and meanings by hand before using a result.
+
 ## How to check the results
 
 Compare the **Clipped** and **Restored** drafts for P04. A baseline that only counts cited speakers gives 5/5 for both. The excerpt check gives 2/3 and 3/3 because only the latter quote retains the privacy condition from `D-P04-Q1`. Hold the draft fixed and switch A to B to see which proposal lists privacy controls. In **Universal**, P01 is the only cited speaker. The four others need citations before a reviewer can check whether everyone agreed.

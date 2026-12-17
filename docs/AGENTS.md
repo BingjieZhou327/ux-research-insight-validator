@@ -56,6 +56,15 @@ unreadable or missing an annotation. Withhold the entire report on failure.
 Report support and counterevidence together when both occur. Describe the
 relations as supplied example inputs. Do not generalize to semantic accuracy.
 
+For a model comparison use `python3 -m scripts.semantic_probe` locally.
+Inspect the preview first. Stop if the model prompt contains labels, scenario
+names, private data or formal references. Only on an authorized development
+run with school login, run `python3 -m scripts.semantic_probe --live` once.
+Use the semantic audit and terminal output. Reject missing, extra or duplicate
+row IDs and unrecognized relations. Never substitute an example's annotation.
+Keep both columns labeled as aggregations of the same model response.
+Record mismatches for human review. Do not report a formal accuracy score.
+
 ## 6. Output contract
 
 On success, return the audit and review paths, dataset and question IDs,

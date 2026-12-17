@@ -148,3 +148,22 @@ ChatGPT helped implement and test the change using independent fictional
 reminder scenarios. Their meaning labels were supplied in advance. A full
 pass cannot establish those labels are correct or detect interviews never
 supplied. The formal benchmark and its review decisions remain separate.
+
+## 2026-12-17 — Separate reading a turn from aggregating its label
+
+The complete-scan demo deliberately uses supplied relations. It can show
+that a last answer changes a decision, but it cannot establish that a
+model would identify that answer. Sending the whole example file would
+reveal both its labels and descriptive scenario names.
+
+The new probe extracts only the claim, participant and answer texts. It
+assigns a distinct token to each occurrence because different fictional
+interviews reuse source IDs. The offline tests change the hidden annotations,
+remove a prediction, inject a duplicate and return the same relation for
+every row. The model route must never fill a gap from an expected label.
+
+ChatGPT helped implement the probe and test the interface with simulated
+CLI responses. The optional live command records its own outcome in RUN_LOG.md.
+A preview, test double or failed call provides no evidence of live model
+performance. Both evidence scopes use the same predictions. The formal
+review records and evaluation set are unchanged.
