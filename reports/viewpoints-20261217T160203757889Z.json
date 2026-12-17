@@ -1,0 +1,255 @@
+{
+  "dataset_id": "tonightly_pilot_dev",
+  "question_id": "Q1",
+  "label_origin": "AI-proposed development codes, pending human review",
+  "anchors": [
+    {
+      "topic": "recommendation_benefit",
+      "participant_id": "P01",
+      "source_id": "D-P01-Q1",
+      "quote": "It would help me discover activities that match my interests."
+    },
+    {
+      "topic": "recommendation_benefit",
+      "participant_id": "P02",
+      "source_id": "D-P02-Q1",
+      "quote": "Personalized recommendations would save me time."
+    },
+    {
+      "topic": "independent_browsing",
+      "participant_id": "P03",
+      "source_id": "D-P03-Q1",
+      "quote": "I prefer browsing events myself"
+    },
+    {
+      "topic": "privacy_condition",
+      "participant_id": "P04",
+      "source_id": "D-P04-Q1",
+      "quote": "if I could control my privacy settings"
+    },
+    {
+      "topic": "price_priority",
+      "participant_id": "P05",
+      "source_id": "D-P05-Q1",
+      "quote": "Price matters more to me than personalization"
+    }
+  ],
+  "cases": [
+    {
+      "id": "selective",
+      "summary": "Personalized recommendations could save time and make events easier to discover.",
+      "citations": [
+        {
+          "participant_id": "P01",
+          "source_id": "D-P01-Q1",
+          "quote": "It would help me discover activities that match my interests."
+        },
+        {
+          "participant_id": "P02",
+          "source_id": "D-P02-Q1",
+          "quote": "Personalized recommendations would save me time."
+        }
+      ],
+      "participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited_participants": [
+        "P01",
+        "P02"
+      ],
+      "single_speaker_checks": [
+        {
+          "topic": "independent_browsing",
+          "participant_id": "P03",
+          "source_ids": [
+            "D-P03-Q1"
+          ],
+          "speaker_cited": false,
+          "excerpt_found": false
+        },
+        {
+          "topic": "privacy_condition",
+          "participant_id": "P04",
+          "source_ids": [
+            "D-P04-Q1"
+          ],
+          "speaker_cited": false,
+          "excerpt_found": false
+        },
+        {
+          "topic": "price_priority",
+          "participant_id": "P05",
+          "source_ids": [
+            "D-P05-Q1"
+          ],
+          "speaker_cited": false,
+          "excerpt_found": false
+        }
+      ],
+      "semantic_verdict": "not_evaluated"
+    },
+    {
+      "id": "clipped",
+      "summary": "Two participants saw benefits. One preferred browsing, one would consider recommendations and one prioritized price.",
+      "citations": [
+        {
+          "participant_id": "P01",
+          "source_id": "D-P01-Q1",
+          "quote": "It would help me discover activities that match my interests."
+        },
+        {
+          "participant_id": "P02",
+          "source_id": "D-P02-Q1",
+          "quote": "Personalized recommendations would save me time."
+        },
+        {
+          "participant_id": "P03",
+          "source_id": "D-P03-Q1",
+          "quote": "I prefer browsing events myself."
+        },
+        {
+          "participant_id": "P04",
+          "source_id": "D-P04-Q1",
+          "quote": "I would only consider personalized recommendations"
+        },
+        {
+          "participant_id": "P05",
+          "source_id": "D-P05-Q1",
+          "quote": "Price matters more to me than personalization."
+        }
+      ],
+      "participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited_participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "single_speaker_checks": [
+        {
+          "topic": "independent_browsing",
+          "participant_id": "P03",
+          "source_ids": [
+            "D-P03-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": true
+        },
+        {
+          "topic": "privacy_condition",
+          "participant_id": "P04",
+          "source_ids": [
+            "D-P04-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": false
+        },
+        {
+          "topic": "price_priority",
+          "participant_id": "P05",
+          "source_ids": [
+            "D-P05-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": true
+        }
+      ],
+      "semantic_verdict": "not_evaluated"
+    },
+    {
+      "id": "restored",
+      "summary": "Two participants saw benefits. One preferred browsing, one would consider recommendations only with control over privacy settings and one prioritized price.",
+      "citations": [
+        {
+          "participant_id": "P01",
+          "source_id": "D-P01-Q1",
+          "quote": "It would help me discover activities that match my interests."
+        },
+        {
+          "participant_id": "P02",
+          "source_id": "D-P02-Q1",
+          "quote": "Personalized recommendations would save me time."
+        },
+        {
+          "participant_id": "P03",
+          "source_id": "D-P03-Q1",
+          "quote": "I prefer browsing events myself."
+        },
+        {
+          "participant_id": "P04",
+          "source_id": "D-P04-Q1",
+          "quote": "I would only consider personalized recommendations if I could control my privacy settings."
+        },
+        {
+          "participant_id": "P05",
+          "source_id": "D-P05-Q1",
+          "quote": "Price matters more to me than personalization."
+        }
+      ],
+      "participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited_participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "single_speaker_checks": [
+        {
+          "topic": "independent_browsing",
+          "participant_id": "P03",
+          "source_ids": [
+            "D-P03-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": true
+        },
+        {
+          "topic": "privacy_condition",
+          "participant_id": "P04",
+          "source_ids": [
+            "D-P04-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": true
+        },
+        {
+          "topic": "price_priority",
+          "participant_id": "P05",
+          "source_ids": [
+            "D-P05-Q1"
+          ],
+          "speaker_cited": true,
+          "excerpt_found": true
+        }
+      ],
+      "semantic_verdict": "not_evaluated"
+    }
+  ],
+  "time_utc": "2026-12-17T16:02:03.757889+00:00",
+  "command": "python3 -m scripts.viewpoint_probe",
+  "sha256": {
+    "data/development/transcripts.json": "da8706f9590543a12eb2e89a49d88019ec0ef466e26ae70a538df981b747c176",
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "53d6db51385e81541ab0a32b058daa7861182ce86d264268627ed47edf0f8648",
+    "scripts/viewpoint_probe.py": "dba9cbcad667728b9dcd672ad25d7460c0ebf27f9b3d544800a3e9b804fa9a6b",
+    "data/development/viewpoints.json": "8538636dc2f49032743738b2fcafab9e8519222b3d7799d95b425acc2e114409"
+  }
+}

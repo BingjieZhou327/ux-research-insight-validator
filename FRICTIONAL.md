@@ -57,3 +57,27 @@ audit linked from `RUN_LOG.md`.
 The rule checks whose words are cited. A participant may be quoted while
 disagreeing with the finding. A reviewer still needs to read the answers.
 Other phrasings and claims about subgroups need separate review.
+
+## 2026-12-17 — A speaker can be cited while a condition disappears
+
+### Question and experiment
+Can a quote still match its source after a condition is cut away? In the
+synthetic Q1 pilot, the clipped draft ends P04's quote at "personalized
+recommendations". The restored draft includes "if I could control my privacy
+settings". Compare both drafts with the same speaker count, then check
+whether each linked excerpt retains the words selected for its theme.
+
+### Decision and provenance
+For this pilot, the review list covers topics assigned to exactly one
+distinct speaker within Q1. Repeating a quote cannot add a speaker.
+ChatGPT proposed the topic codes, selected the excerpts and helped create
+the three synthetic drafts, implementation and tests. These codes still
+need human review. The pilot measures citation coverage under those codes.
+
+### Evidence and limitations
+Run `python3 -m scripts.viewpoint_probe`. The audit linked from `RUN_LOG.md`
+records the excerpts, draft citations, source IDs and file hashes.
+`python3 -m unittest discover -s tests -v` includes a deliberately reversed
+summary with intact citations. The check leaves its meaning unevaluated.
+A paraphrase may preserve a point even when the exact excerpt is missing.
+The reviewer should read the summary alongside the original response.
