@@ -110,3 +110,24 @@ It saves a dated audit and prints the version digest. See
 [the review protocol](data/evaluation/README.md) before any evaluation.
 Only the synthetic examples are public. Keep personal review exports
 out of Git. Do not give the reference directory or review history to a model.
+
+## Reference version control
+
+Run `python3 -m scripts.reference_version --preview` to rebuild the reviewed
+rows in memory and check both digests. The preview writes only the audit
+and run log. Keep the version open until the student approves it.
+
+After that decision, the maintainer can run
+`python3 -m scripts.reference_version --freeze APPROVED_CANDIDATE_SHA256`,
+substituting the exact approved digest. This adds a reproducible manifest at
+`data/evaluation/frozen-v2.json`. Commit the manifest with the actual run
+log and audit. The candidate README and original reference files describe
+the earlier proposal and stay byte-for-byte unchanged. The manifest and
+corresponding Git commit identify the scoring version.
+
+Use `python3 -m scripts.reference_version --verify` to verify that version.
+The offline scorer must use the rows returned by `reference_version.verify()`.
+Only the scorer reads the assembled labels. The model must never receive
+the manifest, reference files, judgments, review notes or audit logs.
+Any changed decision requires a new version. These digests check integrity.
+They cannot prove correctness, independent review or human authorship.

@@ -111,3 +111,9 @@ For the separate offline reference check, run `python3 -m scripts.check_review`.
 Use the version digest and counts only. Stop if it fails, a private export
 is tracked or a reference appears in model inputs. This check authorizes
 no freeze, evaluation or attestation.
+
+Reference version control is a separate administrative task. Use
+`python3 -m scripts.reference_version --preview` before a decision and
+`python3 -m scripts.reference_version --verify` to check an existing lock.
+Leave the freeze decision to the student. Stop on missing approval or
+digest mismatch. Never send the scoring rows, manifest or audits to a model.

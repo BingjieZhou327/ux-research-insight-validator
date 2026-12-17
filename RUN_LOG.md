@@ -142,3 +142,27 @@ Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b0
 No freeze, model call, score or attestation.
 Audit: reports/candidate-20261217T212231939639Z.json
 ```
+
+## 2026-12-17T21:47:13.699824+00:00 — Reference version control
+
+Command: `python3 -m scripts.reference_version --freeze f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066`
+
+```text
+Reference v2 | frozen | 12 cases
+10 retained | 2 revisions
+Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066
+No model call, score or attestation.
+Audit: reports/version-20261217T214713699824Z.json
+```
+
+## 2026-12-17T21:47:13.733680+00:00 — Reference version control
+
+Command: `python3 -m scripts.reference_version --verify`
+
+```text
+Reference v2 | verified | 12 cases
+10 retained | 2 revisions
+Candidate SHA256: f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066
+No model call, score or attestation.
+Audit: reports/version-20261217T214713733680Z.json
+```

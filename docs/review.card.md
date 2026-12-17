@@ -76,3 +76,9 @@ Run `python3 -m scripts.check_review` offline. Compare the digest and counts
 in the terminal with the candidate audit. Stop on a mismatch, tracked
 personal exports or reference leakage into model inputs. The check does
 not approve the labels, freeze them, evaluate a model or sign an attestation.
+
+Run `python3 -m scripts.reference_version --preview` to inspect the candidate
+digest. Use the README's freeze command only after the student approves
+that exact version. Then run `python3 -m scripts.reference_version --verify`.
+Stop on any mismatch and preserve the original files. This step does not
+measure model performance or sign the data attestation.

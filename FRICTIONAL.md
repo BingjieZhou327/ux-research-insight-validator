@@ -187,3 +187,15 @@ source relationships and checks. The candidate keeps the original draft
 and the revision side by side. A file digest identifies the private record
 used to prepare it. It cannot establish independent review or correctness.
 This step does not freeze the benchmark or run the model on it.
+
+## 2026-12-17 — Keep a scoring version separate from the proposal
+
+A file check can pass even when a future scorer accidentally reads only
+the old draft. The proposed safeguard checks both the source files and the
+assembled rows. The scoring entry point also requires the matching version
+manifest. The original draft and revision history stay intact.
+
+ChatGPT helped write the version checks and disposable-directory tests.
+They try changing a source, substituting a lock and supplying a different
+digest. These are integrity checks. A student decision and the matching
+run log are needed to document which version was selected.
