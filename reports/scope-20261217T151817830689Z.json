@@ -1,0 +1,88 @@
+{
+  "time_utc": "2026-12-17T15:18:17.830689+00:00",
+  "command": "python3 -m scripts.scope_probe",
+  "dataset_id": "tonightly_pilot_dev",
+  "sha256": {
+    "data/development/transcripts.json": "da8706f9590543a12eb2e89a49d88019ec0ef466e26ae70a538df981b747c176",
+    "scripts/scope_probe.py": "2f2f4080910ee4b38113d28ad6f3facfb84f3b0726a8091e08edf3c03646fc0a",
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267"
+  },
+  "cases": [
+    {
+      "finding": "P01 explicitly requested personalized event recommendations.",
+      "citation_checks": [
+        {
+          "citation": {
+            "participant_id": "P01",
+            "quote": "I want personalized event recommendations."
+          },
+          "result": {
+            "status": "exact_match",
+            "matching_source_ids": [
+              "D-P01-Q1"
+            ],
+            "claimed_participant_matches": [
+              "D-P01-Q1"
+            ]
+          }
+        }
+      ],
+      "participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "verified_speakers": [
+        "P01"
+      ],
+      "without_verified_citation": [
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "scope": "rule_not_triggered",
+      "semantic_verdict": "not_evaluated"
+    },
+    {
+      "finding": "All participants explicitly requested personalized event recommendations.",
+      "citation_checks": [
+        {
+          "citation": {
+            "participant_id": "P01",
+            "quote": "I want personalized event recommendations."
+          },
+          "result": {
+            "status": "exact_match",
+            "matching_source_ids": [
+              "D-P01-Q1"
+            ],
+            "claimed_participant_matches": [
+              "D-P01-Q1"
+            ]
+          }
+        }
+      ],
+      "participants": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "verified_speakers": [
+        "P01"
+      ],
+      "without_verified_citation": [
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "scope": "review_missing_citations",
+      "semantic_verdict": "not_evaluated"
+    }
+  ]
+}
