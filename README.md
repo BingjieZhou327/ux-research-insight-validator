@@ -15,6 +15,28 @@ python3 -m scripts.validate
 
 Open the printed `Review` path in a browser with JavaScript enabled. On a desktop, `python3 -m scripts.validate --open` runs the same review and opens it for you. Each run writes a timestamped JSON audit under `reports/` and appends the command and output to `RUN_LOG.md`. Successful runs also save a matching HTML page. The page includes the full synthetic responses. Keep private data out of these inputs.
 
+## Check a complete interview in one run
+
+```sh
+python3 -m scripts.validate --full-scan
+```
+
+Open the printed HTML review or append `--open` on a desktop. This separate
+development example compares the same quote in four fictional interviews.
+All four are processed before the page opens. The tabs switch between
+finished examples. The original pilot command still works unchanged.
+
+In `data/development/reminder_examples.json`, each scenario has its own
+turns and a roster of annotations bound to the original text. Check the
+`expected_ids`, `checked_ids`, `supporting_ids` and `counter_ids` in that
+scenario in the JSON audit. Matching IDs measure processing coverage.
+The relation assigned to each answer is an AI-authored fixture. This run
+does not infer meaning from arbitrary uploaded interviews or measure accuracy.
+
+A missing, invalid or unprocessed answer stops the report. Check the audit
+for the affected scenario and answer. Only a complete run can report
+insufficient evidence. See the regression tests in `tests/test_full_scan.py`.
+
 ## How to check the results
 
 Compare the **Clipped** and **Restored** drafts for P04. A baseline that only counts cited speakers gives 5/5 for both. The excerpt check gives 2/3 and 3/3 because only the latter quote retains the privacy condition from `D-P04-Q1`. Hold the draft fixed and switch A to B to see which proposal lists privacy controls. In **Universal**, P01 is the only cited speaker. The four others need citations before a reviewer can check whether everyone agreed.

@@ -92,7 +92,12 @@ def summary(audit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--open", action="store_true", help="Open the local review in a browser")
+    parser.add_argument("--full-scan", action="store_true",
+                        help="Check all turns in the synthetic reminder scenarios")
     args = parser.parse_args()
+    if args.full_scan:
+        from scripts.full_scan import run
+        return run(args.open)
     command = "python3 -m scripts.validate" + (" --open" if args.open else "")
     title = "Integrated Tonightly pilot review"
     step = "load synthetic pilot"

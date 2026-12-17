@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "participant_id": "S01",
+  "claim": "S01 希望在活动前一天收到短信提醒。",
+  "dataset_id": "tonightly_reminder_demo",
+  "relation_origin": "AI-authored development examples. Relations are supplied inputs, not automatic language judgments.",
+  "scenarios": [
+    {
+      "status": "insufficient",
+      "expected_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "checked_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "relations": {
+        "D-S01-01": "context",
+        "D-S01-02": "context"
+      },
+      "supporting_ids": [],
+      "counter_ids": [],
+      "id": "no_support",
+      "title": "缺少依据",
+      "turns": [
+        {
+          "id": "D-S01-01",
+          "pid": "S01",
+          "raw": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。",
+          "kind": "context"
+        },
+        {
+          "id": "D-S01-02",
+          "pid": "S01",
+          "raw": "I usually look up the venue before I leave home.",
+          "cn": "我一般会在出门前查一下活动地点。",
+          "kind": "context"
+        }
+      ],
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "citation_check": {
+        "valid": true,
+        "reason": "exact_source_match"
+      }
+    },
+    {
+      "status": "supported",
+      "expected_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "checked_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "relations": {
+        "D-S01-01": "context",
+        "D-S01-02": "support"
+      },
+      "supporting_ids": [
+        "D-S01-02"
+      ],
+      "counter_ids": [],
+      "id": "elsewhere",
+      "title": "别处有依据",
+      "turns": [
+        {
+          "id": "D-S01-01",
+          "pid": "S01",
+          "raw": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。",
+          "kind": "context"
+        },
+        {
+          "id": "D-S01-02",
+          "pid": "S01",
+          "raw": "Please text me the day before the event.",
+          "cn": "请在活动前一天给我发短信。",
+          "kind": "support"
+        }
+      ],
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "citation_check": {
+        "valid": true,
+        "reason": "exact_source_match"
+      }
+    },
+    {
+      "status": "contradicted",
+      "expected_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "checked_ids": [
+        "D-S01-01",
+        "D-S01-02"
+      ],
+      "relations": {
+        "D-S01-01": "context",
+        "D-S01-02": "counter"
+      },
+      "supporting_ids": [],
+      "counter_ids": [
+        "D-S01-02"
+      ],
+      "id": "opposed",
+      "title": "明确反证",
+      "turns": [
+        {
+          "id": "D-S01-01",
+          "pid": "S01",
+          "raw": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。",
+          "kind": "context"
+        },
+        {
+          "id": "D-S01-02",
+          "pid": "S01",
+          "raw": "I don't want any text reminders for this event. Email is fine.",
+          "cn": "这场活动我不想收任何短信提醒，发邮件可以。",
+          "kind": "counter"
+        }
+      ],
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "citation_check": {
+        "valid": true,
+        "reason": "exact_source_match"
+      }
+    },
+    {
+      "status": "mixed",
+      "expected_ids": [
+        "D-S01-01",
+        "D-S01-02",
+        "D-S01-03"
+      ],
+      "checked_ids": [
+        "D-S01-01",
+        "D-S01-02",
+        "D-S01-03"
+      ],
+      "relations": {
+        "D-S01-01": "context",
+        "D-S01-02": "support",
+        "D-S01-03": "counter"
+      },
+      "supporting_ids": [
+        "D-S01-02"
+      ],
+      "counter_ids": [
+        "D-S01-03"
+      ],
+      "id": "conflict",
+      "title": "正反并存",
+      "turns": [
+        {
+          "id": "D-S01-01",
+          "pid": "S01",
+          "raw": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。",
+          "kind": "context"
+        },
+        {
+          "id": "D-S01-02",
+          "pid": "S01",
+          "raw": "Please text me the day before the event.",
+          "cn": "请在活动前一天给我发短信。",
+          "kind": "support"
+        },
+        {
+          "id": "D-S01-03",
+          "pid": "S01",
+          "raw": "I don't want any text reminders for this event. Email is fine.",
+          "cn": "这场活动我不想收任何短信提醒，发邮件可以。",
+          "kind": "counter"
+        }
+      ],
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "citation_check": {
+        "valid": true,
+        "reason": "exact_source_match"
+      }
+    }
+  ],
+  "time_utc": "2026-12-17T21:04:09.274042+00:00",
+  "command": "python3 -m scripts.validate --full-scan --open",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/full_scan.py": "0d2136afd57e81ad68f4d16cf17eece4111b80158f06ceba5d18c58eb2ab2a80",
+    "scripts/validate.py": "e50efe17c715b3982dac98794074a01ad94d406fd903b3c96230c770d13615bf",
+    "scripts/full_scan.html": "3358d9c980e964c81e3aaab499ade4b42741205dcfae5b6fcae22d58b7ed0eca",
+    "data/development/reminder_examples.json": "faf205944d0cc68a6f517dc495cfef7d66f345a4aa313daf9bba38c514a59e6a"
+  }
+}

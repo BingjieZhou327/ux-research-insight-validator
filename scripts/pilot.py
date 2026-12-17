@@ -19,23 +19,32 @@ def load_pilot():
     return data
 
 
-def record_run(name, command, title, files, audit, lines, *, render_html=None):
+def record_run(name, command, title, files, audit, lines, *, render_html=None,
+               include_pilot=True):
     now = datetime.now(timezone.utc)
     report = ROOT / "reports" / f"{name}-{now:%Y%m%dT%H%M%S%fZ}.json"
-    paths = [DATA, Path(citation_checker.__file__), Path(__file__), *files]
+    paths = [Path(citation_checker.__file__), Path(__file__), *files]
+    if include_pilot:
+        paths.insert(0, DATA)
     if audit.get("status") == "stopped":
         audit["missing_files"] = [
             str(path.resolve().relative_to(ROOT)) for path in paths if not path.is_file()
         ]
         paths = [path for path in paths if path.is_file()]
+    hashes = {}
+    for path in paths:
+        name_key = str(path.resolve().relative_to(ROOT))
+        try:
+            hashes[name_key] = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            if audit.get("status") != "stopped":
+                raise
+            audit.setdefault("unreadable_files", []).append(name_key)
     audit = {
         **audit,
         "time_utc": now.isoformat(),
         "command": command,
-        "sha256": {
-            str(path.resolve().relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in paths
-        },
+        "sha256": hashes,
     }
     artifacts = {report: json.dumps(audit, indent=2, ensure_ascii=False) + "\n"}
     if render_html:

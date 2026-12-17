@@ -16,6 +16,7 @@ interactive page. Keep private interviews out of this synthetic pilot.
 | `python3 -m unittest discover -s tests -v` | Check that the integration tests run and the suite ends in OK. Resolve any failure before proceeding. |
 | `python3 -m scripts.validate` | Read the terminal summary and open the local HTML path printed beside Review. |
 | `python3 -m scripts.validate --open` | Use this form on a desktop to generate and open the review in one step. |
+| `python3 -m scripts.validate --full-scan` | Compare complete fictional interviews with a fixed quote and different surrounding evidence. The program processes every answer before generating the report. Append `--open` to open it automatically. |
 
 Each review writes a timestamped JSON audit under `reports/` and appends
 the command and output to `RUN_LOG.md`. A successful run writes a matching
@@ -27,6 +28,11 @@ The page embeds the original responses. Check the contents before sharing.
 1. In **Clipped**, select **P04** and **A**. Read the highlighted condition at the end of the original response. The shortened quote matches the source, but it loses the condition.
 2. Select **Restored**. The speaker count stays fixed while one more selected passage is present. Proposal A still omits privacy controls.
 3. Select **B**. The proposal now lists those controls. Ask someone to find and use them in a prototype before claiming they work.
+
+The reminder example uses AI-authored relations for every answer. The
+program counts processed answers and combines these supplied relations.
+If the same person supplies opposing evidence elsewhere, the report
+shows both source IDs. The coverage count says nothing about accuracy.
 
 ## What the evidence supports
 
@@ -44,6 +50,7 @@ formal accuracy score.
 
 | Failure mode | What you may see | What to do |
 | --- | --- | --- |
+| Incomplete transcript | The reminder run stops without a new page. | Check the named scenario and answer. Restore the reviewed records and run again. An incomplete scan cannot justify an evidence judgment. |
 | Drift | The draft or rules changed since the audit. | Run again and compare the new input hashes before using the counts. |
 | Contract-violation | A real quote has the wrong speaker or source. The review stops. | Check the original turn, repair the attribution and rerun. |
 | Scope blind spot | A claim such as “Everyone agreed” triggers no warning. | Check broad claims manually. The rule only catches opening “All participants” or “Every participant”. |

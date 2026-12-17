@@ -80,3 +80,17 @@ Check meaning against the interviews. Design impacts are hypotheses.
 Review: reports/review-20261217T163006458111Z.html
 Audit: reports/review-20261217T163006458111Z.json
 ```
+
+## 2026-12-17T21:04:09.274042+00:00 — Full transcript coverage on synthetic examples
+
+Command: `python3 -m scripts.validate --full-scan --open`
+
+```text
+Synthetic examples | Preassigned relations | No model called
+no_support | 2/2 checked | insufficient
+elsewhere | 2/2 checked | supported
+opposed | 2/2 checked | contradicted
+conflict | 3/3 checked | mixed
+Review: reports/coverage-20261217T210409274042Z.html
+Audit: reports/coverage-20261217T210409274042Z.json
+```

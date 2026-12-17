@@ -125,3 +125,26 @@ Run `python3 -m unittest discover -s tests -v` to repeat it. ChatGPT helped
 implement the page, the tests and both guides and checked them on a project
 copy. Local review runs are recorded separately in `RUN_LOG.md`. The draft
 themes and the proposed design impacts still need human review.
+
+## 2026-12-17 — Finish checking the transcript before reporting
+
+### Feedback and decision
+The student reviewing the prototype questioned why a researcher would ever
+choose to stop with an unchecked answer. The earlier demo placed an unfinished
+scan beside completed findings. The revised workflow checks every supplied
+answer without a continue prompt. Only completed comparisons appear as tabs.
+
+### Break attempt
+The last answer can contradict earlier support. The regression test visits
+all turns and requires both source IDs in that case. A second test removes
+the last answer in a temporary copy. The command must identify the missing
+answer, record a stopped audit and produce no partial report.
+Reproduce with `python3 -m unittest discover -s tests -v` and
+`python3 -m scripts.validate --full-scan`. Check the actual run in
+`RUN_LOG.md` and the printed audit.
+
+### Limits and assistance
+ChatGPT helped implement and test the change using independent fictional
+reminder scenarios. Their meaning labels were supplied in advance. A full
+pass cannot establish those labels are correct or detect interviews never
+supplied. The formal benchmark and its review decisions remain separate.

@@ -1,0 +1,142 @@
+{
+  "data_type": "synthetic",
+  "dataset_id": "tonightly_reminder_demo",
+  "participant_id": "S01",
+  "claim": "S01 希望在活动前一天收到短信提醒。",
+  "relation_origin": "AI-authored development examples. Relations are supplied inputs, not automatic language judgments.",
+  "scenarios": [
+    {
+      "id": "no_support",
+      "title": "缺少依据",
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "turns": [
+        {
+          "source_id": "D-S01-01",
+          "text": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。"
+        },
+        {
+          "source_id": "D-S01-02",
+          "text": "I usually look up the venue before I leave home.",
+          "cn": "我一般会在出门前查一下活动地点。"
+        }
+      ],
+      "annotations": {
+        "D-S01-01": {
+          "relation": "context",
+          "source_text": "I always check what time the event starts."
+        },
+        "D-S01-02": {
+          "relation": "context",
+          "source_text": "I usually look up the venue before I leave home."
+        }
+      }
+    },
+    {
+      "id": "elsewhere",
+      "title": "别处有依据",
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "turns": [
+        {
+          "source_id": "D-S01-01",
+          "text": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。"
+        },
+        {
+          "source_id": "D-S01-02",
+          "text": "Please text me the day before the event.",
+          "cn": "请在活动前一天给我发短信。"
+        }
+      ],
+      "annotations": {
+        "D-S01-01": {
+          "relation": "context",
+          "source_text": "I always check what time the event starts."
+        },
+        "D-S01-02": {
+          "relation": "support",
+          "source_text": "Please text me the day before the event."
+        }
+      }
+    },
+    {
+      "id": "opposed",
+      "title": "明确反证",
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "turns": [
+        {
+          "source_id": "D-S01-01",
+          "text": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。"
+        },
+        {
+          "source_id": "D-S01-02",
+          "text": "I don't want any text reminders for this event. Email is fine.",
+          "cn": "这场活动我不想收任何短信提醒，发邮件可以。"
+        }
+      ],
+      "annotations": {
+        "D-S01-01": {
+          "relation": "context",
+          "source_text": "I always check what time the event starts."
+        },
+        "D-S01-02": {
+          "relation": "counter",
+          "source_text": "I don't want any text reminders for this event. Email is fine."
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "title": "正反并存",
+      "citation": {
+        "participant_id": "S01",
+        "source_id": "D-S01-01",
+        "quote": "I always check what time the event starts."
+      },
+      "turns": [
+        {
+          "source_id": "D-S01-01",
+          "text": "I always check what time the event starts.",
+          "cn": "我总会看活动几点开始。"
+        },
+        {
+          "source_id": "D-S01-02",
+          "text": "Please text me the day before the event.",
+          "cn": "请在活动前一天给我发短信。"
+        },
+        {
+          "source_id": "D-S01-03",
+          "text": "I don't want any text reminders for this event. Email is fine.",
+          "cn": "这场活动我不想收任何短信提醒，发邮件可以。"
+        }
+      ],
+      "annotations": {
+        "D-S01-01": {
+          "relation": "context",
+          "source_text": "I always check what time the event starts."
+        },
+        "D-S01-02": {
+          "relation": "support",
+          "source_text": "Please text me the day before the event."
+        },
+        "D-S01-03": {
+          "relation": "counter",
+          "source_text": "I don't want any text reminders for this event. Email is fine."
+        }
+      }
+    }
+  ]
+}

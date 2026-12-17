@@ -48,6 +48,14 @@ HTML page if a browser is available. Compare Clipped to Restored for P04
 with A fixed, then compare A to B with Restored fixed. Check Universal
 independently for missing speakers. Do not load the evaluation labels.
 
+For the separate reminder demonstration, read
+`data/development/reminder_examples.json` and run
+`python3 -m scripts.validate --full-scan`. Compare each roster with the
+checked source IDs in the printed audit. Stop if an answer is absent, stale,
+unreadable or missing an annotation. Withhold the entire report on failure.
+Report support and counterevidence together when both occur. Describe the
+relations as supplied example inputs. Do not generalize to semantic accuracy.
+
 ## 6. Output contract
 
 On success, return the audit and review paths, dataset and question IDs,
