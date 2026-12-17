@@ -82,3 +82,14 @@ digest. Use the README's freeze command only after the student approves
 that exact version. Then run `python3 -m scripts.reference_version --verify`.
 Stop on any mismatch and preserve the original files. This step does not
 measure model performance or sign the data attestation.
+
+## Compare two approaches
+
+Read docs/comparison.md. Verify the frozen version first. Run
+`python3 -m scripts.paired_eval` offline to check the input and privacy
+gates. The live form `python3 -m scripts.paired_eval --live` uses two
+Claude Code requests under the school account. Use the printed complete
+pair path with `python3 -m scripts.score_pair reports/pair-TIMESTAMP.json`.
+Check the denominators and inspect both gains and losses. A missing
+relation stops scoring. Model drift limits interpretation to counts.
+Preserve failure logs and avoid resampling to improve a score.

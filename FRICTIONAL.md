@@ -199,3 +199,17 @@ ChatGPT helped write the version checks and disposable-directory tests.
 They try changing a source, substituting a lock and supplying a different
 digest. These are integrity checks. A student decision and the matching
 run log are needed to document which version was selected.
+
+## 2026-12-17 — Define the comparison before the live evaluation
+
+The development demonstration reused one set of predictions. It could
+show sensitivity to evidence coverage but could not compare two methods.
+The new plan calls Claude separately with identical data. The validator
+uses the existing citation checker and complete-scan aggregator. A strict
+contract could reject useful but incomplete output. Keep that failure
+visible and never supply a missing relation from the reference.
+
+ChatGPT assisted with the protocol, code and offline test doubles. Break
+tests remove the last answer, duplicate a source ID and change a saved
+prediction. A complete response can still contain a mistaken judgment.
+Only the live pair and offline score audits can establish observed counts.

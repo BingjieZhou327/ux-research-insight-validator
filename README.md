@@ -131,3 +131,26 @@ Only the scorer reads the assembled labels. The model must never receive
 the manifest, reference files, judgments, review notes or audit logs.
 Any changed decision requires a new version. These digests check integrity.
 They cannot prove correctness, independent review or human authorship.
+
+## Compare direct Claude with the Validator on frozen v2
+
+Read [the comparison plan](docs/comparison.md). Use a Git checkout with
+the protocol and scripts committed. Run the offline tests, then verify v2.
+
+```sh
+python3 -m scripts.reference_version --verify
+python3 -m scripts.paired_eval
+```
+
+Inspect the preview. The following command uses the signed-in school
+Claude Code CLI and two online requests. Keep the first completed pair.
+
+```sh
+python3 -m scripts.paired_eval --live
+```
+
+Use the exact printed pair audit path with
+`python3 -m scripts.score_pair reports/pair-TIMESTAMP.json` offline.
+The scoreboard and per-case flags go to a separate score audit. Save
+RUN_LOG.md and actual run reports. Stop if either call failed. Diagnose
+the failure before a new attempt. Never replace prior attempts.

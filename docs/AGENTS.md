@@ -117,3 +117,16 @@ Reference version control is a separate administrative task. Use
 `python3 -m scripts.reference_version --verify` to check an existing lock.
 Leave the freeze decision to the student. Stop on missing approval or
 digest mismatch. Never send the scoring rows, manifest or audits to a model.
+
+### Frozen comparison workflow
+
+Read docs/comparison.md first. Check Git status and run the offline suite.
+Run `python3 -m scripts.reference_version --verify` and
+`python3 -m scripts.paired_eval`. Stop on any failed gate or prompt leakage.
+After authorization for school quota, run `python3 -m scripts.paired_eval --live`
+once. Keep both replies and settings in the pair audit. Score the exact
+complete file with `python3 -m scripts.score_pair reports/pair-TIMESTAMP.json`,
+replacing the path with the printed audit. Compare both verdict counts,
+the quoted subset and the gains and losses to the per-case flags. If
+model identity is uncertain, disclose that limitation. Keep failed
+attempts and do not pass a partial pair to the scorer.

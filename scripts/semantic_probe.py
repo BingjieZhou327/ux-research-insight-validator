@@ -112,7 +112,7 @@ def compare(data, lookup, answers):
     return rows
 
 
-def invoke(prompt, audit):
+def invoke(prompt, audit, *, system=SYSTEM, seconds=180):
     # Use the signed-in CLI from an empty directory. Do not inherit provider keys.
     binary = shutil.which("claude")
     require(binary, "Claude CLI not found in Terminal. Check the Claude Code installation.")
@@ -137,8 +137,9 @@ def invoke(prompt, audit):
             flags.append("--safe-mode")
         audit["cli_flags"] = flags
         audit["request_attempted"] = True
-        print("Sending one batch of synthetic development answers to Claude Code...", flush=True)
-        proc = call([*flags, "--system-prompt", SYSTEM], prompt, seconds=180)
+        if system == SYSTEM:
+            print("Sending one batch of synthetic development answers to Claude Code...", flush=True)
+        proc = call([*flags, "--system-prompt", system], prompt, seconds=seconds)
         if proc.returncode:
             issue = (proc.stderr or "").lower()
             if "unknown option" in issue or "unrecognized option" in issue:
