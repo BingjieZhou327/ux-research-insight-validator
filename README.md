@@ -165,3 +165,14 @@ machine. This command makes no model calls. The original v2 result
 remains primary. Two exploratory checks reuse the predictions with
 the original draft and on cases whose verdict label stayed the same.
 Keep the linked JSON audits alongside the page for source inspection.
+
+## Honest run and deliberate failure tests
+
+Read the saved English report under `reports/honest-*.md` alongside its
+JSON audit. To reproduce it offline on the original committed evidence,
+run `python3 -m scripts.honest_run`. No credentials or model calls are
+needed. The command checks the stored score, injects faults in memory
+and writes timestamped reports. It requires the original paired-terminal
+capture, pair and score to match their committed copies. It checks Git
+privacy patterns on tracked files and stops on mismatches. It cannot
+establish that every semantic judgment is sound or replace human review.

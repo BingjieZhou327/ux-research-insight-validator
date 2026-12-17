@@ -136,3 +136,10 @@ with the actual live pair and score paths in reports/paired-terminal.txt.
 Stop if the paths are ambiguous or replay disagrees with the recorded
 score. Keep the v2 result primary. Never replace the original run or
 interpret the draft scores as a separate model experiment.
+
+For the original live pair only, run `python3 -m scripts.honest_run`
+offline after the evidence and analysis code have been committed. Require
+a clean source check and score replay. Stop if either structural fault
+passes or if the inputs do not match. Record the complete but semantically
+false relation separately as a limitation. Never score simulated faults,
+approve human review or replace the first pair.

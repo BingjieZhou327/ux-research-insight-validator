@@ -227,3 +227,17 @@ draft and checks agreement on unchanged verdicts. These checks explore
 sensitivity to a judgment call. They leave the frozen primary score,
 model replies, prompts and original comparison plan untouched. They
 supply no independent replication or evidence of general superiority.
+
+## 2026-12-17 — What the parser can miss
+
+The saved comparison replayed in the opposite order under the draft
+reference. On unchanged verdicts, both workflows tied. This limits the
+claim to agreement with the chosen rubric. It also raises a separate
+question about whether the software can catch a bad semantic relation.
+
+ChatGPT helped prepare three offline fault injections. The first removes
+a required answer relation. The second changes a saved decision. The third
+keeps all IDs valid but deliberately treats another speaker's words as
+support for a verbatim attribution. The procedure leaves the live record
+intact. Read the honest-run audit for the observed behavior. No resulting
+simulation is a model error observed in the original comparison.

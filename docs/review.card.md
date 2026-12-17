@@ -100,3 +100,10 @@ words and the two saved verdicts. A changed ordering under another
 reference would show sensitivity to that decision. These additional
 calculations reuse the first pair. Keep the original score and note
 any disagreement. A replay failure requires checking the source audits.
+
+Run `python3 -m scripts.honest_run` offline to check the first recorded
+comparison. Open the printed Markdown report. Check that deleting one
+relation blocks a verdict and changing a prediction blocks scoring.
+Then examine the deliberate wrong-speaker simulation. A plausible but
+incorrect relation may survive the format checks. Read the cited speaker's
+words and flag any conflict before making a design decision.
