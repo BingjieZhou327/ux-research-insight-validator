@@ -81,3 +81,25 @@ records the excerpts, draft citations, source IDs and file hashes.
 summary with intact citations. The check leaves its meaning unevaluated.
 A paraphrase may preserve a point even when the exact excerpt is missing.
 The reviewer should read the summary alongside the original response.
+
+## 2026-12-17 — A corrected quote can still leave a design question open
+
+### Decision
+P04 would consider recommendations only with control over privacy settings
+(`D-P04-Q1`). To check whether a design review confuses a repaired citation
+with a product change, this experiment varies the draft and the proposed
+feature independently. Both designs include browsing and a budget filter.
+Only proposal B specifies privacy controls as present.
+
+### Check and failure path
+Run `python3 -m scripts.design_probe` on the synthetic pilot. The audit linked
+in `RUN_LOG.md` records the four combinations. Restoring P04's words should
+clear the citation gap for both proposals. The feature gap should remain
+for A. An omitted or null feature requires clarification. An invalid quote
+or a mismatch between the topic codes and design rules stops the comparison.
+
+### Human judgment
+ChatGPT proposed the fictional options, review rules and usability tasks
+and helped implement and test the comparison. A reviewer needs to check the
+rules against the original answers. Whether participants can actually use
+the controls requires a prototype and a usability test.

@@ -46,3 +46,20 @@ restored: speakers 5/5 | single-speaker excerpts 3/3
 Check the summary's meaning by hand. This probe only compares citations.
 Audit: reports/viewpoints-20261217T160203757889Z.json
 ```
+
+## 2026-12-17T16:15:28.665603+00:00 — Compare proposed designs against pilot excerpts
+
+Command: `python3 -m scripts.design_probe`
+
+```text
+Synthetic pilot. Both proposals use personalized event recommendations.
+clipped    A | Missing excerpt: privacy_condition | Missing feature: privacy_controls | Unknown: -
+clipped    B | Missing excerpt: privacy_condition | Missing feature: - | Unknown: -
+restored   A | Missing excerpt: - | Missing feature: privacy_controls | Unknown: -
+restored   B | Missing excerpt: - | Missing feature: - | Unknown: -
+D-P04-Q1: I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings.
+Hypothesis if the design omits privacy controls: Someone who needs control over their data may decline personalization.
+Usability task: Before using recommendations, change which personal data the app can use.
+Human review required. Actual user impact is unmeasured.
+Audit: reports/design-20261217T161528665603Z.json
+```
