@@ -1,0 +1,59 @@
+{
+  "dataset_id": "tonightly_pilot_dev",
+  "data_type": "synthetic",
+  "questions": {
+    "Q1": "How would you like to discover local events?"
+  },
+  "participants": [
+    {
+      "participant_id": "P01",
+      "turns": [
+        {
+          "source_id": "D-P01-Q1",
+          "question_id": "Q1",
+          "text": "I want personalized event recommendations. It would help me discover activities that match my interests."
+        }
+      ]
+    },
+    {
+      "participant_id": "P02",
+      "turns": [
+        {
+          "source_id": "D-P02-Q1",
+          "question_id": "Q1",
+          "text": "Personalized recommendations would save me time. I do not want to search through hundreds of events."
+        }
+      ]
+    },
+    {
+      "participant_id": "P03",
+      "turns": [
+        {
+          "source_id": "D-P03-Q1",
+          "question_id": "Q1",
+          "text": "I prefer browsing events myself. I do not want an algorithm deciding what I should see."
+        }
+      ]
+    },
+    {
+      "participant_id": "P04",
+      "turns": [
+        {
+          "source_id": "D-P04-Q1",
+          "question_id": "Q1",
+          "text": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings."
+        }
+      ]
+    },
+    {
+      "participant_id": "P05",
+      "turns": [
+        {
+          "source_id": "D-P05-Q1",
+          "question_id": "Q1",
+          "text": "Price matters more to me than personalization. I would rather have clear prices and budget filters."
+        }
+      ]
+    }
+  ]
+}
