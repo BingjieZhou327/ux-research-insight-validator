@@ -114,3 +114,18 @@ STOP: Claude CLI not found in Terminal. Check the Claude Code installation.
 No findings issued. No fallback labels used.
 Audit: reports/semantic-20261217T210952732230Z.json
 ```
+
+## 2026-12-17T21:13:15.638492+00:00 — Synthetic evidence relation check
+
+Command: `python3 -m scripts.semantic_probe --live`
+
+```text
+Development only | 4 scenarios | 9 answer occurrences
+MODEL JUDGMENTS | cited turn only -> all turns
+no_support: insufficient -> insufficient | 2/2 checked
+elsewhere: insufficient -> supported | 2/2 checked
+opposed: insufficient -> contradicted | 2/2 checked
+conflict: insufficient -> mixed | 3/3 checked
+Same model judgments, two evidence scopes. No accuracy score.
+Audit: reports/semantic-20261217T211315638492Z.json
+```
