@@ -233,3 +233,17 @@ Frozen v2 is primary. The other two rows are post-hoc checks only.
 Review: reports/sensitivity-20261217T215944256292Z.html
 Audit: reports/sensitivity-20261217T215944256292Z.json
 ```
+
+## 2026-12-17T22:04:23.708328+00:00 — Offline break attempts and limits
+
+Command: `python3 -m scripts.honest_run`
+
+```text
+PASS | tracked-file screening and saved score replay
+PASS | missing relation blocked before verdict
+PASS | edited prediction blocked before scoring
+LIMIT | simulated T05 | E-P05-Q2 marked support | supported + wrong_participant
+Original run unchanged. No new model calls. No human attestation.
+Report: reports/honest-20261217T220423707993Z.md
+Audit: reports/honest-20261217T220423708328Z.json
+```

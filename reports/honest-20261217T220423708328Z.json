@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "analysis_commit": "146e6f70427a9eb10cc67f32bb49aec8351ce741",
+  "comparison_commit": "65f9189bf3cafb573f685f50bbdb3852d2a79064",
+  "comparison_file": "pair-20261217T215239014048Z.json",
+  "score_file": "score-20261217T215239062610Z.json",
+  "experiment_sha256": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+  "model": "claude-sonnet-5-5",
+  "views": {
+    "frozen_v2": {
+      "direct": 11,
+      "validator": 12,
+      "total": 12
+    },
+    "original_draft": {
+      "direct": 12,
+      "validator": 11,
+      "total": 12
+    },
+    "unchanged_verdicts": {
+      "direct": 11,
+      "validator": 11,
+      "total": 11
+    }
+  },
+  "checks": {
+    "case": "T05",
+    "source": "E-P05-Q2",
+    "missing_relation": "rejected",
+    "edited_prediction": "rejected",
+    "original_relation": "context",
+    "original": "insufficient_evidence",
+    "injected_relation": "support",
+    "simulated_verdict": "supported",
+    "simulated_citation": "wrong_participant",
+    "simulated_rows": 15
+  },
+  "summary": {
+    "direct": {
+      "verdict": 11,
+      "quote": 4,
+      "both": 11,
+      "mixed": 0
+    },
+    "validator": {
+      "verdict": 12,
+      "quote": 4,
+      "both": 12,
+      "mixed": 0
+    }
+  },
+  "quoted": 4,
+  "n_answers": 15,
+  "target": {
+    "case_id": "T05",
+    "finding": "P01 said, \"I want to know the total price, including fees, before I book.\"",
+    "original": "contradicted",
+    "frozen": "insufficient_evidence",
+    "citation": "wrong_participant",
+    "rationale": "The quotation belongs to P05. P01 wants to see the full cost before booking, but the record does not establish that P01 used this exact wording or specified fees separately. No opposing preference is expressed.",
+    "direct": {
+      "verdict": "contradicted",
+      "citation": "wrong_participant"
+    },
+    "validator": {
+      "verdict": "insufficient_evidence",
+      "citation": "wrong_participant",
+      "support": [],
+      "counter": [],
+      "matched_sources": [
+        "E-P05-Q2"
+      ],
+      "turns_checked": 15
+    },
+    "sources": [
+      "E-P01-Q2",
+      "E-P05-Q2"
+    ]
+  },
+  "texts": {
+    "E-P01-Q2": "I need to see the full cost before booking.",
+    "E-P05-Q2": "I want to know the total price, including fees, before I book."
+  },
+  "new_model_calls": 0,
+  "human_attestation": "not_issued",
+  "time_utc": "2026-12-17T22:04:23.708328+00:00",
+  "command": "python3 -m scripts.honest_run",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/honest_run.py": "b7b913e5be5dc718cdd0e74c389d48957b8bfa7db33823f5eb3b4e5c577e30f3",
+    "scripts/review_pair.py": "c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "scripts/paired_eval.py": "21735e643db07ce6f2a5365d07b616253e6ae45a2b70d615b37123f938171301",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "reports/paired-terminal.txt": "5666657f8ef071d7b70f3894f3cccacdf7825b51f8e08f8d9331d33e5f2cbe59",
+    "reports/pair-20261217T215239014048Z.json": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+    "reports/score-20261217T215239062610Z.json": "7761019b005b116dc81269f35782d97b3e022e8e7ec7653375844b7b17464cd5",
+    "reports/honest-20261217T220423707993Z.md": "db2db67a87b13716423e9d7164333c8c17189993212fa0272f31ba9945e28f7c"
+  }
+}
