@@ -1,0 +1,6 @@
+participant_id,text,question,source_id
+R1,I need a quiet room.,What matters when you reserve a room?,LIB-01
+R2,I do not need a quiet room.,What matters when you reserve a room?,LIB-02
+R3,I would reserve a quiet room only if it was free.,What matters when you reserve a room?,LIB-03
+R1,I want an email reminder.,What should happen after booking?,LIB-04
+R2,I prefer seeing my reservations in the app.,What should happen after booking?,LIB-05

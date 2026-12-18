@@ -27,7 +27,8 @@ def git(*args):
 
 def screen_name(name):
     path = Path(name.lower())
-    require('private' not in path.parts and not path.name.startswith(('.env', 'tonightly-review-'))
+    require('private' not in path.parts and not path.name.startswith(('.env', 'tonightly-review-', 'insight-workspace', 'insight-notes',
+                                                                  'insight-brief', 'insight-review', 'local-study'))
             and path.suffix not in {'.key', '.pem', '.p12', '.pfx', '.kdbx'}
             and path.name not in {'id_rsa', 'id_ed25519', 'credentials.json', '.netrc'},
             'Sensitive file name detected. Inspect Git locally.')

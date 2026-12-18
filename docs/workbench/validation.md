@@ -9,10 +9,10 @@ measure general accuracy, causation or real user outcomes.
 
 | Fields | Boundary | Origin and check |
 |---|---|---|
-| Study title, source and participant IDs, question, answer, finding, claimed quote, proposal | your-input / record | Synthetic study embedded under `study`. Compare with Study JSON and its canonical SHA-256 |
+| Study title, source and participant IDs, question, answer, finding, claimed quote, proposal | your-input / record | Confirmed study embedded under `study`. Compare with Study JSON and its canonical SHA-256 |
 | Time, command, code hashes, study hash, result hash, CLI flags and reported names | local-evidence | `insight.save`, `files`, `digest` and the signed-in CLI envelope. Names are reported by the service. A hash cannot identify a person |
 | Count checked, expected links, matching and missing IDs, distinct speakers, thresholds and quote status | script-output | `insight_rules.assemble`, `citation_checker` and `full_scan.scan`. Count distinct speaker IDs and inspect one relation per source per finding |
-| Local support, counter, context, omitted condition, topic, recommended action and verdict | script-output | Limited English expressions in `insight_rules.py`. Read the sentence to test the interpretation |
+| Local support, counter, context, omitted condition, topic, recommended action and verdict | script-output | Limited English and Chinese expressions in `insight_rules.py`. Read the sentence to test the interpretation |
 | Model relations, draft decision, proposed excerpts, edits, views and risks | model-inference | Exact validated reply under `log.raw_model_text` or the trial record. Inspect the prompt and every source. Proposed text can be wrong |
 | Accepted or rejected excerpt IDs, combined verdict, proposed design status | script-output / your-input | Python checks speaker, exact excerpt and link. Compare statuses to the design mapping. Unspecified stays unknown |
 | Impact and usability task | model-inference / script-output | Suggestions and templates. No observed behavioral data |
@@ -35,6 +35,38 @@ and signatures outside the request. Local controls test the speaker guard
 and missing rows before producing a review. The limited pattern screen
 does not certify anonymity. In the full repository use the separate Git
 history gate and manually inspect staged files.
+
+## Imported studies
+
+The supplied documents and any edits are researcher inputs. Text conversion
+reads Word body paragraphs and PDF text layers. CSV row and text line locators
+refer to converted text. They can differ from page numbers. Local candidate
+findings come from sentence and list boundaries. If a fictional report was
+sent for extraction, Claude selected the proposed passages. Selections must
+exist verbatim and in order. This check cannot guarantee completeness.
+The study stores confirmed answers and findings, their locators and original
+finding passages. Keep the source documents separately for a full comparison.
+
+`study_match.Finder` ranks up to five passages by shared terms, weighted
+by term rarity and answer length. The rank is a reading aid. Semantic labels
+come from wording rules or the separately selected model. Coverage counts
+pairs of **confirmed rows**, so verify the parser before confirming. Local
+matching is English-first with limited Chinese declarations, attribution
+and group expressions. Manual inspection matters for indirect claims,
+paraphrases, overlapping time periods and unfamiliar terms.
+
+Researcher labels on sources, notes and suggested rewrites are entered
+by the user. They cannot change machine judgments. A saved workspace binds
+the computed study and rows to this code version. Resume recomputes those
+rows and checks reviewer link IDs. User notes remain editable. Hashes are
+consistency checks and cannot authenticate the reviewer.
+
+The default browser session accepts authorized de-identified studies for
+local use only. It makes no model requests and writes no automatic project
+files. Explicit export can include identifiable content. Store exports
+privately. All demonstrations and tests use fictional material. The earlier
+attestation covers the original synthetic experiment alone. For historical
+audits, check out their matching code version. Old reports are preserved.
 
 ## Decisions
 

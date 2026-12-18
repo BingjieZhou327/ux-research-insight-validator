@@ -1,5 +1,5 @@
 """Black-box test for start.py with an actual local server, no sign-in."""
-import json,subprocess,sys,re,signal
+import base64,json,subprocess,sys,re,signal
 from urllib.parse import urlsplit
 from http.client import HTTPConnection
 from pathlib import Path
@@ -32,13 +32,43 @@ def main():
         assert status==200
         token=re.search(r"const token='([0-9a-f]+)'",html)[1]
         payload=json.loads(html.split('id="data" type="application/json">')[1].split('</script>')[0])
-        assert payload['mode']=='offline' and payload['checked']==payload['expected']==40
-        print('PASS | start.py serves the local editor and a 40-link pilot')
+        assert payload is None and 'id="begin"' in html and 'id="tryDemo"' in html
+        assert html.count('id="startPage"')==1 and html.count('<script>')==2
+        print('PASS | home has no embedded study')
         headers={'Origin':address.rstrip('/'),'Content-Type':'application/json','X-Review-Token':token}
         assert fetch('/analyze','{}',dict(headers,Origin='https://example.com'))[0]==403
         assert fetch('/analyze','{}',dict(headers,Host='example.com'))[0]==403
         assert fetch('/analyze','{}')[0]==403
         print('PASS | wrong host, origin and missing token are blocked')
+        def post(path,body):
+            code,text=fetch(path,json.dumps(body),headers)
+            assert code==200,text[:256]
+            return json.loads(text)
+        def local():
+            return {f.name for f in Path('data/private/insights').glob('*')}
+        before=local()
+        sample=Path('data/development/library')
+        def read(name):
+            raw=base64.b64encode((sample/name).read_bytes()).decode()
+            return post('/read',dict(format=name.split('.')[-1],bytes=raw))['text']
+        proposal=post('/prepare',dict(documents=[dict(text=read('interviews.csv'),format='csv',speaker='')],
+                      report=read('report.md'),title='Study rooms',type='deidentified',method='rules',consent=False))
+        msg=dict(data=proposal['study'],mode='offline',consent=False)
+        report=post('/analyze',msg)
+        audit=report['audit']
+        assert report['folder'] is None and audit['checked']==audit['expected']==25
+        assert audit['rows'][1]['citation']=='wrong_participant'
+        assert post('/resume',audit)==dict(verified=True)
+        audit['rows'][1]['verdict']='supported'
+        assert fetch('/resume',json.dumps(audit),headers)[0]==400
+        assert fetch('/analyze',json.dumps(dict(msg,mode='live',consent=True)),headers)[0]==400
+        assert local()==before
+        print('PASS | unrelated CSV + Markdown upload, 25 checks, resume, tamper rejection, private mode without new records')
+        status,pilot=fetch('/pilot')
+        assert status==200
+        payload=post('/analyze',dict(mode='offline',data=json.loads(pilot),consent=False))['audit']
+        assert payload['mode']=='offline' and payload['checked']==payload['expected']==40
+        print('PASS | demo loads on request with 40 checks')
         status,data=fetch('/inputs')
         status,response=fetch('/analyze',json.dumps(dict(mode='saved',data=json.loads(data),consent=False)),headers)
         assert status==200

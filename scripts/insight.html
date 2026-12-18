@@ -130,7 +130,7 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 .check input{margin:4px 0 0;width:auto}
 .dbot select{width:auto;padding:9px;font-size:14px}
 .error{color:var(--bad);font-weight:590;padding:6px 0}
-#toast{position:fixed;background:#153b39;color:white;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;box-shadow:0 4px 10px #0001;max-width:90%;z-index:4}
+#toast{position:fixed;background:#153b39;color:white;top:15px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;box-shadow:0 4px 10px #0001;max-width:90%;z-index:4}
 .mobile{display:none}
 @media(min-width:1520px){.shell{padding:0 30px}
 }
@@ -188,11 +188,19 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 .compare .small{max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
 }
+summary{cursor:pointer;list-style:none}
+.reviewLink{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:500}
+.reviewLink select{width:auto;font-size:13px;padding:6px;margin:0}
+#savebox .flex button{flex:1 1 180px}
+
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";color:#066b5e}
+details[open]>summary:before{content:"− "}
 </style>
 </head><body>
 <header class="top"><div class="shell between"><div class="brand">
 <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#06685d"/><path d="M8 17q0-7 8-8v4q-4 1-4 4h4v8H8zm12 0q0-7 8-8v4q-4 1-4 4h4v8h-8z" fill="#cef3cc"/></svg>UX Research Insight Validator</div>
-<div class="flex"><button id="replay" hidden>Replay saved study</button><button id="input" hidden>Edit study</button><button id="audit">Audit JSON</button><button class="primary" id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export review</button></div></div></header>
+<div class="flex"><button id="homeLink" hidden>Home</button><button id="replay" hidden>Replay saved study</button><button id="input" hidden>Edit study</button><button id="audit">Audit JSON</button><button class="primary" id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export review</button></div></div></header>
 <main class="shell"><noscript>This local review needs JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</noscript>
 <div class="intro between"><div><div class="eyebrow" id="mode"></div><h1 id="title"></h1><p id="stats" class="sub"></p></div><div class="flex"><button id="studyfile" class="tiny">Study JSON</button><button id="restore" class="tiny">Load review</button><input type="file" id="restorefile" accept=".json" hidden></div></div>
 <details class="compare card" id="history" hidden><summary>Why the reference matters</summary><div id="comparison"></div></details>
@@ -205,8 +213,8 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 <div class="footer" id="footer"></div>
 </main>
 <dialog id="editor"><div class="between dtop"><h2>Study inputs</h2><button id="close" aria-label="Close editor">Close</button></div>
-<div class="dcontent stack"><p class="notice">Use fictional data only. Browser runs save a report and log under <code>data/private/insights</code>. Export any review notes before replacing this study.</p>
-<div class="flex"><button id="blank">New study</button><button id="paste">Paste text</button><button id="demo">Pilot</button><button id="bench">12 test cases</button><button id="import">Open JSON</button><input type="file" accept=".json" hidden id="openfile"></div>
+<div class="dcontent stack"><p class="notice" id="privacyNote">Fictional runs save a report and log under <code>data/private/insights</code>. Export review notes before replacing this study.</p>
+<div id="editorOptions" class="flex"><button id="blank">New study</button><button id="paste">Paste text</button><button id="demo">Pilot</button><button id="bench">12 test cases</button><button id="import">Open JSON</button><input type="file" accept=".json" hidden id="openfile"></div>
 <div class="view" id="rawbox" hidden>
 <h3>Paste a synthetic study</h3>
 <p class="guide">Give each answer its own line beginning with a participant ID and a colon. Add a Q line above any set of answers to supply the interview question. Use fictional text only.</p>
@@ -218,17 +226,17 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 </div>
 <div class="dbot stack"><div role="alert" id="error" class="error" hidden></div><label id="consent" hidden><input type="checkbox" id="agree"> I confirm this is synthetic. Send the questions, answers and findings to Claude Code using one batch of my signed-in quota.</label>
 <div class="between"><select aria-label="Review mode" id="engine"><option value="offline">Offline rules</option><option value="live">Claude Code + checks</option></select><button class="primary" id="run">Run all checks →</button></div></div></dialog>
-<dialog id="savebox"><div class="between dtop"><h2>Export review</h2><button id="closereview">Close</button></div><div class="stack dcontent"><p id="summary"></p><p class="guide">The handoff includes all findings, source links, flagged perspectives, decisions and notes. Unreviewed findings stay open. Save a review file to resume later.</p><div class="flex"><button id="savemd" class="primary">Download Markdown</button><button id="savejson">Save review JSON</button></div></div></dialog>
+<dialog id="savebox"><div class="between dtop"><h2>Export review</h2><button id="closereview">Close</button></div><div class="stack dcontent"><p id="summary"></p><p class="guide">Open the brief in a browser to print or save as PDF. It includes the answers you selected. Markdown includes the full source ledger. Review JSON stores only your decisions, links and notes.</p><div class="flex"><button id="savebrief" class="primary">Printable brief</button><button id="savemd">Download Markdown</button><button id="savejson">Save review JSON</button><button id="workspaceSave" hidden>Save full workspace</button></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script id="data" type="application/json">@@AUDIT@@</script>
 <script>
 'use strict';
 const copyObject=obj=>JSON.parse(JSON.stringify(obj));
 const token='@@TOKEN@@', el=id=>document.getElementById(id), boot=JSON.parse(el('data').textContent);
-const startIndex=report=>report.mode==='saved'?Math.max(0,report.rows.findIndex(row=>report.log.changed_verdicts.includes(row.case_id))):0;
-let a=boot, current=startIndex(boot), tab=0, subset='focus', picked='', decisions={}, draft, editorTab=0, dirty=false, timer, busy=false;
+const startIndex=report=>report?.mode==='saved'?Math.max(0,report.rows.findIndex(row=>report.log.changed_verdicts.includes(row.case_id))):0;
+let previewing=false, a=boot, current=startIndex(boot), tab=0, subset='focus', picked='', decisions={}, draft, editorTab=0, dirty=false, timer, busy=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const words={supported:'Supported',insufficient_evidence:'Insufficient evidence',contradicted:'Contradicted',mixed:'Mixed evidence',not_applicable:'No direct quote',exact_match:'Exact match',wrong_participant:'Wrong speaker',wrong_source:'Wrong source',not_found:'Quote absent',support:'Support',counter:'Counterevidence',context:'Context',missing:'Missing',unknown:'Unspecified',included:'Included',offline:'Offline rules',live:'Claude Code + checks',saved:'Saved pair + new checks'};
+const words={unattributed:'Speaker unclear',supported:'Supported',insufficient_evidence:'Insufficient evidence',contradicted:'Contradicted',mixed:'Mixed evidence',not_applicable:'No direct quote',exact_match:'Exact match',wrong_participant:'Wrong speaker',wrong_source:'Wrong source',not_found:'Quote absent',support:'Support',counter:'Counterevidence',context:'Context',missing:'Missing',unknown:'Unspecified',included:'Included',offline:'Offline rules',live:'Claude Code + checks',saved:'Saved pair + new checks'};
 const badge=k=>'<span class="status '+esc(k)+'"><i class="dot"></i>'+esc(words[k])+'</span>';
 const src=s=>'<button class="source" data-sid="'+esc(s)+'">'+esc(s)+'</button>';
 const ids=arr=>arr.map(src).join(''), answer=s=>a.study.answers.find(t=>t.source_id===s), r=()=>a.rows[current], decision=i=>decisions['row'+i]||{state:'Open',note:'',edit:''};
@@ -236,7 +244,7 @@ const count=()=>a.rows.filter((_,i)=>decision(i).state!=='Open').length;
 
 function toast(t){el('toast').textContent=t;el('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>el('toast').hidden=true,3500)}
 
-function filter(){let f=el('filter').value;return a.rows.map((row,i)=>({row,i})).filter(({row,i})=>f==='all'||f===row.verdict||(f==='pending'&&decision(i).state==='Open')||(f==='cite'&&row.citations.some(x=>x.status!=='exact_match'||x.omitted_condition_ids.length||x.check_negation_ids.length))||(f==='views'&&row.views.length))}
+function filter(){let f=el('filter').value;return a.rows.map((row,i)=>({row,i})).filter(({row,i})=>f==='all'||f===row.verdict||(f==='pending'&&decision(i).state==='Open')||(f==='cite'&&row.citation==='unattributed')||(f==='cite'&&row.citations.some(x=>x.status!=='exact_match'||x.omitted_condition_ids.length||x.check_negation_ids.length))||(f==='views'&&row.views.length))}
 
 function rail(){
  const list=filter(), b=el('list'),scroll=b.scrollTop;
@@ -246,9 +254,11 @@ function rail(){
  el('choose').innerHTML=list.map(({row:x,i})=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+esc(x.case_id+' · '+words[x.verdict]+' · '+x.finding)+'</option>').join('');
 }
 
+const privateStudy=()=>a?.study.data_type==='deidentified';
+const dataLabel=()=>privateStudy()?'De-identified · Session only':'Synthetic';
 function historyPanel(){
  const saved=a.mode==='saved';el('history').hidden=!saved;
- el('replay').hidden=!token||saved;
+ el('replay').hidden=!token||saved||privateStudy()||!!a.study.extraction;
  if(!saved)return;
  const titles={frozen_v2:'Frozen v2 · primary',original_draft:'Original draft',unchanged_verdicts:'Unchanged verdicts'};
  const rows=Object.entries(a.log.original_agreement).map(([k,v])=>'<tr><td>'+titles[k]+'</td><td>'+v.direct+'/'+v.total+'</td><td>'+v.validator+'/'+v.total+'</td></tr>').join('');
@@ -256,9 +266,9 @@ function historyPanel(){
 }
 function draw(){
  historyPanel();
- el('title').textContent=a.study.title;el('mode').textContent='Evidence review  /  '+words[a.mode]+'  /  Synthetic';
+ el('title').textContent=a.study.title;el('mode').textContent='Evidence review  /  '+words[a.mode]+'  /  '+dataLabel();
  el('stats').textContent=r().speakers.length+' participants  ·  '+a.study.answers.length+' answers  ·  '+a.checked+' of '+a.expected+' answer–finding pairs checked';
- el('footer').innerHTML='<p><b>Human review required.</b> '+(a.mode==='offline'?'English wording rules can miss paraphrases and context. No model ran.':a.mode==='saved'?'The saved comparison uses the original model relations. Design cues are new rule-based suggestions. The original scores stay unchanged.':'Relations and suggested edits are model judgments. Verify their meaning.')+' Coverage counts processed answers. It cannot establish intent.</p><details><summary>Method &amp; audit trail</summary><p>Each finding is checked against every supplied answer. A quote must match the named speaker and any cited source. An absent quote alone does not establish opposition. A wording cue signals a possible omission. Design risks are hypotheses.</p><p>'+esc(a.time_utc)+' · <span class="mono">'+esc(a.audit_file)+'</span></p><p class="mono">Study SHA-256 '+esc(a.study_sha256)+'</p><p class="mono">Results SHA-256 '+esc(a.rows_sha256)+'</p></details><p>'+ (token?'This local session saves each run in data/private/insights. ':'This report is self-contained. Run start.py in the project to analyze new inputs. ')+'Export notes before leaving this page.</p>';
+ el('footer').innerHTML='<p><b>Human review required.</b> '+(a.mode==='offline'?'Local wording rules can miss paraphrases and context. No model ran.':a.mode==='saved'?'The saved comparison uses the original model relations. Design cues are new rule-based suggestions. The original scores stay unchanged.':'Relations and suggested edits are model judgments. Verify their meaning.')+' Coverage counts processed answers. It cannot establish intent.</p><details><summary>Method &amp; audit trail</summary><p>Each finding is checked against every supplied answer. A quote must match the named speaker and any cited source. An absent quote alone does not establish opposition. A wording cue signals a possible omission. Design risks are hypotheses.</p><p>'+esc(a.time_utc)+' · <span class="mono">'+esc(a.audit_file)+'</span></p><p class="mono">Study SHA-256 '+esc(a.study_sha256)+'</p><p class="mono">Results SHA-256 '+esc(a.rows_sha256)+'</p></details><p>'+ (privateStudy()?'This study stays in memory until you download it. Keep exports private. ':token?'Fictional runs are saved in data/private/insights. ':'This report is self-contained. Run start.py in the project to analyze new inputs. ')+'Export notes before leaving this page.</p>';
  rail();detail();
  if(current>0){const active=el('list').querySelector('.active');if(active)el('list').scrollTop=active.offsetTop-active.parentElement.offsetTop}
 }
@@ -276,7 +286,7 @@ function detail(){
 }
 
 function prior(x){return a.mode==='saved'?a.log.reference_details[x.case_id]:null}
-function focus(x){return new Set([...(prior(x)?.sources||[]),...x.support,...x.counter,...x.citations.flatMap(c=>c.matching_source_ids),...x.views.map(v=>v.source_id)])}
+function focus(x){return new Set([...(prior(x)?.sources||[]),...x.support,...x.counter,...x.citations.flatMap(c=>c.matching_source_ids),...x.views.map(v=>v.source_id),...(x.related||[]).map(v=>v.source_id)])}
 
 function evidence(x){
  let html='<div><h3>What the interviews establish</h3><div class="explain">';
@@ -290,6 +300,9 @@ function evidence(x){
  else if(x.model_verdict)html+='<p class="small">Before the new checks · '+words[x.model_verdict]+'</p>';
  html+='</div></div>';
  x.citations.forEach(q=>{html+='<div class="citebox"><div class="between"><span class="eyebrow">Quoted as '+esc(q.participant_id)+(q.source_id?' &nbsp; / &nbsp; '+esc(q.source_id):'')+'</span>'+badge(q.status)+'</div><blockquote>“'+esc(q.quote)+'”</blockquote><div class="small">'+(q.matching_source_ids.length?'Wording found in '+q.matching_source_ids.map(s=>src(s)+' '+esc(answer(s).participant_id)).join(' &nbsp; '):'No verbatim match in the supplied text.')+'</div>'+(q.omitted_condition_ids.length?'<p class="explain">Check a condition outside this excerpt. '+ids(q.omitted_condition_ids)+'</p>':'')+(q.check_negation_ids.length?'<p class="explain">Check nearby negation. '+ids(q.check_negation_ids)+'</p>':'')+'</div>'});
+ const item=a.study.cases[current];
+ if(item.report_text)html+='<details class="citebox"><summary>View original · '+esc(item.origin)+'</summary><p style="white-space:pre-wrap;margin-top:8px">'+esc(item.report_text)+'</p></details>';
+ if(x.related?.length)html+='<div><h3>Passages to inspect</h3><p class="small">Shared terms only. Read each answer before treating it as evidence.</p><div style="margin-top:7px">'+x.related.map(v=>'<span style="display:inline-block;margin:2px 13px 2px 0">'+src(v.source_id)+'<small>'+esc(v.shared.join(', '))+'</small></span>').join('')+'</div></div>';
  if(x.notes.length)html+='<ul class="guide">'+x.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
  html+='<div class="notice">'+esc(x.action)+(x.views.length?' <button class="tiny plain" data-tab="1">View '+x.views.length+' design cues →</button>':'')+'</div>';
  const f=focus(x);if(!f.size)subset='all';
@@ -302,14 +315,14 @@ function turns(){const x=r(),f=focus(x),query=el('search').value.trim().toLowerC
  document.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('active',!query&&b.dataset.sub===subset));
  el('turns').innerHTML=rows.map(t=>{let q=x.citations.find(c=>c.matching_source_ids.includes(t.source_id)),body=esc(t.text);
  if(q&&t.text.includes(q.quote))body=body.replace(esc(q.quote),()=>'<mark>'+esc(q.quote)+'</mark>');
- return '<article class="turn '+(picked===t.source_id?'chosen':'')+'" id="s-'+esc(t.source_id)+'"><div class="between"><div class="flex"><span class="speaker">'+esc(t.participant_id)+'</span><span class="mono quiet">'+esc(t.source_id)+'</span></div>'+badge(x.relations[t.source_id])+'</div><div class="question">'+esc(t.question)+'</div><blockquote>'+body+'</blockquote></article>'}).join('')||'<p class="empty">No matching answers. Search covers all supplied responses.</p>'
+ return '<article class="turn '+(picked===t.source_id?'chosen':'')+'" id="s-'+esc(t.source_id)+'"><div class="between"><div class="flex"><span class="speaker">'+esc(t.participant_id)+'</span><span class="mono quiet">'+esc(t.source_id)+(t.origin?' · '+esc(t.origin):'')+'</span></div>'+badge(x.relations[t.source_id])+'</div><div class="question">'+esc(t.question)+'</div><blockquote>'+body+'</blockquote>'+pinControl(t)+'</article>'}).join('')||'<p class="empty">No matching answers. Search covers all supplied responses.</p>'
 }
 
-function design(x){el('body').innerHTML='<div><h3>Perspectives to check</h3><p class="guide explain">Read each cue in context. Feature status comes from the proposal. These risks are hypotheses for a usability test.</p></div>'+x.views.map(v=>'<div class="view"><div class="between"><h3>'+esc(v.view)+'</h3>'+badge(v.feature)+'</div><div>'+src(v.source_id)+'<span class="small">'+esc(v.participant_id)+' · '+esc(v.basis)+'</span></div><blockquote>“'+esc(v.quote)+'”</blockquote><div class="twocol"><div class="risk"><span class="eyebrow">Potential impact</span>'+esc(v.risk)+'</div><div class="risk"><span class="eyebrow">Usability task</span>'+esc(v.test)+'</div></div></div>').join('')+(x.views.length?'':'<div class="notice">No cue was flagged. A person still needs to check for overlooked viewpoints.</div>')+x.rejected.map(v=>'<p class="danger">Excerpt excluded · '+esc(v.source_id)+' · '+esc(v.reason)+'</p>').join('')}
+function design(x){el('body').innerHTML='<div><h3>Perspectives to check</h3><p class="guide explain">Read each cue in context. Feature status comes from the proposal. These risks are hypotheses for a usability test.</p></div>'+x.views.map(v=>'<div class="view"><div class="between"><h3>'+esc(v.view)+'</h3>'+badge(v.feature)+'</div><div>'+src(v.source_id)+'<span class="small">'+esc(v.participant_id)+' · '+esc(v.basis)+'</span></div><blockquote>“'+esc(v.quote??answer(v.source_id).text)+'”</blockquote><div class="twocol"><div class="risk"><span class="eyebrow">Potential impact</span>'+esc(v.risk)+'</div><div class="risk"><span class="eyebrow">Usability task</span>'+esc(v.test)+'</div></div></div>').join('')+(x.views.length?'':'<div class="notice">No cue was flagged. A person still needs to check for overlooked viewpoints.</div>')+x.rejected.map(v=>'<p class="danger">Excerpt excluded · '+esc(v.source_id)+' · '+esc(v.reason)+'</p>').join('')}
 
 function review(x){let d=decision(current);
- el('body').innerHTML='<div><h3>Researcher decision</h3><p class="guide explain">Check the original answers before deciding. Your edits are kept separately from the recorded run.</p></div><div class="notice">'+esc(x.action)+'</div>'+(x.draft_edit?'<div class="citebox"><div class="eyebrow">Model suggestion · verify first</div><p>'+esc(x.draft_edit)+'</p></div>':'')+'<label>Disposition<select id="state">'+['Open','Keep','Revise','Remove','Follow up'].map(k=>'<option '+(d.state===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Revised finding<textarea maxlength="2000" id="edit" placeholder="Keep the speaker, wording and conditions intact.">'+esc(d.edit)+'</textarea></label><label>Review notes<textarea maxlength="4000" id="note" placeholder="Record a source ID and what it establishes.">'+esc(d.note)+'</textarea></label><small>Changes stay in this tab until you export your review. This does not sign an attestation.</small>';
- ['state','note','edit'].forEach(k=>el(k).oninput=()=>{decisions['row'+current]={state:el('state').value,edit:el('edit').value,note:el('note').value};dirty=true;if(el('filter').value==='pending'&&el('state').value!=='Open'){el('filter').value='all';detail()}rail();document.querySelector('[data-tab="2"]').textContent=decision(current).state==='Open'?'Review':'Review ✓'})
+ el('body').innerHTML='<div><h3>Researcher decision</h3><p class="guide explain">Check the original answers before deciding. Your edits are kept separately from the recorded run.</p></div><div class="notice">'+esc(x.action)+'</div>'+reviewedSources(d)+(x.draft_edit?'<div class="citebox"><div class="eyebrow">Model suggestion · verify first</div><p>'+esc(x.draft_edit)+'</p></div>':'')+'<label>Disposition<select id="state">'+['Open','Keep','Revise','Remove','Follow up'].map(k=>'<option '+(d.state===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Revised finding<textarea maxlength="2000" id="edit" placeholder="Keep the speaker, wording and conditions intact.">'+esc(d.edit)+'</textarea></label><label>Review notes<textarea maxlength="4000" id="note" placeholder="Record a source ID and what it establishes.">'+esc(d.note)+'</textarea></label><small>Changes stay in this tab until you export your review. This does not sign an attestation.</small>';
+ ['state','note','edit'].forEach(k=>el(k).oninput=()=>{decisions['row'+current]={...decision(current),state:el('state').value,edit:el('edit').value,note:el('note').value};dirty=true;if(el('filter').value==='pending'&&el('state').value!=='Open'){el('filter').value='all';detail()}rail();document.querySelector('[data-tab="2"]').textContent=decision(current).state==='Open'?'Review':'Review ✓'})
 }
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
  if(d.row!==undefined)go(+d.row);
@@ -319,22 +332,69 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 });
 el('filter').onchange=()=>go(filter()[0]?.i??0);el('choose').onchange=e=>go(+e.target.value);
 
-function download(name,data,mime='application/json'){const u=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:mime+';charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-el('audit').onclick=()=>download(a.audit_file,a);
-el('studyfile').onclick=()=>download('synthetic-study.json',a.study);
-el('export').onclick=()=>{el('summary').textContent=count()+' of '+a.rows.length+' findings reviewed.';el('savebox').showModal()};
+const annotations=['Support','Counterevidence','Qualification','Context'];
+function validNotes(notes,audit){
+ if(!notes||typeof notes!=='object'||Array.isArray(notes))return false;
+ return Object.entries(notes).every(([k,v])=>{
+  if(!/^row(0|[1-9]\d*)$/.test(k)||!audit.rows[+k.slice(3)]||!v||!['Open','Keep','Revise','Remove','Follow up'].includes(v.state)||typeof v.edit!=='string'||typeof v.note!=='string'||v.edit.length>2000||v.note.length>4000)return false;
+  if(v.pins===undefined)return true;
+  return Array.isArray(v.pins)&&new Set(v.pins.map(p=>p.sid)).size===v.pins.length&&v.pins.every(p=>p&&annotations.includes(p.basis)&&audit.study.answers.some(t=>t.source_id===p.sid))
+ })
+}
+function annotate(sid,basis){
+ if(!answer(sid)||basis&&!annotations.includes(basis))return;
+ const prior=decision(current),pins=(prior.pins||[]).filter(p=>p.sid!==sid);
+ if(basis)pins.push({sid,basis});
+ decisions['row'+current]={...prior,pins};dirty=true;
+ const label=document.querySelector('[data-tab="2"]');
+ if(label)label.textContent='Review'+(prior.state==='Open'?'':' ✓')+(pins.length?' · '+pins.length:'')
+}
+document.addEventListener('change',e=>{
+ if(e.target.dataset.pin)annotate(e.target.dataset.pin,e.target.value)
+});
+function pinControl(t){
+ const basis=decision(current).pins?.find(p=>p.sid===t.source_id)?.basis;
+ return '<label class="reviewLink">Your evidence <select aria-label="Your evidence for '+esc(t.source_id)+'" data-pin="'+esc(t.source_id)+'"><option value="">Add to review…</option>'+annotations.map(z=>'<option '+(basis===z?'selected':'')+'>'+z+'</option>').join('')+'</select></label>'
+}
+function reviewedSources(d){
+ if(!d.pins?.length)return '<small>To attach an answer, choose its role under Your evidence in the Evidence tab.</small>';
+ return '<section class="citebox"><h3>Evidence you selected</h3>'+d.pins.map(p=>'<p class="explain">'+src(p.sid)+esc(p.basis)+' · '+esc(answer(p.sid).participant_id)+'</p><blockquote>'+esc(answer(p.sid).text)+'</blockquote>').join('')+'</section>'
+}
+function brief(){
+ const mark=t=>'<p>'+esc(t)+'</p>';
+ const body=a.rows.map((x,i)=>{
+  const d=decision(i);
+  let evidence=(d.pins||[]).map(p=>{
+   const t=answer(p.sid);
+   return '<blockquote><small>'+esc(p.basis)+' · '+esc(t.participant_id)+' · '+esc(t.source_id)+' · '+esc(t.origin||t.question)+'</small>'+mark(t.text)+'</blockquote>'
+  }).join('');
+  return '<article><small>'+esc(x.case_id)+' &nbsp; / &nbsp; '+esc(d.state)+'</small><h2>'+esc(x.finding)+'</h2><div class="verdict">'+esc(words[x.verdict])+' &nbsp; · &nbsp; '+esc(words[x.citation])+'</div>'+
+    (d.edit?'<h3>Researcher rewrite</h3>'+mark(d.edit):'')+(d.note?'<h3>Reviewer notes</h3>'+mark(d.note):'')+
+    (evidence?'<h3>Evidence selected by reviewer</h3>'+evidence:'<p class="muted">No source selected by the reviewer.</p>')+
+    '<h3>Checks to revisit</h3>'+x.notes.map(mark).join('')+mark(x.action)+x.citations.map(q=>mark('Quoted as '+q.participant_id+' · '+words[q.status]+' · '+(q.matching_source_ids.join(', ')||'No match'))).join('')+
+    x.views.map(v=>'<h3>'+esc(v.view)+' · '+esc(v.source_id)+'</h3>'+mark(v.risk)+mark('Try this task — '+v.test)).join('')+'</article>'
+ }).join('');
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Research review · '+esc(a.study.title)+'</title><style>body{margin:3em auto;padding:0 6%;max-width:820px;font:16px/1.5 -apple-system,system-ui,sans-serif;color:#183834;overflow-wrap:anywhere}p,blockquote,h2{white-space:pre-wrap}p{margin:.45em 0}h1,h2{letter-spacing:-.035em;line-height:1.22;margin:.45em 0}h3{margin:1.2em 0 0;font-size:1em}.muted,footer{color:#546361;font-size:.9em}article{border-top:1px solid #aac5bf;padding:2em 0;margin-top:1em}small{color:#006960;font-weight:650}.verdict{color:#0d685c;font-weight:600}blockquote{border-left:3px solid #0b7166;margin:1em 0;padding:.6em 1em;background:#edf7f2}footer{margin:2em 0}@media print{body{margin:0;font-size:11pt}h2,h3,small{break-after:avoid}blockquote,article{break-inside:avoid}}</style><body><small>UX RESEARCH &nbsp; / &nbsp; EVIDENCE REVIEW</small><h1>'+esc(a.study.title)+'</h1>'+mark((privateStudy()?'De-identified study':'Fictional study')+' · '+words[a.mode]+' · '+count()+' of '+a.rows.length+' reviewed · '+a.checked+' answer–finding pairs')+
+ '<p class="muted">This brief includes reviewer-selected excerpts only. Checks describe the original claims. Rewrites require a separate check. Risks are hypotheses. Keep this file private.</p>'+body+'<footer>'+esc(a.time_utc)+' · '+esc(a.audit_file)+'<br>Study digest · '+esc(a.study_sha256)+'</footer></body></html>'
+}
+el('savebrief').onclick=()=>{download('insight-brief-'+a.study_sha256.slice(0,10)+'.html',brief(),'text/html');el('savebox').close()};
+
+function download(name,data,mime='application/json'){const u=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data)],{type:mime+';charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+el('audit').onclick=()=>download(privateStudy()?'local-study-'+a.study_sha256.slice(0,10)+'.json':a.audit_file,a);
+el('studyfile').onclick=()=>download(privateStudy()?'local-study.json':'synthetic-study.json',a.study);
+el('export').onclick=()=>{el('summary').textContent=count()+' of '+a.rows.length+' findings reviewed. '+(privateStudy()?'Briefs, Markdown and workspace files can include interview text. Store them privately. ':'')+(token?'Save a full workspace to reopen your study and notes from Home.':'');el('savebox').showModal()};
 el('closereview').onclick=()=>el('savebox').close();
-el('savejson').onclick=()=>{download('tonightly-review-'+a.study_sha256.slice(0,10)+'.json',{schema:'review.v1',study:a.study_sha256,results:a.rows_sha256,decisions});dirty=false;el('savebox').close()};
+el('savejson').onclick=()=>{download('insight-notes-'+a.study_sha256.slice(0,10)+'.json',{schema:'review.v1',study:a.study_sha256,results:a.rows_sha256,decisions});dirty=false;el('savebox').close()};
 const md=s=>String(s||'').replace(/([\\<>\[\]*_#~|!])/g,'\\$1').replace(/\x60/g,'\\'+String.fromCharCode(96)).replace(/\r?\n/g,' ');
 el('savemd').onclick=()=>{
- let out=['# '+md(a.study.title),'Synthetic interviews · '+words[a.mode]+' · Human review required',count()+' of '+a.rows.length+' reviewed · '+a.checked+' source checks',md(a.audit_file)+' · '+a.time_utc,'This handoff records suggested changes separately. Uncited does not imply disagreement. Potential impact is hypothetical.'];
- a.rows.forEach((x,i)=>{const d=decision(i);out.push('## '+md(x.case_id)+' · '+md(x.finding),'**'+words[x.verdict]+'** · '+words[x.citation]+' · '+x.cited.length+'/'+x.speakers.length+' speakers cited',...x.citations.map(q=>'Quote as '+md(q.participant_id)+' · “'+md(q.quote)+'” · '+words[q.status]+' · '+q.matching_source_ids.map(md).join(', ')),...x.notes.map(md),md(x.action),...x.views.map(v=>'**'+md(v.view)+'** ('+md(v.source_id)+', '+words[v.feature]+') · '+md(v.risk)+' '+md(v.test)),'**Researcher** · '+d.state,md(d.edit),md(d.note),'### Source ledger',...a.study.answers.map(t=>'- '+md(t.source_id)+' · '+md(t.participant_id)+' · '+words[x.relations[t.source_id]]+' · '+md(t.text)))});
- download('tonightly-review.md',out.filter(Boolean).join('\n\n'),'text/markdown');el('savebox').close()
+ let out=['# '+md(a.study.title),dataLabel()+' · '+words[a.mode]+' · Human review required',count()+' of '+a.rows.length+' reviewed · '+a.checked+' source checks',md(a.audit_file)+' · '+a.time_utc,'This handoff records suggested changes separately. Uncited does not imply disagreement. Potential impact is hypothetical.'];
+ a.rows.forEach((x,i)=>{const d=decision(i);out.push('## '+md(x.case_id)+' · '+md(x.finding),'**'+words[x.verdict]+'** · '+words[x.citation]+' · '+x.cited.length+'/'+x.speakers.length+' speakers cited',...x.citations.map(q=>'Quote as '+md(q.participant_id)+' · “'+md(q.quote)+'” · '+words[q.status]+' · '+q.matching_source_ids.map(md).join(', ')),md(a.study.cases[i].origin),md(a.study.cases[i].report_text),...x.notes.map(md),md(x.action),...x.views.map(v=>'**'+md(v.view)+'** ('+md(v.source_id)+', '+words[v.feature]+') · '+md(v.risk)+' '+md(v.test)),'**Researcher** · '+d.state,md(d.edit),md(d.note),...(d.pins||[]).map(p=>'Reviewer link · '+md(p.sid)+' · '+md(p.basis)),'### Source ledger',...a.study.answers.map(t=>'- '+md(t.source_id)+' · '+md(t.participant_id)+' · '+md(t.origin)+' · '+md(t.question)+' · '+words[x.relations[t.source_id]]+' · '+md(t.text)))});
+ download('insight-review-'+a.study_sha256.slice(0,10)+'.md',out.filter(Boolean).join('\n\n'),'text/markdown');el('savebox').close()
 };
 el('restore').onclick=()=>el('restorefile').click();el('restorefile').onchange=async e=>{
  try{const file=e.target.files[0];if(!file||file.size>5000000)throw Error();const b=JSON.parse(await file.text());
  if(b.schema!=='review.v1'||b.study!==a.study_sha256||b.results!==a.rows_sha256||typeof b.decisions!=='object'||Array.isArray(b.decisions))throw Error();
- for(let [k,v] of Object.entries(b.decisions)){if(!/^row\d+$/.test(k)||!a.rows[+k.slice(3)]||!['Open','Keep','Revise','Remove','Follow up'].includes(v.state)||typeof v.edit!=='string'||typeof v.note!=='string')throw Error()}
+ if(!validNotes(b.decisions,a))throw Error();
  if(dirty&&!confirm('Replace your unsaved notes with this review?'))return;
  decisions=b.decisions;dirty=false;el('filter').value='all';go(0,2);toast('Review loaded.')
  }catch{toast('Choose a review JSON from these exact results.')}finally{e.target.value=''}
@@ -345,9 +405,14 @@ const blankAnswer=i=>({source_id:'S'+i,participant_id:'P'+i,question:'Interview'
 
 function error(t=''){el('error').hidden=!t;el('error').textContent=t}
 
-function reset(d){el('rawbox').hidden=true;el('run').disabled=false;draft=copyObject(d);editorTab=0;el('agree').checked=false;error();form()}
+function reset(d){
+ const local=d.data_type==='deidentified';
+ el('editorOptions').hidden=local;
+ el('privacyNote').textContent=local?'De-identified study. Edits and checks stay in this session. Save your work before closing.':'Use fictional material here. Reports and logs are saved under data/private/insights.';
+ el('engine').value='offline';el('engine').hidden=local;el('consent').hidden=true;
+ el('rawbox').hidden=true;el('run').disabled=false;draft=copyObject(d);editorTab=0;el('agree').checked=false;error();form()}
 
-function field(label,obj,key,area=false,wide=false){let f=document.createElement('label');f.textContent=label;if(wide)f.className='long';let input=document.createElement(area?'textarea':'input');input.value=obj[key]||'';input.oninput=()=>{obj[key]=input.value;el('agree').checked=false};f.append(input);return f}
+function field(label,obj,key,area=false,wide=false){let f=document.createElement('label');f.textContent=label;if(wide)f.className='long';let input=document.createElement(area?'textarea':'input');input.value=obj[key]||'';input.oninput=()=>{obj[key]=input.value;if(previewing)window.refreshCount();el('agree').checked=false};f.append(input);return f}
 
 function group(cls='stack'){let d=document.createElement('div');d.className=cls;return d}
 
@@ -356,14 +421,17 @@ function button(title,action,cls='tiny'){let b=document.createElement('button');
 function remove(list,i){return button('Remove',()=>{list.splice(i,1);form()},'tiny danger')}
 
 function form(){
- const nav=el('editnav'),host=el('form');nav.replaceChildren();host.replaceChildren();el('agree').checked=false;
+ const nav=el(previewing?'previewNav':'editnav'),host=el(previewing?'previewForm':'form');
+ if(previewing)window.refreshCount();nav.replaceChildren();host.replaceChildren();el('agree').checked=false;
  ['Answers · '+draft.answers.length,'Findings · '+draft.cases.length,'Design features'].forEach((t,i)=>nav.append(button(t,()=>{editorTab=i;form()},editorTab===i?'active':'')));
  host.append(field('Study title',draft,'title'));
  if(editorTab===0){
- draft.answers.forEach((t,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Source ID',t,'source_id'),field('Participant',t,'participant_id'),field('Question',t,'question',false,true),remove(draft.answers,i));box.append(row,field('Answer',t,'text',true));host.append(box)});
+ draft.answers.forEach((t,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Source ID',t,'source_id'),field('Participant',t,'participant_id'),field('Question',t,'question',false,true),remove(draft.answers,i));if(t.origin){let hint=group('small');hint.textContent=t.origin;box.append(hint)}box.append(row,field('Answer',t,'text',true));host.append(box)});
  host.append(button('+ Add answer',()=>{let n=1;while(draft.answers.some(x=>x.source_id==='S'+n))n++;draft.answers.push(blankAnswer(n));form();host.lastChild.scrollIntoView({block:'center'})},''))
  }else if(editorTab===1){
- draft.cases.forEach((c,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Finding ID',c,'case_id'),field('Claim to check',c,'finding',true,true),remove(draft.cases,i));box.append(row);
+ draft.cases.forEach((c,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Finding ID',c,'case_id'),field('Claim to check',c,'finding',true,true),remove(draft.cases,i));
+ if(c.report_text){let original=document.createElement('details'),title=document.createElement('summary'),text=document.createElement('p');title.textContent=c.origin+' · Compare original';text.textContent=c.report_text;original.className='small';original.append(title,text);box.append(original)}
+ box.append(row);
  c.claimed_citations.forEach((q,j)=>{let row=group('fieldrow');row.append(field('Attributed to',q,'participant_id'),field('Source ID (optional)',q,'source_id'),field('Verbatim quote',q,'quote',true,true),remove(c.claimed_citations,j));box.append(row)});
  box.append(button('+ Add quotation',()=>{c.claimed_citations.push({participant_id:'',quote:''});form()}));host.append(box)});
  host.append(button('+ Add finding',()=>{let n=1;while(draft.cases.some(x=>x.case_id==='F'+n))n++;draft.cases.push(blankCase(n));form();host.lastChild.scrollIntoView({block:'center'})},''))
@@ -417,7 +485,7 @@ if(token){
   }catch(e){error(e.message)}
  };
  el('blank').onclick=()=>reset({title:'New synthetic study',data_type:'synthetic',answers:[blankAnswer(1)],cases:[blankCase(1)],design:{}});
- el('demo').onclick=()=>reset(boot.study);
+ el('demo').onclick=async()=>{try{if(boot)return reset(boot.study);const res=await fetch('/pilot');if(!res.ok)throw Error();reset(await res.json())}catch{error('Could not load the pilot.')}};
  el('bench').onclick=async()=>{try{let res=await fetch('/inputs');if(!res.ok)throw Error();reset(await res.json())}catch{error('Unable to load frozen inputs. Check the local server and input hashes.')}};
  el('import').onclick=()=>el('openfile').click();
  el('openfile').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>750000)throw Error();const res=await fetch('/import',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:await f.text()});
@@ -433,10 +501,10 @@ if(token){
  busy=true;error();dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=true);el('run').textContent='Checking every answer…';
  try{const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({data:d,mode,consent:el('agree').checked})});const body=await res.json();
  if(!res.ok){error('Stopped. '+body.error+' Previous results are unchanged.');return}
- a=body.audit;decisions={};dirty=false;current=0;tab=0;picked='';subset='focus';el('filter').value='all';dlg.close();draw();el('list').scrollTop=0;scrollTo(0,0);toast('Report saved in '+body.folder)
+ a=body.audit;decisions={};dirty=false;current=0;tab=0;picked='';subset='focus';el('filter').value='all';dlg.close();draw();el('list').scrollTop=0;scrollTo(0,0);toast(body.folder?'Report saved in '+body.folder:'Complete. Your review stays in this session.')
  }catch{error('Connection lost. Check the local server and run log before retrying.')}
  finally{busy=false;dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=false);el('run').textContent='Run all checks →';el('agree').checked=false}
  }
 }
-draw();
+if(a)draw();
 </script></body></html>

@@ -1,4 +1,4 @@
-"""Run a complete, source-linked review of a synthetic study."""
+"""Review confirmed interview claims. CLI input and public examples are synthetic."""
 import argparse
 import json
 import subprocess
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts import insight_rules as rules, paired_eval as pair, semantic_probe as cli
 from scripts.pilot import ROOT
+from scripts.study_match import Finder, generalize
 from scripts.insight_rules import Stop, require, parse, clean, exact, ident, string
 
 EXAMPLE = ROOT / 'data/development/insight_demo.json'
@@ -44,7 +45,9 @@ def digest(value):
 def read(path):
     require(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_BYTES,
             'Choose a regular synthetic JSON file smaller than 750 KB.')
-    return clean(parse(path.read_text(encoding='utf-8-sig')))
+    value = clean(parse(path.read_text(encoding='utf-8-sig')))
+    require(value['data_type']=='synthetic','Use the browser session for de-identified studies.')
+    return value
 
 
 def benchmark():
@@ -53,7 +56,10 @@ def benchmark():
 
 def payload(data):
     # Never pass proposal assumptions, reference labels, prior results or review notes.
-    return pair.encode(dict(answers=data['answers'], cases=data['cases']))
+    def select(row,keys):
+        return {k:v for k,v in row.items() if k in keys}
+    return pair.encode(dict(answers=[select(t,('source_id','participant_id','text','question')) for t in data['answers']],
+                            cases=[select(c,('case_id','finding','claimed_citations')) for c in data['cases']]))
 
 
 def structured(raw, data):
@@ -88,6 +94,7 @@ def structured(raw, data):
 
 
 def request(data, log, arm='structured'):
+    require(data['data_type']=='synthetic','Private studies cannot use cloud inference.')
     prompt = payload(data)
     system = SYSTEM if arm == 'structured' else pair.SYSTEMS['direct']
     require(arm in ('structured','direct') and len(prompt.encode()) <= 100_000 and
@@ -112,6 +119,10 @@ def results(data, docs=None):
     rows = [rules.assemble(data,c,index,docs[c['case_id']] if docs is not None else None)
             for c in data['cases']]
     require(all(row['relations'].keys()==index.keys() for row in rows), 'Incomplete source matrix.')
+    if 'extraction' in data or data['data_type']=='deidentified':
+        finder = Finder(index)
+        for row in rows:
+            generalize(row,index,finder)
     return rows
 
 
@@ -169,6 +180,7 @@ def controls():
 def analyze(data, mode, log):
     require(mode in ('offline','saved','live'), 'Choose a supported review mode.')
     data = clean(data)
+    require(mode=='offline' or data['data_type']=='synthetic', 'Use offline checks with de-identified data.')
     controls()
     require(len(payload(data).encode()) <= MAX_BYTES, 'Study too large.')
     docs = None
@@ -185,7 +197,8 @@ def analyze(data, mode, log):
 
 
 def files():
-    names = ['citation_checker.py','scripts/pilot.py','scripts/paired_eval.py','scripts/semantic_probe.py',
+    names = ['scripts/study_files.py','scripts/study_import.py','scripts/study_match.py','scripts/studio.html',
+             'citation_checker.py','scripts/pilot.py','scripts/paired_eval.py','scripts/semantic_probe.py',
              'scripts/full_scan.py','scripts/insight.py','scripts/insight_rules.py','scripts/insight.html',
              'scripts/insight_eval.py','scripts/insight_app.py','scripts/reference_version.py',
              'scripts/check_review.py','scripts/review_pair.py','scripts/score_pair.py','scripts/insight_check.py','scripts/evidence_gate.py','start.py']
@@ -200,6 +213,7 @@ def verify(audit):
             'Review or source version differs. Use the matching code.')
     data, log = clean(audit['study']), audit['log']
     mode = audit['mode']
+    require(mode=='offline' or data['data_type']=='synthetic','Incompatible study method.')
     require(data==audit['study'] and digest(data)==audit['study_sha256'] and mode in ('offline','saved','live'),
             'Study or mode changed.')
     docs = None
@@ -226,10 +240,17 @@ def html(audit, token=''):
     raw = json.dumps(audit,ensure_ascii=False,separators=(',',':')).replace('&',r'\u0026').replace('<',r'\u003c').replace('>',r'\u003e')
     template = TEMPLATE.read_text(encoding='utf8')
     require(template.count('@@AUDIT@@') == 1, 'Missing report template.')
+    if token:
+        studio = TEMPLATE.with_name('studio.html').read_text(encoding='utf8')
+        template = template.replace('<body>', '<body><div id="desk" hidden>', 1).replace('</main>', '</main></div>', 1)
+        before, boundary, after = template.rpartition('</body>')
+        require(boundary, 'Missing page boundary.')
+        template = before+studio+boundary+after
     return template.replace('@@TOKEN@@',token).replace('@@AUDIT@@',raw)
 
 
 def save(audit, command, lines, *, local=False, render=False, name='insight'):
+    require(audit.get('study',{}).get('data_type','synthetic')=='synthetic', 'Private sessions are memory only.')
     now = datetime.now(timezone.utc)
     dest = PRIVATE if local else ROOT/'reports'
     log = (dest if local else ROOT)/'RUN_LOG.md'

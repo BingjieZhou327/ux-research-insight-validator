@@ -3,15 +3,20 @@
 ## Purpose
 
 Can a correct quote lead a UX researcher to the wrong conclusion?
-The Validator checks a draft finding against every supplied interview
+Import your own interviews and a draft report. The Validator checks each confirmed finding against every supplied interview
 answer. It shows whose words were quoted, how much support the claim has
 and which perspectives could change a design decision.
 
 ## Install
 
-Use Python 3.10+ and a modern browser. No packages or API keys are needed.
-For the full history, install Git and clone the contribution branch for
-[PR #1](https://github.com/BingjieZhou327/ux-research-insight-validator/pull/1).
+Use Python 3.10+ and a modern browser with JavaScript. TXT, Markdown,
+CSV and DOCX work with Python alone. For a selectable PDF, the app tries
+pdftotext, then native PDFKit on macOS or an installed pypdf on other
+systems. If unavailable, paste the text. No login or key is needed offline.
+
+For a source ZIP, extract it and open a terminal beside `start.py`.
+For branch history, install Git and use the [PR #1 branch](https://github.com/BingjieZhou327/ux-research-insight-validator/pull/1).
+Check that `start.py` is present in your version.
 
 ```sh
 git clone --branch contrib/bingjie-z-insight-validator https://github.com/BingjieZhou327/ux-research-insight-validator.git
@@ -19,33 +24,36 @@ cd ux-research-insight-validator
 python3 --version
 ```
 
-With the source ZIP, extract it and open a terminal in the folder containing
-`start.py`. Only a Git checkout can verify branch history. Keep every input
-fictional. All included interviews are synthetic.
-
 ## Usage
 
 ```sh
 python3 start.py
 ```
 
-The browser opens a local study. If it stays closed, copy the printed
-loopback URL. Keep the terminal open. Press Control-C to stop the server.
+Keep Terminal open. If the browser stays closed, open the printed local
+address. Press Control-C to stop the server.
 
-1. **Start with F02.** Compare P04's exact excerpt to the full privacy condition. Under **Design impact**, inspect the gap and the proposed usability task.
-2. **Try your own study.** In **Edit study**, paste text, enter answers and findings, or open an exported study JSON. Preview identifiers, add quotations and set proposal features. **Run all checks** processes the complete supplied study.
-3. **Inspect the evidence.** Follow source IDs, search all answers and check the support and counterevidence. Use **Review** to edit or flag a finding. **Export review** downloads a Markdown handoff or resumable review JSON.
-4. **Replay saved study** opens the earlier Claude comparison at T05. Compare P01 with P05. Open T12 to see a correct quotation paired with an unsupported inference. Expand **Why the reference matters** for the sensitivity analysis.
+### Example with a new study
 
-Browser runs stay under the ignored `data/private/insights/` directory. Notes
-stay in the tab until exported. A matching study and result digest are needed
-to reload them. Input changes never overwrite a saved run.
+1. Choose **New analysis**. Upload or paste the complete interview transcripts on the left. Add a research report on the right. For a fictional library reservation study use [interviews.csv](data/development/library/interviews.csv) and [report.md](data/development/library/report.md). Leave local processing selected.
+2. Choose **Preview findings**. Check the answers, questions, IDs and quotations against the imported text. Remove non-findings, split combined claims and add anything missing. Optionally describe design features.
+3. Choose **Confirm & analyze**. The library example has five answers and five findings. Inspect the 25 pairs. In F01, R2 explicitly disagrees with a group claim. In F02, the quotation belongs to R1. Find the exact reply about email reminders in F03.
+4. Click an answer ID and use **Your evidence** to attach a passage and its role. Use **Design impact** to inspect conditions and **Review** to keep, rewrite, remove or follow up. Human links and edits leave the computed results intact.
+5. Choose **Export review**. The printable brief includes selected passages. Open it locally to print or save as PDF. Markdown includes every answer. **Save full workspace** keeps the analysis and notes together. Choose **Open workspace** from Home in this version to resume.
+6. For a separate example, choose **Try Tonightly demo**. Open F02 to see a dropped privacy condition. **Replay saved study** opens the earlier comparison at T05. Check the source of the quote in T12 and what that sentence can actually establish.
 
-| Mode | Purpose | Connection |
+| Data and method | What runs | Where data goes |
 |---|---|---|
-| Offline rules | A conservative screen of English wording, attribution, scope, conditions and topic cues | None |
-| Saved study | Recompute the original comparison and inspect its source links with additional checks | None |
-| Claude Code + checks | Request a relation for every answer and finding, then check citations and proposed excerpts | Internet, school Claude Code sign-in and one confirmed batch |
+| De-identified, default | Local extraction, quote checks, scope and wording rules, ranked passages, researcher review | This session only. Export explicitly to keep a copy. |
+| Fictional, offline | Same local workflow. Also allows the synthetic examples | Local run files in ignored `data/private/insights/` |
+| Fictional, optional Claude Code | Two independent choices. Select verbatim passages from the report and/or judge every answer against every confirmed finding | Separate confirmation for each call. Uses your signed-in CLI and internet. |
+| Saved study | Replays the original comparison with its recorded inputs | Local, no model request |
+
+Use only authorized, de-identified material. Remove personal details before
+import. Keep files and exports outside the repository and private. This
+single-user application has no account service, cloud storage or automatic
+session recovery. Do not expose the server on a network. Use fictional text
+for any shared demo. The app has no built-in OCR or audio transcription.
 
 ## Test and reproduce
 

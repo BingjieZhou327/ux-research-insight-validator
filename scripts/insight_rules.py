@@ -1,4 +1,4 @@
-"""Evidence checks for one synthetic study. No file, model or reference access."""
+"""Evidence checks for one supplied study. No file, model or reference access."""
 import json
 import re
 
@@ -7,7 +7,7 @@ from scripts.full_scan import scan, unique_keys
 from scripts.semantic_probe import Stop, require
 
 # These screen common contact and credential formats. They cannot establish consent.
-RISK = re.compile(r'(?i)(?:[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:sk-|gh[pousr]_|github_pat_)'
+RISK = re.compile(r'(?i)(?:(?<![\w.+-])[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:sk-|gh[pousr]_|github_pat_)'
                   r'[\w-]{14,}|\b(?:api[ _-]?key|password|secret|access_token)\s*[:=]|'
                   r'\b\d{3}[- .]\d{3}[- .]\d{4}\b|/Users/[^/]+/|/home/[^/]+/|'
                   r'-----BEGIN [A-Z ]*PRIVATE KEY-----|\bBearer\s+[\w.~-]{10,})')
@@ -34,7 +34,7 @@ def string(value, limit=2400):
     require(isinstance(value, str) and value.strip() and len(value) <= limit and
             not re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]', value),
             'Missing, empty, too long or invalid text.')
-    require(not RISK.search(value), 'Possible personal information or credential. Use synthetic text only.')
+    require(not RISK.search(value), 'Possible personal information or credential. Remove identifying details before continuing.')
     return value.strip()
 
 
@@ -45,28 +45,34 @@ def ident(value):
 
 
 def clean(data):
-    exact(data, ('data_type', 'answers', 'cases'), ('title', 'design'))
-    require(data['data_type'] == 'synthetic', 'Only synthetic interviews are accepted.')
+    exact(data, ('data_type', 'answers', 'cases'), ('title', 'design', 'extraction'))
+    require(data['data_type'] in ('synthetic','deidentified'), 'Use fictional or authorized de-identified interviews.')
     for k, cap in [('answers', 200), ('cases', 40)]:
         require(isinstance(data[k], list) and 1 <= len(data[k]) <= cap,
                 f'Provide 1 to {cap} entries for {k}.')
     require(len(data['answers']) * len(data['cases']) <= 2000, 'Split this study into fewer findings per audit.')
-    out = dict(data_type='synthetic', title=string(data.get('title', 'Untitled study'), 120),
+    out = dict(data_type=data['data_type'], title=string(data.get('title', 'Untitled study'), 120),
                answers=[], cases=[], design={})
+    if 'extraction' in data:
+        require(data['extraction'] in ('rules','claude') and
+                (data['data_type']=='synthetic' or data['extraction']=='rules'), 'Invalid extraction method.')
+        out['extraction']=data['extraction']
     ids, people, keys = set(), set(), set()
     for a in data['answers']:
-        exact(a, ('participant_id', 'source_id', 'text'), ('question',))
+        exact(a, ('participant_id', 'source_id', 'text'), ('question','origin'))
         sid, pid = ident(a['source_id']), ident(a['participant_id'])
         require(sid.lower() not in ids, 'Duplicate source ID. Each answer needs a unique ID.')
         ids.add(sid.lower())
         people.add(pid)
-        text = string(a['text'])
+        text = string(a['text'],12000)
         require(normalize(text), 'The answer has no words.')
         out['answers'].append(dict(source_id=sid, participant_id=pid, text=text,
                                    question=string(a.get('question', 'Interview'), 500)))
+        if 'origin' in a:
+            out['answers'][-1]['origin']=string(a['origin'],120)
     require(len({p.lower() for p in people}) == len(people), 'Ambiguous participant IDs.')
     for c in data['cases']:
-        exact(c, ('case_id', 'finding'), ('claimed_citations',))
+        exact(c, ('case_id', 'finding'), ('claimed_citations','origin','report_text'))
         cid = ident(c['case_id'])
         require(cid.lower() not in keys, 'Duplicate finding ID.')
         keys.add(cid.lower())
@@ -76,7 +82,7 @@ def clean(data):
         for q in cites:
             exact(q, ('participant_id', 'quote'), ('source_id',))
             pid = ident(q['participant_id'])
-            require(pid in people, 'A cited participant is missing from the interviews.')
+            require(pid in people, 'Verify the quoted speaker on '+cid+'. The ID must match the participant list.')
             txt = string(q['quote'])
             require(normalize(txt), 'An empty quotation cannot be checked.')
             claim = dict(participant_id=pid, quote=txt)
@@ -84,6 +90,9 @@ def clean(data):
                 claim['source_id'] = ident(q['source_id'])
             checked.append(claim)
         out['cases'].append(dict(case_id=cid, finding=string(c['finding'], 1200), claimed_citations=checked))
+        for key,cap in (('origin',120),('report_text',12000)):
+            if key in c:
+                out['cases'][-1][key] = string(c[key],cap)
     design = data.get('design', {})
     require(isinstance(design, dict) and set(design) <= TOPICS.keys() and
             all(v in ('included', 'missing', 'unknown') for v in design.values()),
@@ -123,7 +132,7 @@ TOPICS = {
 UNIVERSAL = r'\b(?:everyone|everybody|all (?:\w+ )?(?:users?|people|interviewees|participants|respondents|customers)|every (?:user|participant|respondent|person|interviewee|customer)|unanimous\w*)\b'
 MOST = r'\b(?:most (?:users|people|participants|respondents|customers)|(?:the |a )?majority of)\b'
 ONLY = r'\b(?:only (?:priorities|criteria|factors|considerations|things|needs|requirements)|nothing else|sole (?:factor|priority|criterion)|care only about|only care about)\b'
-CONDITION = r'\b(?:only if|if i (?:could|can)|provided that|unless|as long as|on condition that)\b'
+CONDITION = r'只有|除非|前提是|\b(?:only if|if i (?:could|can)|provided that|unless|as long as|on condition that)\b'
 
 
 def topics(text):
@@ -136,6 +145,10 @@ def scope(finding):
         return 'exclusive'
     if re.search(r'\bnot (?:all|every\w*)\b', f):
         return 'specific'
+    if re.match(r'(?:所有|每位|每个|全部)(?:用户|受访者|参与者)',f):
+        return 'all'
+    if re.match(r'(?:多数|大多数|超过一半的)(?:用户|受访者|参与者)',f):
+        return 'most'
     if re.search(UNIVERSAL, f):
         return 'all'
     return 'most' if re.search(MOST, f) else 'specific'
@@ -166,18 +179,22 @@ def cited(index, q):
 
 def names(finding, people):
     plain = re.sub(r'["“].+?["”]', '', finding)
-    return {p for p in people if re.search(r'(?<!\w)'+re.escape(p)+r'(?!\w)', plain, re.I)}
+    return {p for p in people if re.search(r'(?<![a-z0-9_])'+re.escape(p)+r'(?![a-z0-9_])', plain, re.I)}
+
+
+ATTRIBUTION = re.compile(
+    r'\s*([a-zA-Z0-9_.-]+)(?:\s+(?:said|stated|wrote|reported)\s*[:,]?|'
+    r'\s*(?:说|表示|提到)\s*[：:，,]?)\s*["“](.+?)["”][.!。！]?\s*', re.I)
 
 
 def quote_claim(c):
-    f = c['finding']
-    return bool(re.fullmatch(r'\s*[\w.-]+ (?:said|stated|wrote|reported)\s*[:,]?\s*["“].+?["”][.!]?\s*', f, re.I))
+    return bool(ATTRIBUTION.fullmatch(c['finding']))
 
 
 def verbatim_ids(c, index):
     if not quote_claim(c):
         return set()
-    pid, text = re.match(r'\s*([\w.-]+).*?["“](.+)["”]', c['finding']).groups()
+    pid, text = ATTRIBUTION.fullmatch(c['finding']).groups()
     if pid not in {t['participant_id'] for t in index.values()}:
         return set()
     return set(check_citation(index, pid, text)['claimed_participant_matches'])
@@ -203,6 +220,10 @@ def personal_relation(claim, answer, pid):
     start=pid.lower()+' '
     f=normalize(claim).lower().rstrip('.!?')
     t=normalize(answer).lower().rstrip('.!?')
+    cn = re.fullmatch(re.escape(pid.lower())+r'\s*(不|没)?(需要|希望|想要|喜欢|想|使用|愿意)(.+?)[。！？]?', f)
+    reply = re.fullmatch(r'我(不|没)?(需要|希望|想要|喜欢|想|使用|愿意)(.+?)[。！？]?',t)
+    if cn and reply and cn.groups()[1:]==reply.groups()[1:] and not re.search('不|没|如果|除非|只有',cn[3]):
+        return 'support' if cn[1]==reply[1] else 'counter'
     if not f.startswith(start) or not t.startswith('i '):
         return None
     rest=f[len(start):]
@@ -246,6 +267,9 @@ def literal_turn(f, answer, pid):
 
 
 def group_relation(claim, text):
+    cn=re.fullmatch(r'(?:所有|每位|每个|全部|多数|大多数|超过一半的)(?:用户|受访者|参与者)都?(.+)',claim)
+    if cn:
+        return personal_relation('pid'+cn[1],text,'pid')
     """Check a narrow class of first-person declarations for group quantifiers."""
     m = re.fullmatch(r'(?:'+UNIVERSAL+'|'+MOST+r'(?: (?:the )?participants)?)\s+'
                      r'(want|like|prefer|need|use|require|support|request|expect|accept|welcome)s?\s+(.+)',
@@ -340,11 +364,13 @@ def assemble(data, c, index, model=None):
     named = names(c['finding'], people)
     qstatus = next((q['status'] for q in cites if q['status'] != 'exact_match'),
                    'exact_match' if cites else 'not_applicable')
-    if quote_claim(c) and not cites:
-        who, text = re.match(r'\s*([\w.-]+).*?["“](.+)["”]', c['finding']).groups()
-        if who in people:
-            cites = [cited(index, dict(participant_id=who, quote=text))]
-            qstatus = cites[0]['status']
+    if quote_claim(c):
+        # Preserve explicit per-finding attribution even if an edited citation cites a different person.
+        speaker, phrase = ATTRIBUTION.fullmatch(c['finding']).groups()
+        if speaker in people and not any(q['participant_id']==speaker and normalize(q['quote'])==normalize(phrase) for q in cites):
+            cites.insert(0,cited(index,dict(participant_id=speaker,quote=phrase)))
+            if cites[0]['status'] != 'exact_match' or qstatus == 'not_applicable':
+                qstatus = cites[0]['status']
     rules, cues = local(c, index, cites)
     views, rejected, notes = [], [], []
     for q in cites:
@@ -383,6 +409,9 @@ def assemble(data, c, index, model=None):
             if index[sid]['participant_id'] not in named and labels[sid] != 'context':
                 labels[sid] = 'context'
                 notes.append('Excluded evidence about another speaker from the personal claim.')
+    if not cites and re.fullmatch(r'["“][^"”]+["”][.!。！]?', c['finding']):
+        labels = {sid:'context' for sid in index}
+        notes.append('The quotation lacks a speaker. Check who said it before drawing a conclusion.')
     for s, k in dict.fromkeys(cues):
         if k == 'condition' and any(ss == s and topic != 'condition' for ss, topic in cues):
             continue

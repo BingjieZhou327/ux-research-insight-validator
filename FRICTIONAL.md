@@ -395,3 +395,53 @@ Inspect `scripts/insight_rules.py`, `tests/test_insight.py`,
 [the offline terminal record](reports/workbench-terminal.txt) and the
 linked audits in `RUN_LOG.md`. Compare T05 with T12 in the saved study,
 then repeat the speaker mutation independently of the original scores.
+
+## 2026-12-18 — Bring a different study to the review
+
+### Attempts
+
+Starting inside Tonightly made the sample look like the only possible
+input. Bingjie asked for a tool a researcher could use with a different
+interview report. The new home separates an empty study, a fictional
+demo and a saved workspace. A second fictional study about library room
+reservations exercises the actual import path.
+
+### Friction and response
+
+A test with an unattributed quotation initially returned a supporting
+answer because normalizing the quotation marks left the literal words.
+The new check withholds attribution, keeps related passages available
+for inspection and prompts for the speaker. A separate test checks that
+editing the citation alone cannot rewrite the name in the original claim.
+
+During a browser trial the printable brief's closing body tag also
+matched the page assembly code. The mobile check exposed text from the
+script in the page. The template now inserts the editor at the final
+boundary. The launcher test checks for a single home page. Returning home,
+restoring a selected source and a rewrite, switching to the separate demo
+and importing another file were checked in a local WebKit session.
+
+### Human and AI contributions
+
+Bingjie identified the difference between a demonstration and a reusable
+workflow, limited the product to UX interviews and called for a full check
+before any verdict. ChatGPT implemented the import, review and export
+changes and ran the checks with fictional materials. The existing signed
+review covers the original experiment. No new attestation was issued.
+
+### Learning and uncertainty
+
+A complete matrix tells us which confirmed answers were examined. It
+cannot establish that a PDF was read in the right order or that the
+researcher caught every claim. A person can inspect the converted sources,
+restore missing material and attach their own evidence without changing
+machine outputs. Real research material stays in a local, de-identified
+session. No new live performance claim follows from these tests.
+
+### Traceable process
+
+See the synthetic CSV and draft in `data/development/library/`, the
+regressions in `tests/test_studio.py` and `tests/launch_smoke.py`.
+Run `python3 tests/launch_smoke.py` to check file import, coverage,
+private-session behavior and rejection of an edited computed verdict.
+Then compare a proposed rewrite with the evidence it cites.
