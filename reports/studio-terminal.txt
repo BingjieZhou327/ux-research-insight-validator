@@ -1,0 +1,34 @@
+40c09409d3beb7e326ed62b8f633681bdce6fb2d
+Python 3.12.16
+PASS | privacy patterns | index, tracked files and HEAD history
+PASS | honesty checks | replay, scores, source links and simulated faults
+LIMIT | a complete response can still misread the speaker
+Human review and signature are separate. No signature issued.
+Audit: reports/gate-20261218T075219742563Z.json
+PASS | limited privacy pattern screen | 125 files
+PASS | frozen data hashes, missing answer and false attribution controls
+PASS | Ran 174 tests in 1.137s
+PASS | offline | 40/40 links | JSON and HTML replay | insight-20261218T075221435918Z.json
+PASS | offline | 180/180 links | JSON and HTML replay | insight-20261218T075221467295Z.json
+PASS | saved | 180/180 links | JSON and HTML replay | insight-20261218T075221517133Z.json
+Supplemental | synthetic | post-hoc | frozen v2 agreement
+Run 1 | local_rules | verdict 10/12 | quoted 4/4 | omission cues 3/3
+Verdict misses | T01, T07
+T11 | E-P02-Q2 | schedule fit | found
+T11 | E-P03-Q2 | public transit access | found
+T11 | E-P04-Q2 | venue accessibility | found
+SIMULATION ONLY | T05 | supported -> insufficient_evidence | wrong_participant
+Coverage measures returned rows. Inspect meaning by hand.
+Audit: reports/supplement-20261218T075221568696Z.json
+PASS | offline checks finished | no model, signature or publication
+Check record: reports/workbench-check-20261218T075221603431Z.json
+PASS | home has no embedded study
+PASS | wrong host, origin and missing token are blocked
+PASS | unrelated CSV + Markdown upload, 25 checks, resume, tamper rejection, private mode without new records
+PASS | demo loads on request with 40 checks
+PASS | saved study through the local editor | 180 checks, no new model call
+PASS | new interview input, counterexample, saved HTML and verified JSON
+PASS | server exits on Control-C
+PASS | Pasted interviews and findings | IDs, quotes, invalid line rejection
+PASS | Saved model replay | sensitivity table, T05 source comparison, T12 attribution
+PASS | UI logic with stubs | finding, cue, reviewer notes, filters, exports, restore, editor, consent, error

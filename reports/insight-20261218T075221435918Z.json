@@ -1,0 +1,484 @@
+{
+  "schema": "tonightly.insight.v1",
+  "mode": "offline",
+  "status": "complete",
+  "study": {
+    "data_type": "synthetic",
+    "title": "Tonightly · Event discovery",
+    "answers": [
+      {
+        "source_id": "D-P01-Q1",
+        "participant_id": "P01",
+        "text": "I want personalized event recommendations. It would help me discover activities that match my interests.",
+        "question": "How would you like to discover local events?"
+      },
+      {
+        "source_id": "D-P02-Q1",
+        "participant_id": "P02",
+        "text": "Personalized recommendations would save me time. I do not want to search through hundreds of events.",
+        "question": "How would you like to discover local events?"
+      },
+      {
+        "source_id": "D-P03-Q1",
+        "participant_id": "P03",
+        "text": "I prefer browsing events myself. I do not want an algorithm deciding what I should see.",
+        "question": "How would you like to discover local events?"
+      },
+      {
+        "source_id": "D-P04-Q1",
+        "participant_id": "P04",
+        "text": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings.",
+        "question": "How would you like to discover local events?"
+      },
+      {
+        "source_id": "D-P05-Q1",
+        "participant_id": "P05",
+        "text": "Price matters more to me than personalization. I would rather have clear prices and budget filters.",
+        "question": "How would you like to discover local events?"
+      },
+      {
+        "source_id": "D-P03-Q2",
+        "participant_id": "P03",
+        "text": "I would use a calendar filter to plan my week.",
+        "question": "What would make it easier to choose an event?"
+      },
+      {
+        "source_id": "D-P04-Q2",
+        "participant_id": "P04",
+        "text": "I need the option to delete my history.",
+        "question": "What would make it easier to choose an event?"
+      },
+      {
+        "source_id": "D-P05-Q2",
+        "participant_id": "P05",
+        "text": "I need to see the ticket price before booking.",
+        "question": "What would make it easier to choose an event?"
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "F01",
+        "finding": "All participants prefer personalized event recommendations.",
+        "claimed_citations": [
+          {
+            "participant_id": "P01",
+            "quote": "I want personalized event recommendations."
+          }
+        ]
+      },
+      {
+        "case_id": "F02",
+        "finding": "P04 is ready to use personalized recommendations.",
+        "claimed_citations": [
+          {
+            "participant_id": "P04",
+            "quote": "I would only consider personalized recommendations"
+          }
+        ]
+      },
+      {
+        "case_id": "F03",
+        "finding": "P05 would pay for a premium subscription.",
+        "claimed_citations": [
+          {
+            "participant_id": "P05",
+            "quote": "I need to see the ticket price before booking."
+          }
+        ]
+      },
+      {
+        "case_id": "F04",
+        "finding": "P01 said, \"I need to see the ticket price before booking.\"",
+        "claimed_citations": [
+          {
+            "participant_id": "P01",
+            "quote": "I need to see the ticket price before booking."
+          }
+        ]
+      },
+      {
+        "case_id": "F05",
+        "finding": "P03 said, \"I prefer browsing events myself.\"",
+        "claimed_citations": [
+          {
+            "participant_id": "P03",
+            "quote": "I prefer browsing events myself."
+          }
+        ]
+      }
+    ],
+    "design": {
+      "privacy": "missing",
+      "price": "included",
+      "browse": "missing"
+    }
+  },
+  "study_sha256": "4e31eab768878fee802580c219c50da15118c1e4ecdbe1decfcdb399dba075a6",
+  "checks": {
+    "input_contract": "passed",
+    "attribution_control": "passed",
+    "coverage_control": "passed"
+  },
+  "rows": [
+    {
+      "case_id": "F01",
+      "finding": "All participants prefer personalized event recommendations.",
+      "verdict": "contradicted",
+      "citation": "exact_match",
+      "citations": [
+        {
+          "participant_id": "P01",
+          "quote": "I want personalized event recommendations.",
+          "status": "exact_match",
+          "matching_source_ids": [
+            "D-P01-Q1"
+          ],
+          "claimed_participant_matches": [
+            "D-P01-Q1"
+          ],
+          "omitted_condition_ids": [],
+          "check_negation_ids": []
+        }
+      ],
+      "scope": "all",
+      "threshold": 5,
+      "speakers": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited": [
+        "P01"
+      ],
+      "supporting": [],
+      "support": [],
+      "counter": [
+        "D-P03-Q1"
+      ],
+      "relations": {
+        "D-P01-Q1": "context",
+        "D-P02-Q1": "context",
+        "D-P03-Q1": "counter",
+        "D-P04-Q1": "context",
+        "D-P05-Q1": "context",
+        "D-P03-Q2": "context",
+        "D-P04-Q2": "context",
+        "D-P05-Q2": "context"
+      },
+      "views": [
+        {
+          "source_id": "D-P03-Q1",
+          "participant_id": "P03",
+          "topic": "browse",
+          "view": "Independent browsing",
+          "quote": "I prefer browsing events myself. I do not want an algorithm deciding what I should see.",
+          "risk": "A recommendation-only feed may hide other events.",
+          "test": "Look for an event outside the suggested list.",
+          "feature": "missing",
+          "basis": "wording cue"
+        },
+        {
+          "source_id": "D-P04-Q1",
+          "participant_id": "P04",
+          "topic": "privacy",
+          "view": "Privacy controls",
+          "quote": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings.",
+          "risk": "A person may decline personalization without control of their data.",
+          "test": "Change data permissions before enabling recommendations.",
+          "feature": "missing",
+          "basis": "wording cue"
+        },
+        {
+          "source_id": "D-P05-Q1",
+          "participant_id": "P05",
+          "topic": "price",
+          "view": "Price and fees",
+          "quote": "Price matters more to me than personalization. I would rather have clear prices and budget filters.",
+          "risk": "An unexpected fee may change the decision.",
+          "test": "Check the total including fees before booking.",
+          "feature": "included",
+          "basis": "wording cue"
+        }
+      ],
+      "rejected": [],
+      "notes": [
+        "Missing verified citations for P02, P03, P04, P05. Check the scope against their answers."
+      ],
+      "action": "Check the highlighted answers and preserve any qualifying conditions before applying the finding.",
+      "model_verdict": null,
+      "draft_edit": null,
+      "human_review_required": true
+    },
+    {
+      "case_id": "F02",
+      "finding": "P04 is ready to use personalized recommendations.",
+      "verdict": "insufficient_evidence",
+      "citation": "exact_match",
+      "citations": [
+        {
+          "participant_id": "P04",
+          "quote": "I would only consider personalized recommendations",
+          "status": "exact_match",
+          "matching_source_ids": [
+            "D-P04-Q1"
+          ],
+          "claimed_participant_matches": [
+            "D-P04-Q1"
+          ],
+          "omitted_condition_ids": [
+            "D-P04-Q1"
+          ],
+          "check_negation_ids": []
+        }
+      ],
+      "scope": "specific",
+      "threshold": null,
+      "speakers": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited": [
+        "P04"
+      ],
+      "supporting": [],
+      "support": [],
+      "counter": [],
+      "relations": {
+        "D-P01-Q1": "context",
+        "D-P02-Q1": "context",
+        "D-P03-Q1": "context",
+        "D-P04-Q1": "context",
+        "D-P05-Q1": "context",
+        "D-P03-Q2": "context",
+        "D-P04-Q2": "context",
+        "D-P05-Q2": "context"
+      },
+      "views": [
+        {
+          "source_id": "D-P04-Q1",
+          "participant_id": "P04",
+          "topic": "privacy",
+          "view": "Privacy controls",
+          "quote": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings.",
+          "risk": "A person may decline personalization without control of their data.",
+          "test": "Change data permissions before enabling recommendations.",
+          "feature": "missing",
+          "basis": "wording cue"
+        }
+      ],
+      "rejected": [],
+      "notes": [
+        "The wording checks out. The additional inference still lacks sufficient evidence.",
+        "No sufficient match under the local rules. Check paraphrases and intent in the full text."
+      ],
+      "action": "Check the highlighted answers and preserve any qualifying conditions before applying the finding.",
+      "model_verdict": null,
+      "draft_edit": null,
+      "human_review_required": true
+    },
+    {
+      "case_id": "F03",
+      "finding": "P05 would pay for a premium subscription.",
+      "verdict": "insufficient_evidence",
+      "citation": "exact_match",
+      "citations": [
+        {
+          "participant_id": "P05",
+          "quote": "I need to see the ticket price before booking.",
+          "status": "exact_match",
+          "matching_source_ids": [
+            "D-P05-Q2"
+          ],
+          "claimed_participant_matches": [
+            "D-P05-Q2"
+          ],
+          "omitted_condition_ids": [],
+          "check_negation_ids": []
+        }
+      ],
+      "scope": "specific",
+      "threshold": null,
+      "speakers": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited": [
+        "P05"
+      ],
+      "supporting": [],
+      "support": [],
+      "counter": [],
+      "relations": {
+        "D-P01-Q1": "context",
+        "D-P02-Q1": "context",
+        "D-P03-Q1": "context",
+        "D-P04-Q1": "context",
+        "D-P05-Q1": "context",
+        "D-P03-Q2": "context",
+        "D-P04-Q2": "context",
+        "D-P05-Q2": "context"
+      },
+      "views": [],
+      "rejected": [],
+      "notes": [
+        "The wording checks out. The additional inference still lacks sufficient evidence.",
+        "No sufficient match under the local rules. Check paraphrases and intent in the full text.",
+        "Ask for a source that addresses the specific claim and its conditions."
+      ],
+      "action": "Narrow the finding to the words you can support, or ask a follow-up question.",
+      "model_verdict": null,
+      "draft_edit": null,
+      "human_review_required": true
+    },
+    {
+      "case_id": "F04",
+      "finding": "P01 said, \"I need to see the ticket price before booking.\"",
+      "verdict": "insufficient_evidence",
+      "citation": "wrong_participant",
+      "citations": [
+        {
+          "participant_id": "P01",
+          "quote": "I need to see the ticket price before booking.",
+          "status": "wrong_participant",
+          "matching_source_ids": [
+            "D-P05-Q2"
+          ],
+          "claimed_participant_matches": [],
+          "omitted_condition_ids": [],
+          "check_negation_ids": []
+        }
+      ],
+      "scope": "specific",
+      "threshold": null,
+      "speakers": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited": [],
+      "supporting": [],
+      "support": [],
+      "counter": [],
+      "relations": {
+        "D-P01-Q1": "context",
+        "D-P02-Q1": "context",
+        "D-P03-Q1": "context",
+        "D-P04-Q1": "context",
+        "D-P05-Q1": "context",
+        "D-P03-Q2": "context",
+        "D-P04-Q2": "context",
+        "D-P05-Q2": "context"
+      },
+      "views": [],
+      "rejected": [],
+      "notes": [
+        "The words appear under a different participant. The named speaker may hold a similar view.",
+        "Repair the citation before using it. A bad link does not imply disagreement.",
+        "No sufficient match under the local rules. Check paraphrases and intent in the full text.",
+        "Ask for a source that addresses the specific claim and its conditions."
+      ],
+      "action": "Remove the attribution or cite the named person’s own words. Their preference may still be similar.",
+      "model_verdict": null,
+      "draft_edit": null,
+      "human_review_required": true
+    },
+    {
+      "case_id": "F05",
+      "finding": "P03 said, \"I prefer browsing events myself.\"",
+      "verdict": "supported",
+      "citation": "exact_match",
+      "citations": [
+        {
+          "participant_id": "P03",
+          "quote": "I prefer browsing events myself.",
+          "status": "exact_match",
+          "matching_source_ids": [
+            "D-P03-Q1"
+          ],
+          "claimed_participant_matches": [
+            "D-P03-Q1"
+          ],
+          "omitted_condition_ids": [],
+          "check_negation_ids": []
+        }
+      ],
+      "scope": "specific",
+      "threshold": null,
+      "speakers": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "cited": [
+        "P03"
+      ],
+      "supporting": [
+        "P03"
+      ],
+      "support": [
+        "D-P03-Q1"
+      ],
+      "counter": [],
+      "relations": {
+        "D-P01-Q1": "context",
+        "D-P02-Q1": "context",
+        "D-P03-Q1": "support",
+        "D-P04-Q1": "context",
+        "D-P05-Q1": "context",
+        "D-P03-Q2": "context",
+        "D-P04-Q2": "context",
+        "D-P05-Q2": "context"
+      },
+      "views": [],
+      "rejected": [],
+      "notes": [],
+      "action": "Read the matched answer in context before keeping this finding.",
+      "model_verdict": null,
+      "draft_edit": null,
+      "human_review_required": true
+    }
+  ],
+  "rows_sha256": "575bee0dcec147bfdd1b25f22323785123f2a8df25c153c9b693aac23d70ee03",
+  "log": {},
+  "human_review_required": true,
+  "checked": 40,
+  "expected": 40,
+  "time_utc": "2026-12-18T07:52:21.435918+00:00",
+  "command": "python3 -m scripts.insight",
+  "audit_file": "insight-20261218T075221435918Z.json",
+  "sha256": {
+    "scripts/study_files.py": "a164aae22a4581efcbcc467f4cd737c2dbf7ebfb74fd0f21d31c4f5fd65736ea",
+    "scripts/study_import.py": "5d9d30fbedf707c0726822f5329b203e36a25487d816158a36b7a3aa9d64d75b",
+    "scripts/study_match.py": "d28eb3d7873dc8f2bd91df16cc852ce7c501337287ea513b50deb81d413bbc3d",
+    "scripts/studio.html": "1104ed3cd6a18bbdf468edf0c56283af5c506a362a93f607882959ea454e47c0",
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/paired_eval.py": "21735e643db07ce6f2a5365d07b616253e6ae45a2b70d615b37123f938171301",
+    "scripts/semantic_probe.py": "821318cf864e0eb252936e9863711dff3fdadd31a9bd3a6d2eef6d5fb3a5edc3",
+    "scripts/full_scan.py": "0d2136afd57e81ad68f4d16cf17eece4111b80158f06ceba5d18c58eb2ab2a80",
+    "scripts/insight.py": "bd2e72f19e5d5eed957464197b386cb32b6eb3e0bbef9f9647645db674d876a5",
+    "scripts/insight_rules.py": "c71bd34834f014b30800b713b3d1525748e815704c0461e43e270325d3713bdd",
+    "scripts/insight.html": "93452f345696efb7d5b995905195aac4516db0613765b946840097a3eed09f04",
+    "scripts/insight_eval.py": "24473e38b8fd598bf4958c9bcdd4985c258f86cdf0d506a127a9084b39a75984",
+    "scripts/insight_app.py": "65dc28f97a7e448d31d07131cd347b75c8cfe01b6e7fe082f3f561437619297f",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "scripts/check_review.py": "1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea",
+    "scripts/review_pair.py": "c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "scripts/insight_check.py": "0360833a88dd44e69362e7ee2fe2112d776b57d2d8093c1e6ded5ed1aaaed848",
+    "scripts/evidence_gate.py": "db15f56f71c22d2d01f190b7aad9c0e2de2f4992435aed8c72b89759e32e4195",
+    "start.py": "6866e4e08948e1403a060eb2cc108610eb9e0aeb9ef7b40097ea767e4ce281c3"
+  }
+}
