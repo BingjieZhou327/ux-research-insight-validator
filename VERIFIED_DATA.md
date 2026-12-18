@@ -86,10 +86,10 @@ The later checks cannot retrospectively guarantee model behavior.
 Complete this section personally only after inspecting the evidence.
 An unsigned section means human review is pending. No software signs it.
 
-- [ ] I checked the staged files and publication scope for private content.
-- [ ] I traced the score, T05 and the sensitivity results to the saved records.
-- [ ] I distinguished the simulated fault from the live model output and reviewed the limits above.
+- [x] I checked the staged files and publication scope for private content.
+- [x] I traced the score, T05 and the sensitivity results to the saved records.
+- [x] I distinguished the simulated fault from the live model output and reviewed the limits above.
 
-Reviewer signature or initials (your own entry) ____________________
+Reviewer signature or initials (your own entry)  Bingjie Zhou
 
-Date ____________________    Reviewed gate audit filename ____________________
+Date 2026-12-17    Reviewed gate audit filename gate-20261218T002718428686Z.json

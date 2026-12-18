@@ -259,3 +259,15 @@ LIMIT | a complete response can still misread the speaker
 Human review and signature are separate. No signature issued.
 Audit: reports/gate-20261218T002718428686Z.json
 ```
+
+## 2026-12-18T00:40:49.980689+00:00 — Pre-publication evidence checks
+
+Command: `python3 -m scripts.evidence_gate`
+
+```text
+PASS | privacy patterns | index, tracked files and HEAD history
+PASS | honesty checks | replay, scores, source links and simulated faults
+LIMIT | a complete response can still misread the speaker
+Human review and signature are separate. No signature issued.
+Audit: reports/gate-20261218T004049980689Z.json
+```
