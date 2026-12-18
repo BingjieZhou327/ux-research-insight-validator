@@ -1,5 +1,7 @@
 # Reviewing a Tonightly finding
 
+For importing interviews, replaying the saved study and exporting review notes, see the [workbench guide](workbench/insight.card.md).
+
 Use the report before turning a claim about event discovery into a feature
 recommendation. It shows who was quoted and lets you compare a draft with
 the full answer and a proposed design.

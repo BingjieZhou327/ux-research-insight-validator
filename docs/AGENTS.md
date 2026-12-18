@@ -1,5 +1,7 @@
 # Tonightly pilot review instructions
 
+Follow the [editable study workflow](workbench/AGENTS.md) for new studies. The instructions here cover the original experiments.
+
 ## 1. Executive summary
 
 Check the supplied summary drafts against the fictional Tonightly interviews.

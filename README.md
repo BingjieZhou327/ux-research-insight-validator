@@ -2,17 +2,16 @@
 
 ## Purpose
 
-Can a correct quote lead a UX researcher to the wrong conclusion? This
-project checks whether a finding preserves the speaker's words, the scope
-of the claim and conditions that could change a design decision. It uses
-fictional Tonightly interviews. A researcher reviews the meaning of each claim.
+Can a correct quote lead a UX researcher to the wrong conclusion?
+The Validator checks a draft finding against every supplied interview
+answer. It shows whose words were quoted, how much support the claim has
+and which perspectives could change a design decision.
 
 ## Install
 
-Use Git and Python 3.10 or later. The offline checks use only the Python
-standard library. No packages, model login or API key are needed. From a
-directory where you want a new checkout, run the following commands.
-Keep the full Git history so that the evidence check can inspect it.
+Use Python 3.10+ and a modern browser. No packages or API keys are needed.
+For the full history, install Git and clone the contribution branch for
+[PR #1](https://github.com/BingjieZhou327/ux-research-insight-validator/pull/1).
 
 ```sh
 git clone --branch contrib/bingjie-z-insight-validator https://github.com/BingjieZhou327/ux-research-insight-validator.git
@@ -20,46 +19,86 @@ cd ux-research-insight-validator
 python3 --version
 ```
 
-The branch above contains the full submission for [PR #1](https://github.com/BingjieZhou327/ux-research-insight-validator/pull/1).
-While the PR is open, the default branch contains the earlier prototype.
+With the source ZIP, extract it and open a terminal in the folder containing
+`start.py`. Only a Git checkout can verify branch history. Keep every input
+fictional. All included interviews are synthetic.
 
 ## Usage
 
-Run the tests and evidence check first in the clean checkout. Then open
-the pilot review and replay the saved comparison. The last three commands
-append entries to `RUN_LOG.md` and write local reports. Use a fresh checkout
-for a repeat release check so those outputs do not change its inputs.
+```sh
+python3 start.py
+```
+
+The browser opens a local study. If it stays closed, copy the printed
+loopback URL. Keep the terminal open. Press Control-C to stop the server.
+
+1. **Start with F02.** Compare P04's exact excerpt to the full privacy condition. Under **Design impact**, inspect the gap and the proposed usability task.
+2. **Try your own study.** In **Edit study**, paste text, enter answers and findings, or open an exported study JSON. Preview identifiers, add quotations and set proposal features. **Run all checks** processes the complete supplied study.
+3. **Inspect the evidence.** Follow source IDs, search all answers and check the support and counterevidence. Use **Review** to edit or flag a finding. **Export review** downloads a Markdown handoff or resumable review JSON.
+4. **Replay saved study** opens the earlier Claude comparison at T05. Compare P01 with P05. Open T12 to see a correct quotation paired with an unsupported inference. Expand **Why the reference matters** for the sensitivity analysis.
+
+Browser runs stay under the ignored `data/private/insights/` directory. Notes
+stay in the tab until exported. A matching study and result digest are needed
+to reload them. Input changes never overwrite a saved run.
+
+| Mode | Purpose | Connection |
+|---|---|---|
+| Offline rules | A conservative screen of English wording, attribution, scope, conditions and topic cues | None |
+| Saved study | Recompute the original comparison and inspect its source links with additional checks | None |
+| Claude Code + checks | Request a relation for every answer and finding, then check citations and proposed excerpts | Internet, school Claude Code sign-in and one confirmed batch |
+
+## Test and reproduce
+
+In a fresh directory, run the following without a model or API key.
+The last two commands append log entries and create timestamped reports.
+The second includes the tests, the pilot, a local comparison, a replay of
+the original pair and deliberate failure checks.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m scripts.evidence_gate
-python3 -m scripts.validate
-python3 -m scripts.review_pair
+python3 -m scripts.insight_check
+python3 -m scripts.insight --saved
 ```
 
-Stop if a command fails. Open each printed HTML review path in a browser.
-In the pilot, keep proposal A selected and compare P04 in Clipped and
-Restored. The draft regains P04's privacy condition while the feature gap
-remains. In the paired review, inspect T05 and the two speakers' own words.
+Open the printed HTML locally or append `--open` to the last command.
+Run `python3 tests/launch_smoke.py` to exercise the real local server.
+To check the browser logic with stub elements, optionally use Node 18+
+and `node tests/insight_ui.cjs`. The Node suite does not test visual layout.
+For a release, run `python3 -m scripts.evidence_gate` in a full Git
+checkout **before** any command that changes tracked files, or after
+reviewing and staging changes. Inspect any failure before proceeding.
 
 ## Validation and design decisions
 
-The citation check matches wording to a speaker. A separate check asks whether the
-interview supports the inference. Combining the two would obscure T05,
-where the right attribution and the intended preference are different questions.
+| Question | Recorded result | Where to check |
+|---|---|---|
+| Did the original comparison agree with the reviewed reference? | Direct 11/12, Validator 12/12. Both matched 4/4 citation statuses. The order reverses under the draft. Both matched all 11 unchanged verdicts. | [Original capture](reports/paired-terminal.txt) and [sensitivity analysis](reports/honest-20261217T220423707993Z.md) |
+| What can a local wording screen catch? | 10/12 verdicts, 4/4 quoted cases and 3/3 targeted source and topic cues for T11. It missed T01 and T07, two paraphrased group claims. | [Offline check](reports/workbench-terminal.txt) and `python3 -m scripts.insight_eval` |
+| Can an incorrect relation survive a complete response? | A false T05 support tag passed the old aggregation. The new verbatim check removes that support. The wrong-speaker flag remains. | Run the same offline check. The simulation has its own record and never enters a score. |
 
-In [one paired run](reports/paired-terminal.txt) on synthetic data, direct
-Claude agreed with the frozen reference on 11 of 12 verdicts and the
-Validator on 12 of 12. Both matched all four quotation statuses. Changing
-to the earlier reference reversed the ordering. On the 11 cases whose
-verdict labels stayed the same, both matched every verdict. This comparison
-does not establish a general accuracy advantage. The [failure experiment](reports/honest-20261217T220423707993Z.md)
-shows how a complete response can still misinterpret a speaker.
+T05 concerns wording that P05 used. P01 also wanted the whole price.
+Flagging a wrong speaker separately avoids attributing an opposite
+preference to P01. In T12, knowing the event price tells us too little
+about paying for a subscription. A missing relation stops the review.
+An unmentioned preference stays unknown after a complete check.
+A person reviews the passages and decides how to revise the finding.
+
+The primary experiment used a single paired run on synthetic cases. The
+new offline screen was developed with those cases already visible. Its cue
+count measures source and topic matches. Neither comparison establishes
+general accuracy, independent validation or actual product impact.
+
+See [how to use the editor](docs/workbench/insight.card.md),
+[the workflow for an agent](docs/workbench/AGENTS.md) and
+[the new evidence boundary](docs/workbench/validation.md).
+The first [signed attestation](VERIFIED_DATA.md) covers the original
+comparison only. [Decisions and failures](FRICTIONAL.md) and the
+[run log](RUN_LOG.md) preserve the separate development records.
 
 ## AI use
 
 ChatGPT assisted with implementation, synthetic examples, tests and
-documentation. Claude Code supplied the live comparison judgments. The
+documentation. Claude Code supplied the original live comparison judgments. ChatGPT also implemented and tested the new local workflow. Its supplemental multi-run live protocol is optional and separate. The
 student reviewed the AI-assisted reference decisions before freezing v2.
 Only the optional live workflows need a network connection and a signed-in
 Claude Code CLI. Keep references and review notes outside the model inputs.
@@ -74,7 +113,14 @@ Read the [verified-data attestation](VERIFIED_DATA.md), [recorded terminal outpu
 and [run log](RUN_LOG.md). The reference decision for T05 changes the
 ordering. Inspect the sensitivity report before interpreting the comparison.
 
-## Pilot review details
+## Original pilot and research scripts
+
+To reproduce the original read-only pilot, run `python3 -m scripts.validate`.
+Use `python3 -m scripts.review_pair` for the standalone sensitivity review.
+Both work offline from the supplied records. The workflows below retain the
+original experimental protocol and their own output files.
+
+### Pilot review details
 
 Open the printed `Review` path in a browser with JavaScript enabled. On a desktop, `python3 -m scripts.validate --open` runs the same review and opens it for you. Each run writes a timestamped JSON audit under `reports/` and appends the command and output to `RUN_LOG.md`. Successful runs also save a matching HTML page. The page includes the full synthetic responses. Keep private data out of these inputs.
 

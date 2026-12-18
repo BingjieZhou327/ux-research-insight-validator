@@ -1,0 +1,111 @@
+{
+  "title": "Tonightly · Event discovery",
+  "data_type": "synthetic",
+  "answers": [
+    {
+      "source_id": "D-P01-Q1",
+      "participant_id": "P01",
+      "question": "How would you like to discover local events?",
+      "text": "I want personalized event recommendations. It would help me discover activities that match my interests."
+    },
+    {
+      "source_id": "D-P02-Q1",
+      "participant_id": "P02",
+      "question": "How would you like to discover local events?",
+      "text": "Personalized recommendations would save me time. I do not want to search through hundreds of events."
+    },
+    {
+      "source_id": "D-P03-Q1",
+      "participant_id": "P03",
+      "question": "How would you like to discover local events?",
+      "text": "I prefer browsing events myself. I do not want an algorithm deciding what I should see."
+    },
+    {
+      "source_id": "D-P04-Q1",
+      "participant_id": "P04",
+      "question": "How would you like to discover local events?",
+      "text": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings."
+    },
+    {
+      "source_id": "D-P05-Q1",
+      "participant_id": "P05",
+      "question": "How would you like to discover local events?",
+      "text": "Price matters more to me than personalization. I would rather have clear prices and budget filters."
+    },
+    {
+      "participant_id": "P03",
+      "source_id": "D-P03-Q2",
+      "text": "I would use a calendar filter to plan my week.",
+      "question": "What would make it easier to choose an event?"
+    },
+    {
+      "participant_id": "P04",
+      "source_id": "D-P04-Q2",
+      "text": "I need the option to delete my history.",
+      "question": "What would make it easier to choose an event?"
+    },
+    {
+      "participant_id": "P05",
+      "source_id": "D-P05-Q2",
+      "text": "I need to see the ticket price before booking.",
+      "question": "What would make it easier to choose an event?"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "F01",
+      "finding": "All participants prefer personalized event recommendations.",
+      "claimed_citations": [
+        {
+          "participant_id": "P01",
+          "quote": "I want personalized event recommendations."
+        }
+      ]
+    },
+    {
+      "case_id": "F02",
+      "finding": "P04 is ready to use personalized recommendations.",
+      "claimed_citations": [
+        {
+          "participant_id": "P04",
+          "quote": "I would only consider personalized recommendations"
+        }
+      ]
+    },
+    {
+      "case_id": "F03",
+      "finding": "P05 would pay for a premium subscription.",
+      "claimed_citations": [
+        {
+          "participant_id": "P05",
+          "quote": "I need to see the ticket price before booking."
+        }
+      ]
+    },
+    {
+      "case_id": "F04",
+      "finding": "P01 said, \"I need to see the ticket price before booking.\"",
+      "claimed_citations": [
+        {
+          "participant_id": "P01",
+          "quote": "I need to see the ticket price before booking."
+        }
+      ]
+    },
+    {
+      "case_id": "F05",
+      "finding": "P03 said, \"I prefer browsing events myself.\"",
+      "claimed_citations": [
+        {
+          "participant_id": "P03",
+          "quote": "I prefer browsing events myself."
+        }
+      ]
+    }
+  ],
+  "design": {
+    "privacy": "missing",
+    "price": "included",
+    "browse": "missing"
+  }
+}

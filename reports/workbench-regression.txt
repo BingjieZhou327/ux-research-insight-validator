@@ -1,0 +1,6 @@
+ERROR: test_clipped_negation_is_visible (test_insight.RulesTests.test_clipped_negation_is_visible)
+UnboundLocalError: cannot access local variable 'notes' where it is not associated with a value
+ERROR: test_no_false_opposition_to_recommendations (test_insight.RulesTests.test_no_false_opposition_to_recommendations)
+UnboundLocalError: cannot access local variable 'notes' where it is not associated with a value
+Ran 155 tests in 1.408s
+FAILED (errors=2)

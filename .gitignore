@@ -9,3 +9,5 @@ data/private/
 *.key
 *.pem
 tonightly-review-*.json
+tonightly-review*.md
+synthetic-study*.json

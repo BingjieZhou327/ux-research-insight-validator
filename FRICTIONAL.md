@@ -349,3 +349,49 @@ The release check replayed the comparison and screened tracked files. The studen
 
 Commit: 2e99932684 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/2e99932684f9d5222e5caad1739224ca326ea3f4) · [VERIFIED_DATA.md](VERIFIED_DATA.md). [Run log](RUN_LOG.md).
 Inspect with `git show --stat 2e99932684`.
+
+## 2026-12-18 — Turn the recorded comparison into a usable study review
+
+### Attempts
+
+The existing branch at `9b84080` could reproduce the pilot and the paired
+run. Reviewing another study required changing fixtures or writing code.
+The new workflow accepts synthetic answers, findings, quotes and a proposal
+through one local editor. It keeps the saved experiment in a separate replay.
+
+### Friction and response
+
+A complete response can still link the wrong speaker. In a simulation,
+E-P05-Q2 was deliberately labeled support for a verbatim P01 attribution.
+The original aggregator returned supported alongside wrong_participant.
+The new guard checks wording and speaker together before counting support.
+The original model response remains untouched.
+
+A broad negative-word rule could mistake P02's dislike of lengthy searches
+for rejection of recommendations. The check now asks which preference
+the words refer to. A separate regression for a clipped negative exposed an
+initialization error. See [the selected failure lines](reports/workbench-regression.txt)
+from `python3 -m unittest discover -s tests -v`. The fix initializes reviewer
+notes first and restricts the warning to the sentence containing the quote.
+
+### Human and AI contributions
+
+The student set the requirements to check all supplied answers, separate
+citation errors from opposition and keep unsupported claims uncertain.
+ChatGPT implemented the local editor, evidence rules, tests, documentation
+and replay in this extension. Claude's earlier recorded responses supply
+the saved comparison. No new live responses are claimed here.
+
+### Learning and uncertainty
+
+Local rules missed the paraphrases in T01 and T07. The targeted omission
+cues are useful prompts for reading the sources. They do not prove that
+all underrepresented views were detected. Meaning and design impact still
+need a person's judgment.
+
+### Traceable process
+
+Inspect `scripts/insight_rules.py`, `tests/test_insight.py`,
+[the offline terminal record](reports/workbench-terminal.txt) and the
+linked audits in `RUN_LOG.md`. Compare T05 with T12 in the saved study,
+then repeat the speaker mutation independently of the original scores.
