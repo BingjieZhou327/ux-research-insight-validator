@@ -1,5 +1,10 @@
 # Frictional Log
 
+> After the initial Frictional scan, the student used ChatGPT to add the
+> evidence links below. These retrospective notes use public commit IDs
+> from the local Git history. The original entries and dates are preserved.
+> See [the ID map](docs/publication-history.md) for earlier local IDs.
+
 ## 2026-12-17 — Project baseline inspection
 
 ### Starting point
@@ -30,6 +35,13 @@ Passing these unit tests only establishes that
 the tested citation-checking behaviors work.
 The full evaluation dataset has not yet been assessed.
 
+**Traceable process** (retrospective evidence link)
+
+The initial snapshot preserves the pilot checker and its tests.
+
+Commit: fdef9efe71 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/fdef9efe71b55dd957d7460b4fe4278b686e1a25) · [citation_checker.py](citation_checker.py).
+Inspect with `git show --stat fdef9efe71`.
+
 ## 2026-12-17 — Same quote, different claims
 
 ### Observation
@@ -58,6 +70,13 @@ The rule checks whose words are cited. A participant may be quoted while
 disagreeing with the finding. A reviewer still needs to read the answers.
 Other phrasings and claims about subgroups need separate review.
 
+**Traceable process** (retrospective evidence link)
+
+The earlier failure is in [the before log](reports/scope-before.txt). The passing rerun includes the Every participant regression.
+
+Commit: 689757905d · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/689757905d635e46db344c2b4b5cd1de94b797fa) · [reports/scope-after.txt](reports/scope-after.txt). [Run log](RUN_LOG.md).
+Inspect with `git show --stat 689757905d`.
+
 ## 2026-12-17 — A speaker can be cited while a condition disappears
 
 ### Question and experiment
@@ -82,6 +101,13 @@ summary with intact citations. The check leaves its meaning unevaluated.
 A paraphrase may preserve a point even when the exact excerpt is missing.
 The reviewer should read the summary alongside the original response.
 
+**Traceable process** (retrospective evidence link)
+
+The probe compared P04's clipped and restored passages while keeping speaker coverage fixed.
+
+Commit: c27a881ec7 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/c27a881ec7f7057df653433265a32848fcfe09ba) · [reports/viewpoint-tests.txt](reports/viewpoint-tests.txt). [Run log](RUN_LOG.md).
+Inspect with `git show --stat c27a881ec7`.
+
 ## 2026-12-17 — A corrected quote can still leave a design question open
 
 ### Decision
@@ -104,6 +130,13 @@ and helped implement and test the comparison. A reviewer needs to check the
 rules against the original answers. Whether participants can actually use
 the controls requires a prototype and a usability test.
 
+**Traceable process** (retrospective evidence link)
+
+The comparison varied the quote and the design independently. Proposal A still lacked privacy controls after restoration.
+
+Commit: a6801b1e73 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/a6801b1e73a32d570b675fe9c44544e5fcfa606b) · [reports/design-tests.txt](reports/design-tests.txt). [Run log](RUN_LOG.md).
+Inspect with `git show --stat a6801b1e73`.
+
 ## 2026-12-17 — Reading a claim, its citations and a design together
 
 ### Friction
@@ -125,6 +158,13 @@ Run `python3 -m unittest discover -s tests -v` to repeat it. ChatGPT helped
 implement the page, the tests and both guides and checked them on a project
 copy. Local review runs are recorded separately in `RUN_LOG.md`. The draft
 themes and the proposed design impacts still need human review.
+
+**Traceable process** (retrospective evidence link)
+
+The integration check exercised the draft and proposal together and rejected a changed speaker.
+
+Commit: 74094f6e87 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/74094f6e87c62f84fdb81bc1eaf151786573aea7) · [reports/review-tests.txt](reports/review-tests.txt). [Run log](RUN_LOG.md).
+Inspect with `git show --stat 74094f6e87`.
 
 ## 2026-12-17 — Finish checking the transcript before reporting
 
@@ -149,6 +189,13 @@ reminder scenarios. Their meaning labels were supplied in advance. A full
 pass cannot establish those labels are correct or detect interviews never
 supplied. The formal benchmark and its review decisions remain separate.
 
+**Traceable process** (retrospective evidence link)
+
+The complete-scan tests included an omitted final answer and checked that no partial verdict was issued.
+
+Commit: f6a7150495 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/f6a715049587997a56e403ce1311d2576f028c41) · [reports/coverage-tests.txt](reports/coverage-tests.txt). [Run log](RUN_LOG.md).
+Inspect with `git show --stat f6a7150495`.
+
 ## 2026-12-17 — Separate reading a turn from aggregating its label
 
 The complete-scan demo deliberately uses supplied relations. It can show
@@ -167,6 +214,13 @@ CLI responses. The optional live command records its own outcome in RUN_LOG.md.
 A preview, test double or failed call provides no evidence of live model
 performance. Both evidence scopes use the same predictions. The formal
 review records and evaluation set are unchanged.
+
+**Traceable process** (retrospective evidence link)
+
+The probe kept supplied annotations out of the model request. The first live attempt stopped because the Claude CLI was missing.
+
+Commit: 199b768b4a · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/199b768b4a2f6b4495549068530ff6ce738e33b3) · [scripts/semantic_probe.py](scripts/semantic_probe.py). [Run log](RUN_LOG.md).
+Inspect with `git show --stat 199b768b4a`.
 
 ## 2026-12-17 — Separate what a person said from what they wanted
 
@@ -188,6 +242,13 @@ and the revision side by side. A file digest identifies the private record
 used to prepare it. It cannot establish independent review or correctness.
 This step does not freeze the benchmark or run the model on it.
 
+**Traceable process** (retrospective evidence link)
+
+T05 and T12 received separate citation and inference reviews. The revised candidate retained the earlier draft for comparison.
+
+Commit: a3eb36d595 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/a3eb36d5956dbe942b4fb333b738c17f468bc9a4) · [data/evaluation/reference/revisions.json](data/evaluation/reference/revisions.json). [Run log](RUN_LOG.md).
+Inspect with `git show --stat a3eb36d595`.
+
 ## 2026-12-17 — Keep a scoring version separate from the proposal
 
 A file check can pass even when a future scorer accidentally reads only
@@ -199,6 +260,13 @@ ChatGPT helped write the version checks and disposable-directory tests.
 They try changing a source, substituting a lock and supplying a different
 digest. These are integrity checks. A student decision and the matching
 run log are needed to document which version was selected.
+
+**Traceable process** (retrospective evidence link)
+
+The student approved v2. The freeze and verification runs recorded 10 retained decisions and two revisions before the comparison.
+
+Commit: b467623ede · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/b467623ede83af206fb81fba684cef8b82eca871) · [data/evaluation/frozen-v2.json](data/evaluation/frozen-v2.json). [Run log](RUN_LOG.md).
+Inspect with `git show --stat b467623ede`.
 
 ## 2026-12-17 — Define the comparison before the live evaluation
 
@@ -214,6 +282,13 @@ tests remove the last answer, duplicate a source ID and change a saved
 prediction. A complete response can still contain a mistaken judgment.
 Only the live pair and offline score audits can establish observed counts.
 
+**Traceable process** (retrospective evidence link)
+
+The protocol preceded inference. The [terminal capture](reports/paired-terminal.txt) records separate calls followed by offline scoring.
+
+Commit: 199b768b4a · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/199b768b4a2f6b4495549068530ff6ce738e33b3) · [docs/comparison.md](docs/comparison.md). [Run log](RUN_LOG.md).
+Inspect with `git show --stat 199b768b4a`.
+
 ## 2026-12-17 — How much did the reference decision matter?
 
 The first live comparison singled out T05 as the only verdict gain.
@@ -227,6 +302,13 @@ draft and checks agreement on unchanged verdicts. These checks explore
 sensitivity to a judgment call. They leave the frozen primary score,
 model replies, prompts and original comparison plan untouched. They
 supply no independent replication or evidence of general superiority.
+
+**Traceable process** (retrospective evidence link)
+
+Replaying the saved pair with the earlier reference reversed the ordering. Excluding T05 left both workflows at 11/11.
+
+Commit: db0e4f0dcf · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/db0e4f0dcf9f8a2ff65d3f41a1967a67f3199c51) · [reports/sensitivity-20261217T215944256292Z.json](reports/sensitivity-20261217T215944256292Z.json). [Run log](RUN_LOG.md).
+Inspect with `git show --stat db0e4f0dcf`.
 
 ## 2026-12-17 — What the parser can miss
 
@@ -242,6 +324,13 @@ support for a verbatim attribution. The procedure leaves the live record
 intact. Read the honest-run audit for the observed behavior. No resulting
 simulation is a model error observed in the original comparison.
 
+**Traceable process** (retrospective evidence link)
+
+The replay rejected the missing relation and the edited decision. The simulated wrong-speaker support still passed structural checks.
+
+Commit: aca42c0a30 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/aca42c0a301d8245074d54029194fc53382e74f0) · [reports/honest-20261217T220423707993Z.md](reports/honest-20261217T220423707993Z.md). [Run log](RUN_LOG.md).
+Inspect with `git show --stat aca42c0a30`.
+
 ## 2026-12-17 — Distinguish a complete response from a credible interpretation
 
 The recorded T05 injection kept every source ID and changed one relation.
@@ -253,3 +342,10 @@ ChatGPT helped draft the data boundary table and the offline privacy and
 consistency checks. The checks compare the staged files with the working
 copies and replay the original comparison. They cannot establish that a
 human reviewed the claims. Signature fields are reserved for the student.
+
+**Traceable process** (retrospective evidence link)
+
+The release check replayed the comparison and screened tracked files. The student recorded the review separately in the signed statement.
+
+Commit: 2e99932684 · [View change](https://github.com/BingjieZhou327/ux-research-insight-validator/commit/2e99932684f9d5222e5caad1739224ca326ea3f4) · [VERIFIED_DATA.md](VERIFIED_DATA.md). [Run log](RUN_LOG.md).
+Inspect with `git show --stat 2e99932684`.

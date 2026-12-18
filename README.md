@@ -1,23 +1,80 @@
 # UX Research Insight Validator
 
+## Purpose
+
+Can a correct quote lead a UX researcher to the wrong conclusion? This
+project checks whether a finding preserves the speaker's words, the scope
+of the claim and conditions that could change a design decision. It uses
+fictional Tonightly interviews. A researcher reviews the meaning of each claim.
+
+## Install
+
+Use Git and Python 3.10 or later. The offline checks use only the Python
+standard library. No packages, model login or API key are needed. From a
+directory where you want a new checkout, run the following commands.
+Keep the full Git history so that the evidence check can inspect it.
+
+```sh
+git clone --branch contrib/bingjie-z-insight-validator https://github.com/BingjieZhou327/ux-research-insight-validator.git
+cd ux-research-insight-validator
+python3 --version
+```
+
+The branch above contains the full submission for [PR #1](https://github.com/BingjieZhou327/ux-research-insight-validator/pull/1).
+While the PR is open, the default branch contains the earlier prototype.
+
+## Usage
+
+Run the tests and evidence check first in the clean checkout. Then open
+the pilot review and replay the saved comparison. The last three commands
+append entries to `RUN_LOG.md` and write local reports. Use a fresh checkout
+for a repeat release check so those outputs do not change its inputs.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m scripts.evidence_gate
+python3 -m scripts.validate
+python3 -m scripts.review_pair
+```
+
+Stop if a command fails. Open each printed HTML review path in a browser.
+In the pilot, keep proposal A selected and compare P04 in Clipped and
+Restored. The draft regains P04's privacy condition while the feature gap
+remains. In the paired review, inspect T05 and the two speakers' own words.
+
+## Validation and design decisions
+
+The citation check matches wording to a speaker. A separate check asks whether the
+interview supports the inference. Combining the two would obscure T05,
+where the right attribution and the intended preference are different questions.
+
+In [one paired run](reports/paired-terminal.txt) on synthetic data, direct
+Claude agreed with the frozen reference on 11 of 12 verdicts and the
+Validator on 12 of 12. Both matched all four quotation statuses. Changing
+to the earlier reference reversed the ordering. On the 11 cases whose
+verdict labels stayed the same, both matched every verdict. This comparison
+does not establish a general accuracy advantage. The [failure experiment](reports/honest-20261217T220423707993Z.md)
+shows how a complete response can still misinterpret a speaker.
+
+## AI use
+
+ChatGPT assisted with implementation, synthetic examples, tests and
+documentation. Claude Code supplied the live comparison judgments. The
+student reviewed the AI-assisted reference decisions before freezing v2.
+Only the optional live workflows need a network connection and a signed-in
+Claude Code CLI. Keep references and review notes outside the model inputs.
+
+## License
+
+See the [reuse notice](LICENSE). No open-source license has been selected.
+
 ## Evidence for the first paired run
 
 Read the [verified-data attestation](VERIFIED_DATA.md), [recorded terminal output](reports/paired-terminal.txt)
 and [run log](RUN_LOG.md). The reference decision for T05 changes the
 ordering. Inspect the sensitivity report before interpreting the comparison.
 
-## What it checks
-
-The validator traces claims about event discovery to fictional Tonightly interviews. It checks who was cited, which selected passages survived editing and whether a proposed design addresses the conditions in those passages.
-
-## Run the offline review
-
-From the root of a fresh clone, use Python 3.10 or newer. The standard library is sufficient. The tests and review work offline without a model, credentials or package installation.
-
-```sh
-python3 -m unittest discover -s tests -v
-python3 -m scripts.validate
-```
+## Pilot review details
 
 Open the printed `Review` path in a browser with JavaScript enabled. On a desktop, `python3 -m scripts.validate --open` runs the same review and opens it for you. Each run writes a timestamped JSON audit under `reports/` and appends the command and output to `RUN_LOG.md`. Successful runs also save a matching HTML page. The page includes the full synthetic responses. Keep private data out of these inputs.
 
