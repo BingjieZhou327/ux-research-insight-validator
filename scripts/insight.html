@@ -4,7 +4,7 @@
 <title>Evidence review · UX Research Insight Validator</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--ink:#122e32;--faint:#617574;--accent:#006e62;--paper:#f4f6f2;--rule:#dce4df;--lite:#e7f5ef;--navy:#113f3e;--bad:#993e25;--warn:#8e580e;--focus:#57b3a2}
+:root{--ink:#122e32;--faint:#617574;--accent:#096a5e;--paper:#f7f8f4;--rule:#dce4df;--lite:#e7f5ef;--navy:#113f3e;--bad:#993e25;--warn:#8e580e;--focus:#57b3a2}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
@@ -33,14 +33,35 @@ label{font-size:13px;color:#425b59;font-weight:630;display:block}
 label>*{font-weight:400;margin-top:5px;font-size:15px}
 p,blockquote,.wrap,h1,h2,h3,.small,.mono{overflow-wrap:anywhere}
 [hidden]{display:none!important}
-.shell{max-width:1360px;margin:auto;padding:0 4vw}
+.shell{max-width:1280px;width:90%;margin:auto}
 .between,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .between{justify-content:space-between}
 .stack{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
-.top{background:white;border-bottom:1px solid var(--rule)}
-.top .shell{min-height:72px}
-.brand{display:flex;gap:11px;align-items:center;font-size:17px;letter-spacing:-.025em;font-weight:720}
+html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--bar,72px) + 16px)}
+.top{position:sticky;top:0;z-index:8;background:#fff;border-bottom:1px solid #d9e3dd}
+.topline{display:flex;align-items:center;height:72px;gap:clamp(16px,2.7vw,38px)}
+.brand{display:inline-flex;gap:10px;align-items:center;font-size:18px;letter-spacing:-.04em;font-weight:720;color:#123937;white-space:nowrap}
 .brand svg{width:34px;height:34px}
+#brandHome{color:inherit;font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;gap:10px}
+#brandHome:disabled{opacity:1;cursor:default}
+#brandHome:hover:enabled{color:var(--accent)}
+.staticLabel{margin-left:auto;font-size:13px;color:var(--faint)}
+.intro>.studyHead{min-width:0;flex:1 1 360px}
+.reviewActions{gap:9px}
+.reviewActions>button,.reviewActions .more{min-height:41px}
+.reviewActions .more{padding:9px;width:42px}
+.menuWrap{position:relative}
+.flyout{border-radius:12px;border:1px solid var(--rule);box-shadow:0 10px 30px #173c351a,0 1px 4px #10382d0a;padding:6px;min-width:200px;position:absolute;top:calc(100% + 8px);right:0;z-index:5;background:white}
+.flyout button{display:flex;width:100%;justify-content:flex-start;text-align:left;font-size:14px;min-height:40px;font-weight:540;gap:10px;border:0;padding:10px 12px;white-space:nowrap}
+.flyout button:hover{background:#edf6f2;color:var(--accent)}
+.flyout button svg{width:17px;height:17px;color:#52706b}
+.flyout hr{border:0;height:1px;background:var(--rule);margin:5px 7px}
+#desk .intro{column-gap:20px}
+#desk .intro .eyebrow{letter-spacing:.09em}
+#desk .side{top:calc(var(--bar,72px) + 14px)}
+#desk #list{max-height:clamp(110px,calc(100vh - var(--bar,72px) - 147px),65vh)}
+#desk .turn{scroll-margin-top:0}
+#detail{min-width:0}
 .intro{margin:30px 0 23px}
 .intro .eyebrow{margin-bottom:8px;color:var(--accent)}
 .sub{margin-top:7px;color:var(--faint);font-size:14px}
@@ -130,27 +151,30 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 .check input{margin:4px 0 0;width:auto}
 .dbot select{width:auto;padding:9px;font-size:14px}
 .error{color:var(--bad);font-weight:590;padding:6px 0}
-#toast{position:fixed;background:#153b39;color:white;top:15px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;box-shadow:0 4px 10px #0001;max-width:90%;z-index:4}
+#toast{position:fixed;background:#153b39;color:white;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:10px;box-shadow:0 4px 16px #0002;width:max-content;max-width:90%;z-index:9;font-size:14px;pointer-events:none}
 .mobile{display:none}
-@media(min-width:1520px){.shell{padding:0 30px}
-}
 @media(max-width:970px){.workspace{gap:14px}
-.shell{padding:0 2.6vw}
+.shell{width:94%}
 .hero,.body{padding:20px}
 .tabs{padding:0 20px;gap:18px}
 .intro{margin:22px 0}
 .brand{font-size:15px}
 .intro .sub{font-size:13px}
-.top button{font-size:13px;padding:10px}
+.topline{gap:18px}
 .item{padding:14px}
 .sidehead{padding:14px}
 .twocol{grid-template-columns:auto}
 }
-@media(max-width:760px){.shell{padding:0 13px}
-.top .shell{padding-top:12px;padding-bottom:12px;gap:9px}
-.top .brand{font-size:15px}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}
+.topline{height:62px;gap:10px}
+.top .brand{font-size:16px}
+#brandHome{gap:7px}
+#desk .intro{display:block}
+.reviewActions{margin-top:14px;gap:7px;flex-wrap:nowrap}
+.reviewActions>button{font-size:13px;padding:10px;min-height:42px}
+#desk .reviewActions .menuWrap{margin-left:auto}
+#desk .intro>.studyHead{width:100%}
 .brand svg{width:28px;height:28px}
-.top .flex{gap:5px}
 .intro{margin:20px 0 14px}
 .intro .sub{font-size:13px}
 .workspace{display:block}
@@ -172,8 +196,6 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 .fieldrow .long{grid-column:1/-1}
 #search{width:100%}
 .between{gap:8px}
-.top .between{justify-content:start}
-.brand{flex-basis:100%}
 .bottom button{padding:10px}
 .status{font-size:11px}
 .small{font-size:12px}
@@ -186,6 +208,8 @@ dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
 .compare th:first-child,.compare td:first-child{text-align:left}
 .compare tbody tr:first-child{background:#eff7f2;font-weight:640}
 .compare .small{max-width:90ch}
+@media(max-width:365px){.reviewActions>button{font-size:12px;padding:9px}.reviewActions>button svg{display:none}}
+@media(max-height:460px){.top{position:relative}html{--bar:0px!important}#desk .side{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
 }
 summary{cursor:pointer;list-style:none}
@@ -198,11 +222,59 @@ summary:before{content:"+ ";color:#066b5e}
 details[open]>summary:before{content:"− "}
 </style>
 </head><body>
-<header class="top"><div class="shell between"><div class="brand">
-<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#06685d"/><path d="M8 17q0-7 8-8v4q-4 1-4 4h4v8H8zm12 0q0-7 8-8v4q-4 1-4 4h4v8h-8z" fill="#cef3cc"/></svg>UX Research Insight Validator</div>
-<div class="flex"><button id="homeLink" hidden>Home</button><button id="replay" hidden>Replay saved study</button><button id="input" hidden>Edit study</button><button id="audit">Audit JSON</button><button class="primary" id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export review</button></div></div></header>
-<main class="shell"><noscript>This local review needs JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</noscript>
-<div class="intro between"><div><div class="eyebrow" id="mode"></div><h1 id="title"></h1><p id="stats" class="sub"></p></div><div class="flex"><button id="studyfile" class="tiny">Study JSON</button><button id="restore" class="tiny">Load review</button><input type="file" id="restorefile" accept=".json" hidden></div></div>
+<header id="mast" class="top">
+ <div class="shell topline">
+  <div class="brand"><button id="brandHome" aria-label="Insight Validator" disabled>
+   <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#096a5e"/><path d="M8 17q0-7 8-8v4q-4 1-4 4h4v8H8zm12 0q0-7 8-8v4q-4 1-4 4h4v8h-8z" fill="#d8facb"/></svg>Insight Validator
+  </button></div>
+  <nav aria-label="Main" id="mainNav" hidden>
+   <button id="homeLink">Home</button>
+   <button id="analysisLink">Analysis</button>
+   <button id="demoLink">Demo</button>
+  </nav>
+  <div id="topTools" hidden>
+   <span class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Local session</span>
+   <button id="resumeBtn" aria-label="Open workspace" title="Open a saved workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 18V6q0-2 2-2h5l2 3h7q2 0 2 2v2M3 19h16l3-8H6z"/></svg><span>Open<span class="longLabel"> workspace</span></span></button>
+   <input type="file" hidden id="resumeFile" accept=".json">
+   <button id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <span id="staticLabel" class="staticLabel">Offline report</span>
+ </div>
+ <div id="trail" hidden>
+  <div class="shell pathRow">
+   <button id="back" class="navBack"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Back<span id="backTarget"></span></span></button>
+   <nav id="steps" aria-label="Analysis steps">
+    <button id="toSources" data-path="sources"><span>1</span>Sources</button>
+    <button id="toPreview" data-path="preview"><span>2</span>Findings</button>
+    <button id="toReview" data-path="review"><span>3</span>Review</button>
+   </nav>
+   <span id="trailLabel" hidden></span>
+   <div class="pathTools">
+    <button class="plain" id="startFresh" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>New analysis</button>
+    <button id="replay" class="plain" hidden>Replay saved study</button>
+    <button id="pilotLink" class="plain" hidden>View demo</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main id="desk" class="shell"><noscript>This local review needs JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</noscript>
+<div class="intro between">
+ <div class="studyHead"><div class="eyebrow" id="mode"></div><h1 id="title"></h1><p id="stats" class="sub"></p></div>
+ <div class="flex reviewActions">
+  <button id="input" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M15 5l4 4m-9 9-4 1 1-4L18 3a2.8 2.8 0 0 1 4 4z"/></svg><span id="editLabel">Edit study</span></button>
+  <button class="primary" id="export"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export review</button>
+  <div class="menuWrap" id="moreWrap">
+   <button id="more" class="more" aria-expanded="false" aria-label="More study actions" aria-controls="moreActions" title="More study actions"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></button>
+   <div class="flyout" id="moreActions" hidden>
+    <button id="restore">Load review</button>
+    <hr>
+    <button id="studyfile">Download study JSON</button>
+    <button id="audit">Download audit JSON</button>
+   </div>
+   <input type="file" id="restorefile" accept=".json" hidden>
+  </div>
+ </div>
+</div>
 <details class="compare card" id="history" hidden><summary>Why the reference matters</summary><div id="comparison"></div></details>
 <div class="workspace">
 <aside class="side"><div class="sidehead"><div class="shead"><h3>Findings <span id="count" class="quiet"></span></h3><select aria-label="Filter findings" id="filter"><option value="all">All findings</option><option value="pending">Unreviewed</option><option value="cite">Citation issues</option><option value="views">Perspectives</option><option value="insufficient_evidence">Insufficient</option><option value="contradicted">Contradicted</option><option value="supported">Supported</option><option value="mixed">Mixed</option></select></div>
@@ -258,7 +330,7 @@ const privateStudy=()=>a?.study.data_type==='deidentified';
 const dataLabel=()=>privateStudy()?'De-identified · Session only':'Synthetic';
 function historyPanel(){
  const saved=a.mode==='saved';el('history').hidden=!saved;
- el('replay').hidden=!token||saved||privateStudy()||!!a.study.extraction;
+ if(!token)el('replay').hidden=true;
  if(!saved)return;
  const titles={frozen_v2:'Frozen v2 · primary',original_draft:'Original draft',unchanged_verdicts:'Unchanged verdicts'};
  const rows=Object.entries(a.log.original_agreement).map(([k,v])=>'<tr><td>'+titles[k]+'</td><td>'+v.direct+'/'+v.total+'</td><td>'+v.validator+'/'+v.total+'</td></tr>').join('');
@@ -274,7 +346,7 @@ function draw(){
 }
 
 function go(i,section=0){current=i;tab=section;subset='focus';picked='';rail();detail();const active=el('list').querySelector('.active');if(active){const b=el('list'),d=active.getBoundingClientRect(),l=b.getBoundingClientRect();if(d.top<l.top)b.scrollTop-=l.top-d.top;if(d.bottom>l.bottom)b.scrollTop+=d.bottom-l.bottom}
- if(el('detail').getBoundingClientRect().top<0)el('detail').scrollIntoView({block:'start'})}
+ if(el('detail').getBoundingClientRect().top<(el('mast')?.offsetHeight||0))el('detail').scrollIntoView({block:'start'})}
 
 function detail(){
  const x=r(),seq=filter(),pos=seq.findIndex(t=>t.i===current);
@@ -324,7 +396,16 @@ function review(x){let d=decision(current);
  el('body').innerHTML='<div><h3>Researcher decision</h3><p class="guide explain">Check the original answers before deciding. Your edits are kept separately from the recorded run.</p></div><div class="notice">'+esc(x.action)+'</div>'+reviewedSources(d)+(x.draft_edit?'<div class="citebox"><div class="eyebrow">Model suggestion · verify first</div><p>'+esc(x.draft_edit)+'</p></div>':'')+'<label>Disposition<select id="state">'+['Open','Keep','Revise','Remove','Follow up'].map(k=>'<option '+(d.state===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Revised finding<textarea maxlength="2000" id="edit" placeholder="Keep the speaker, wording and conditions intact.">'+esc(d.edit)+'</textarea></label><label>Review notes<textarea maxlength="4000" id="note" placeholder="Record a source ID and what it establishes.">'+esc(d.note)+'</textarea></label><small>Changes stay in this tab until you export your review. This does not sign an attestation.</small>';
  ['state','note','edit'].forEach(k=>el(k).oninput=()=>{decisions['row'+current]={...decision(current),state:el('state').value,edit:el('edit').value,note:el('note').value};dirty=true;if(el('filter').value==='pending'&&el('state').value!=='Open'){el('filter').value='all';detail()}rail();document.querySelector('[data-tab="2"]').textContent=decision(current).state==='Open'?'Review':'Review ✓'})
 }
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+function moreMenu(show){
+ el('moreActions').hidden=!show;
+ el('more').setAttribute('aria-expanded',String(show))
+}
+el('more').onclick=()=>moreMenu(el('moreActions').hidden);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!el('moreActions').hidden){moreMenu(false);el('more').focus()}
+});
+document.addEventListener('focusin',e=>{if(!el('moreWrap').contains(e.target))moreMenu(false)});
+document.addEventListener('click',e=>{if(!el('more').contains(e.target))moreMenu(false);let b=e.target.closest('button');if(!b)return;let d=b.dataset;
  if(d.row!==undefined)go(+d.row);
  if(d.tab!==undefined){tab=+d.tab;detail()}
  if(d.sid){picked=d.sid;subset='focus';tab=0;detail();el('s-'+picked)?.scrollIntoView({block:'center'})}
@@ -382,7 +463,7 @@ el('savebrief').onclick=()=>{download('insight-brief-'+a.study_sha256.slice(0,10
 function download(name,data,mime='application/json'){const u=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data)],{type:mime+';charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 el('audit').onclick=()=>download(privateStudy()?'local-study-'+a.study_sha256.slice(0,10)+'.json':a.audit_file,a);
 el('studyfile').onclick=()=>download(privateStudy()?'local-study.json':'synthetic-study.json',a.study);
-el('export').onclick=()=>{el('summary').textContent=count()+' of '+a.rows.length+' findings reviewed. '+(privateStudy()?'Briefs, Markdown and workspace files can include interview text. Store them privately. ':'')+(token?'Save a full workspace to reopen your study and notes from Home.':'');el('savebox').showModal()};
+el('export').onclick=()=>{el('summary').textContent=count()+' of '+a.rows.length+' findings reviewed. '+(privateStudy()?'Briefs, Markdown and workspace files can include interview text. Store them privately. ':'')+(token?'Use Save full workspace to reopen this study and your notes from the top bar.':'');el('savebox').showModal()};
 el('closereview').onclick=()=>el('savebox').close();
 el('savejson').onclick=()=>{download('insight-notes-'+a.study_sha256.slice(0,10)+'.json',{schema:'review.v1',study:a.study_sha256,results:a.rows_sha256,decisions});dirty=false;el('savebox').close()};
 const md=s=>String(s||'').replace(/([\\<>\[\]*_#~|!])/g,'\\$1').replace(/\x60/g,'\\'+String.fromCharCode(96)).replace(/\r?\n/g,' ');
@@ -435,7 +516,7 @@ function form(){
  c.claimed_citations.forEach((q,j)=>{let row=group('fieldrow');row.append(field('Attributed to',q,'participant_id'),field('Source ID (optional)',q,'source_id'),field('Verbatim quote',q,'quote',true,true),remove(c.claimed_citations,j));box.append(row)});
  box.append(button('+ Add quotation',()=>{c.claimed_citations.push({participant_id:'',quote:''});form()}));host.append(box)});
  host.append(button('+ Add finding',()=>{let n=1;while(draft.cases.some(x=>x.case_id==='F'+n))n++;draft.cases.push(blankCase(n));form();host.lastChild.scrollIntoView({block:'center'})},''))
- }else{let g=group('twocol');for(let [k,name] of Object.entries(topics)){let f=document.createElement('label');f.textContent=name;let sel=document.createElement('select');for(let key of ['unknown','included','missing']){let o=new Option(words[key],key);sel.add(o)}sel.value=draft.design[k]||'unknown';sel.onchange=()=>draft.design[k]=sel.value;f.append(sel);g.append(f)}host.append(g)}
+ }else{let g=group('twocol');for(let [k,name] of Object.entries(topics)){let f=document.createElement('label');f.textContent=name;let sel=document.createElement('select');for(let key of ['unknown','included','missing']){let o=new Option(words[key],key);sel.add(o)}sel.value=draft.design[k]||'unknown';sel.onchange=()=>{draft.design[k]=sel.value;if(previewing)window.refreshCount();el('agree').checked=false};f.append(sel);g.append(f)}host.append(g)}
 }
 function fromText(text,claims){
  const lines=s=>s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -463,15 +544,18 @@ function fromText(text,claims){
 if(token){
  const dlg=el('editor');el('input').hidden=false;
  el('replay').onclick=async()=>{
-  if(busy||dirty&&!confirm('Replace this review and its unsaved notes?'))return;
+  if(busy)return;
+  if(window.openReplay?.())return;
   busy=true;el('replay').disabled=true;el('input').disabled=true;
   try{
    const load=await fetch('/inputs');if(!load.ok)throw Error();
    const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({data:await load.json(),mode:'saved',consent:false})});
    const body=await res.json();if(!res.ok){toast('Replay stopped. '+body.error);return}
-   a=body.audit;decisions={};dirty=false;current=startIndex(a);tab=0;picked='';subset='focus';el('filter').value='all';draw();scrollTo(0,0);toast('Replayed the recorded comparison. No new model call.')
+   if(window.showReplay)window.showReplay(body.audit);
+   else{a=body.audit;decisions={};dirty=false;current=startIndex(a);tab=0;picked='';subset='focus';el('filter').value='all';draw();scrollTo(0,0)}
+   toast('Replayed the recorded comparison. No new model call.')
   }catch{toast('Replay failed. Check the local server and original audits.')}
-  finally{busy=false;el('replay').disabled=false;el('input').disabled=false}
+  finally{busy=false;el('replay').disabled=false;el('input').disabled=false;window.finishNavigation?.()}
  };
 
  el('input').onclick=()=>{reset(a.study);el('engine').value='offline';el('consent').hidden=true;dlg.showModal();dlg.scrollTop=0};
@@ -501,9 +585,9 @@ if(token){
  busy=true;error();dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=true);el('run').textContent='Checking every answer…';
  try{const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({data:d,mode,consent:el('agree').checked})});const body=await res.json();
  if(!res.ok){error('Stopped. '+body.error+' Previous results are unchanged.');return}
- a=body.audit;decisions={};dirty=false;current=0;tab=0;picked='';subset='focus';el('filter').value='all';dlg.close();draw();el('list').scrollTop=0;scrollTo(0,0);toast(body.folder?'Report saved in '+body.folder:'Complete. Your review stays in this session.')
+ a=body.audit;decisions={};dirty=false;current=0;tab=0;picked='';subset='focus';el('filter').value='all';dlg.close();draw();window.didEditStudy?.();el('list').scrollTop=0;scrollTo(0,0);toast(body.folder?'Report saved in '+body.folder:'Complete. Your review stays in this session.')
  }catch{error('Connection lost. Check the local server and run log before retrying.')}
- finally{busy=false;dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=false);el('run').textContent='Run all checks →';el('agree').checked=false}
+ finally{busy=false;dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=false);el('run').textContent='Run all checks →';el('agree').checked=false;window.finishNavigation?.()}
  }
 }
 if(a)draw();

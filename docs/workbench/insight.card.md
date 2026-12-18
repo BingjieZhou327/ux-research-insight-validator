@@ -39,7 +39,20 @@ Verify the data and your account before authorizing a request.
 4. Use **Preview findings**. Compare the imported text with all proposed findings, citations and answers. A report can be prose or a list. Local extraction splits sentences and removes recognized headings. It can suggest non-findings and miss paraphrases. Edit, add or remove rows. A single answer can contain 12,000 characters, a question 500, a finding 1,200 and a quote 2,400.
 5. Check the plan and choose **Confirm & analyze**. Local mode checks the entire confirmed set. Click source IDs. Look through All as well as Linked. **Your evidence** attaches a separate researcher judgment about a specific answer. Shared vocabulary only helps locate passages.
 6. Finish each **Review**. To test an edit, preserve your current workspace first. Then use **Edit study** to run the revised claims. Changes to notes alone never rescore a finding.
-7. Export a **Printable brief** with the selected evidence or **Markdown** with the complete ledger. To resume with one file use **Save full workspace** and then **Open workspace** from Home with the same code version. Study JSON alone starts another analysis. Review JSON needs matching inputs and results. All exports may contain interview text.
+7. Export a **Printable brief** with the selected evidence or **Markdown** with the complete ledger. To resume with one file use **Save full workspace** and then **Open workspace** from any app page. The app checks the current version and the preceding import release, then recomputes results. The command-line audit still requires matching code. Study JSON alone starts another analysis. Review JSON needs matching inputs and results. All exports may contain interview text.
+
+**Back** follows your last visit. Browser Back and Forward work in the same
+tab. You can also select any available step. Home keeps your study open.
+Use Analysis to resume. Use Demo to look at an independent example.
+Reopening a workspace starts at Review with the confirmed, editable inputs.
+Its two steps are Findings and Review. The original upload files remain
+on your computer. Opening a new analysis asks before replacing your study.
+
+**Edit study** takes your own analysis back to the confirmed inputs.
+After an edit, restore the previous version or run the checks again. The
+saved comparison offers **Edit a copy** to keep its recorded results intact.
+Use **…** beside **Export review** to load review notes or download the study
+and audit JSON files.
 
 For the bundled example, select `data/development/library/interviews.csv` and `data/development/library/report.md`. Check all 25 pairs and identify the exception in LIB-02. Check the condition in LIB-03 before interpreting the claim about paying extra.
 

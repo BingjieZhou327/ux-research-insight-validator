@@ -445,3 +445,39 @@ regressions in `tests/test_studio.py` and `tests/launch_smoke.py`.
 Run `python3 tests/launch_smoke.py` to check file import, coverage,
 private-session behavior and rejection of an edited computed verdict.
 Then compare a proposed rewrite with the evidence it cites.
+
+
+## 2026-12-18 · Moving back through a review
+
+### Attempts
+
+Bingjie noticed that the top bar changed between screens and there was
+no visible way to return to the previous step. The Home action could
+also clear an in-progress study.
+
+### Friction and response
+
+A researcher checking a source needs to revisit the transcript and then
+return to the same finding. A shared header now handles site navigation.
+Back follows the visit history. Edit and export actions stay with the study.
+Changing the evidence disables the earlier result until the matching inputs
+are restored or the revised study is checked.
+
+### Human and AI contributions
+
+Bingjie identified the navigation issue and requested familiar website
+behavior. ChatGPT implemented the changes and ran the navigation tests
+with fictional inputs.
+
+### Learning and uncertainty
+
+The browser checks exercise a set of paths through one tab. They cannot
+establish how easily a new researcher will discover the controls. A full
+workspace export is still necessary to resume private work after a reload.
+
+### Traceable process
+
+Run the suite including `tests/test_navigation.py` and follow the browser
+steps in `docs/workbench/AGENTS.md`. Compare the notes and selected source
+before and after a visit to Demo. Try changing an answer before returning
+to Review. Check that the old verdict cannot be used for the new answer.

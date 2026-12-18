@@ -69,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/prepare':
                     return self.send(200,study_import.prepare(msg,log))
                 if self.path=='/resume':
-                    core.verify(msg)
+                    core.verify(msg,resume=True)
                     return self.send(200,{'verified':True})
                 if self.path=='/import':
                     return self.send(200,core.clean(msg))

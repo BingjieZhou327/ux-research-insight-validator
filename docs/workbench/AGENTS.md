@@ -45,6 +45,13 @@ Choose New analysis. Import `data/development/library/interviews.csv` and
 `data/development/library/report.md`. Verify the proposed speaker IDs, all
 five answers and five findings. Run the 25 checks offline. Inspect LIB-02,
 attach a reviewer link and export a full workspace outside the project.
+Use Back to revisit Findings, then Sources. Use browser Forward twice.
+Verify the same selected finding, decision, notes and source link. Use
+Home, Demo and Analysis and confirm the two reviews keep separate notes.
+Change a source and check that Review stays unavailable until you restore
+the earlier sources or run the revised study. Check that Open workspace
+can restore the file from each view. Check the compact menu on a narrow
+screen. Back should remain outside the menu.
 Reopen that file and compare the decision with its source. The smoke test
 `python3 tests/launch_smoke.py` also exercises import and tamper rejection.
 

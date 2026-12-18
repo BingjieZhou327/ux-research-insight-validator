@@ -205,11 +205,23 @@ def files():
     return {n:pair.sha((ROOT/n).read_bytes()) for n in names}
 
 
-def verify(audit):
+def verify(audit, *, resume=False):
     controls()
     require(audit['checks']=={'input_contract':'passed','attribution_control':'passed','coverage_control':'passed'},
             'Control record differs.')
-    require(audit['schema']==SCHEMA and audit['status']=='complete' and audit['sha256']==files(),
+    manifest=files()
+    # A browser workspace from the preceding desktop build may reopen after
+    # this navigation change. Accept only its exact manifest and unchanged
+    # processing modules. Recompute the entire study and all evidence below.
+    # Command-line verification still requires an exact source match.
+    previous = (resume and isinstance(audit['sha256'],dict)
+                and digest(audit['sha256'])=='fc28bb22bda585bfb39f109809c75af19d2c4b39363098bbc58a12a1badf09c8'
+                and audit['sha256'].keys()==manifest.keys()
+                and all(audit['sha256'][n]==h for n,h in manifest.items()
+                        if n not in ('scripts/insight.html','scripts/studio.html',
+                                     'scripts/insight.py','scripts/insight_app.py')))
+    require(audit['schema']==SCHEMA and audit['status']=='complete'
+            and (audit['sha256']==manifest or previous),
             'Review or source version differs. Use the matching code.')
     data, log = clean(audit['study']), audit['log']
     mode = audit['mode']
@@ -242,7 +254,8 @@ def html(audit, token=''):
     require(template.count('@@AUDIT@@') == 1, 'Missing report template.')
     if token:
         studio = TEMPLATE.with_name('studio.html').read_text(encoding='utf8')
-        template = template.replace('<body>', '<body><div id="desk" hidden>', 1).replace('</main>', '</main></div>', 1)
+        # Both the review and the onboarding flow sit below one site header.
+        template = template.replace('<main id="desk"', '<main hidden id="desk"', 1)
         before, boundary, after = template.rpartition('</body>')
         require(boundary, 'Missing page boundary.')
         template = before+studio+boundary+after

@@ -33,13 +33,32 @@ python3 start.py
 Keep Terminal open. If the browser stays closed, open the printed local
 address. Press Control-C to stop the server.
 
+### Moving around the local app
+
+**Home** and the logo take you to the start page. **Analysis** resumes
+your current step. **Demo** opens a separate example. The top bar stays in
+place throughout. On small screens, open the menu for these three links.
+
+Use **Back** or browser Back and Forward to retrace your steps. The
+**Sources**, **Findings** and **Review** steps take you straight to
+available work. Editing an input makes its previous results unavailable
+until you restore the original inputs or check the revised ones. **Return
+to review** opens the existing results without repeating the analysis.
+
+The current tab keeps your work when you switch pages. Before refreshing,
+closing the tab or replacing a study, choose **Export review** and
+**Save full workspace**. This saves the confirmed study and review notes.
+Keep the original import files separately. Use **Open workspace** in the
+top bar to reopen a saved review. The **…** button next to **Export
+review** contains study and audit downloads and **Load review**.
+
 ### Example with a new study
 
 1. Choose **New analysis**. Upload or paste the complete interview transcripts on the left. Add a research report on the right. For a fictional library reservation study use [interviews.csv](data/development/library/interviews.csv) and [report.md](data/development/library/report.md). Leave local processing selected.
 2. Choose **Preview findings**. Check the answers, questions, IDs and quotations against the imported text. Remove non-findings, split combined claims and add anything missing. Optionally describe design features.
 3. Choose **Confirm & analyze**. The library example has five answers and five findings. Inspect the 25 pairs. In F01, R2 explicitly disagrees with a group claim. In F02, the quotation belongs to R1. Find the exact reply about email reminders in F03.
 4. Click an answer ID and use **Your evidence** to attach a passage and its role. Use **Design impact** to inspect conditions and **Review** to keep, rewrite, remove or follow up. Human links and edits leave the computed results intact.
-5. Choose **Export review**. The printable brief includes selected passages. Open it locally to print or save as PDF. Markdown includes every answer. **Save full workspace** keeps the analysis and notes together. Choose **Open workspace** from Home in this version to resume.
+5. Choose **Export review**. The printable brief includes selected passages. Open it locally to print or save as PDF. Markdown includes every answer. **Save full workspace** keeps the analysis and notes together. Choose **Open workspace** in the top bar to resume.
 6. For a separate example, choose **Try Tonightly demo**. Open F02 to see a dropped privacy condition. **Replay saved study** opens the earlier comparison at T05. Check the source of the quote in T12 and what that sentence can actually establish.
 
 | Data and method | What runs | Where data goes |

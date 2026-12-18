@@ -57,9 +57,18 @@ paraphrases, overlapping time periods and unfamiliar terms.
 
 Researcher labels on sources, notes and suggested rewrites are entered
 by the user. They cannot change machine judgments. A saved workspace binds
-the computed study and rows to this code version. Resume recomputes those
-rows and checks reviewer link IDs. User notes remain editable. Hashes are
-consistency checks and cannot authenticate the reviewer.
+the confirmed study and computed rows to a source manifest. Open workspace
+accepts this build and the exact preceding import release. The latter
+requires matching processing modules. Both paths recompute the rows and
+validate reviewer link IDs. CLI verification requires a matching manifest.
+User notes remain editable. Hashes check consistency. They cannot
+authenticate the reviewer.
+
+Inside the app, browser history contains a per-tab key and a numeric index.
+The tab keeps the answers, draft, review, filters and navigation state in
+memory. A full workspace export includes the confirmed study, computed
+review and human notes. Raw import files and page positions stay out of
+the export. Use the original documents to check the conversion again.
 
 The default browser session accepts authorized de-identified studies for
 local use only. It makes no model requests and writes no automatic project

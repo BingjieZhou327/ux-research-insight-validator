@@ -1,13 +1,5 @@
 <style>
-#studio{--deep:#123937;--forest:#096a5e;min-height:100vh;background:#f7f8f4}
-#studio .frame{max-width:1280px;width:90%;margin:0 auto}
-#studio .mast{border-bottom:1px solid #d9e0da}
-#studio .mast .frame{min-height:80px}
-#studio .brand{font-size:18px;letter-spacing:-.04em}
-#studio .homeBrand{width:auto;flex:0 0 auto;background:none;border:0;padding:0}
-#studio .local{font-size:13px;color:#50625c;font-weight:500;display:inline-flex;align-items:center;gap:6px}
-#studio .local svg{width:16px;color:var(--accent)}
-#studio .mast .flex{gap:21px}
+#studio{--deep:#123937;--forest:#096a5e;min-height:calc(100vh - var(--bar) - 2px);background:#f7f8f4}
 #studio button{transition:background .12s,border-color .12s}
 #studio .welcome{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;margin:clamp(52px,8vh,108px) 0;align-items:center}
 #studio .brow{display:flex;align-items:center;gap:10px;color:#22665a;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
@@ -36,9 +28,8 @@
 #studio .steps h3{font-size:18px;color:#173936;font-weight:650;margin:0 0 9px}
 #studio .steps p{font-size:15px;line-height:1.55;color:#566b65;max-width:35ch}
 #studio .bottomLine{padding:19px 0 26px;border-top:1px solid #d6dfd7}
-#studio .pageHeader{padding:34px 0 24px}
-#studio .pageHeader h1{margin:9px 0 8px;letter-spacing:-.043em}
-#studio .pageHeader .back{padding-left:0;margin-bottom:12px}
+#studio .pageHeader{padding:28px 0 24px}
+#studio .pageHeader h1{margin:0 0 8px;letter-spacing:-.043em}
 #studio .pageHeader p{color:#526762;font-size:15px}
 #studio .studyMeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,.6fr);gap:20px;margin-bottom:22px}
 #studio .studyMeta input,#studio .studyMeta select{height:45px;padding:10px 13px}
@@ -72,7 +63,7 @@
 #studio #addDoc{margin-top:12px}
 #studio .errorLine{color:#8b3924;background:#ffe9e0;padding:14px 18px;border-radius:10px;margin:16px 0;overflow-wrap:anywhere}
 #studio .reviewGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,30%);gap:20px;align-items:start;margin-bottom:50px}
-#studio .summaryPanel{position:sticky;top:15px;overflow:auto;max-height:calc(100vh - 30px)}
+#studio .summaryPanel{position:sticky;top:calc(var(--bar) + 16px);overflow:auto;max-height:calc(100vh - var(--bar) - 30px)}
 #studio .summaryPanel p{line-height:1.55}
 #studio .summaryPanel .cta{width:100%;margin-top:18px}
 #studio .summaryNumbers{margin:16px 0 18px;border-bottom:1px solid var(--rule);padding-bottom:13px;line-height:1.85;font-size:14px;color:#50655e}
@@ -90,12 +81,9 @@
 #studio .sessionMessage{margin:0 0 13px}
 #studio .format{font-weight:500;color:var(--faint);font-size:12px}
 #studio .summaryPanel #liveNote{margin-top:10px}
-#studio .wait{display:flex;align-items:center;gap:12px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:16px 22px;box-shadow:0 9px 40px #0b252433;border-radius:12px;z-index:10;min-width:260px;max-width:95vw}
-#studio .wait:before{content:"";border:2px solid #ffffff44;border-top-color:#aee7ce;border-radius:100%;height:15px;width:15px;animation:spin .95s linear infinite;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:960px){
 #studio .welcome{grid-template-columns:1fr 1fr;gap:22px}
-#studio .frame{width:94%}
 #studio .specimen{padding:25px 20px}
 #studio .paper{padding:18px}
 #studio .paper p{font-size:18px}
@@ -106,13 +94,6 @@
 #studio .fieldrow .long{grid-column:1/-1}
 }
 @media(max-width:760px){
-#studio .frame{width:calc(100% - 32px)}
-#studio .brand{font-size:15px;gap:8px}
-#studio .brand svg{width:28px;height:28px}
-#studio .mast .frame{flex-wrap:nowrap;min-height:66px;gap:8px}
-#studio .mast .flex{gap:6px}
-#studio .local{display:none}
-#studio #resumeBtn{padding:8px;font-size:12px}
 #studio .welcome{grid-template-columns:1fr;gap:34px;margin:42px 0}
 #studio .introText h1{font-size:clamp(40px,10.5vw,56px);margin:20px 0 15px}
 #studio .actions{gap:8px;margin-top:22px}
@@ -130,20 +111,118 @@
 #studio .studyMeta{margin-bottom:14px}
 #studio .twocol{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){#studio .wait:before{animation:none}}
+@media(prefers-reduced-motion:reduce){#wait:before{animation:none}}
 @media(min-width:830px){#studio .nextBar{position:sticky;bottom:0;z-index:2;padding:15px 0 18px;background:#f7f8f4fa}}
+/* Shared app navigation. Keep the same frame, order and targets on every page. */
+html{--bar:72px}
+html.inFlow{--bar:129px}
+h1[tabindex="-1"]:focus{outline:none}
+#studio .revision{padding:11px 16px;margin:14px 0;border-radius:10px;background:#edf3ed;color:#325350;font-size:14px}
+#studio .revision button{white-space:nowrap}
+#mainNav,#topTools{display:flex;align-items:center}
+#mainNav{gap:clamp(14px,2vw,32px);align-self:stretch}
+#mainNav:before{content:"";height:23px;width:1px;background:#dce5de;margin-right:4px}
+#mainNav button{height:100%;border:0;background:none;border-radius:0;position:relative;color:#526661;font-weight:600;padding:0 4px;font-size:15px}
+#mainNav button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0}
+#mainNav button[aria-current],#mainNav button:hover{color:var(--accent)}
+#mainNav button:hover:after{background:#cfe0d9}
+#mainNav button[aria-current]:after{background:var(--accent)}
+#topTools{margin-left:auto;gap:20px}
+#topTools .local{font-size:13px;color:#50625c;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+#topTools .local svg{width:16px;color:var(--accent)}
+#resumeBtn{color:#224b45;min-height:40px;padding:10px 14px;border-color:#cedbd5}
+#resumeBtn svg{color:#20695e}
+#menuToggle{display:none}
+#trail{border-top:1px solid #e4eae5;background:#fdfefc}
+.pathRow{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:56px;gap:10px}
+.navBack,.pathTools button{border:0;min-height:38px;background:transparent;color:#306157;font-size:14px;font-weight:580;border-radius:8px;padding:8px 10px;white-space:nowrap}
+.navBack{justify-self:start;margin-left:-10px;gap:8px}
+.navBack:hover,.pathTools button:hover{background:#eaf4ef;color:#045247}
+.pathTools{justify-self:end;margin-right:-10px}
+.pathTools button{color:#006c5e;font-size:13px;gap:5px}
+.pathTools button svg{width:15px}
+#steps{display:flex;gap:6px;align-items:center}
+#steps button{position:relative;height:38px;padding:4px 6px;background:transparent;border:0;font-size:14px;gap:8px;font-weight:550;color:#48655e;white-space:nowrap}
+#steps button+button{margin-left:35px}
+#steps button+button:before{content:"";height:1px;background:#cddbd4;width:30px;position:absolute;left:-35px;top:50%}
+#steps button[hidden]+button{margin-left:0}
+#steps button[hidden]+button:before{display:none}
+#steps button:hover:enabled{background:#ecf5f0;color:#006356}
+#steps button span{background:#e5f2ec;color:#006959;display:inline-grid;place-content:center;width:23px;height:23px;border-radius:50%;font-size:12px;font-weight:620;line-height:1}
+#steps button[aria-current]{color:var(--accent);font-weight:680}
+#steps button[aria-current] span{background:var(--accent);color:white}
+#steps button:disabled{opacity:1;color:#71817e}
+#steps button:disabled span{border:1px solid #d8e2dd;color:#627574;background:#fff}
+#steps button svg{width:14px;height:14px}
+#trailLabel{color:var(--accent);font-weight:640;letter-spacing:-.015em;font-size:14px}
+#newFromHome{margin:15px 0 0;padding:7px 0;gap:6px;min-height:38px;border:0}
+#newFromHome:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+#mast[aria-busy=true] button{cursor:progress}
+#resumeErr{position:fixed;top:calc(var(--bar) + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 14px 10px 18px;background:#fff4eb;color:#8b3924;box-shadow:0 6px 22px #0f37221f;border:1px solid #f2cfbc;border-radius:12px;z-index:9;display:flex;align-items:center;gap:12px}
+#resumeErr button{font-size:18px;color:inherit;min-height:32px;min-width:32px}
+#resumeErr span{overflow-wrap:anywhere}
+#wait{display:flex;align-items:center;gap:12px;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#123937;color:#fff;padding:16px 22px;box-shadow:0 9px 40px #0b252433;border-radius:12px;z-index:10;min-width:260px;max-width:95vw}
+#wait:before{content:"";border:2px solid #ffffff44;border-top-color:#aee7ce;border-radius:100%;height:15px;width:15px;animation:spin .95s linear infinite;flex-shrink:0}
+@media(max-width:1000px){
+ #topTools .local{display:none}
+ #topTools{gap:8px}
+ #steps button+button{margin-left:19px}
+ #steps button+button:before{width:18px;left:-22px}
+ #mainNav:before{margin-right:0}
+}
+@media(max-width:800px){
+ #backTarget{display:none}
+}
+@media(max-width:760px){
+ html{--bar:62px}
+ html.inFlow{--bar:115px}
+ #mast .topline{position:relative}
+ #menuToggle{display:inline-flex;border:0;background:none;width:42px;height:42px;margin-right:-8px;padding:8px;color:#174d45}
+ #menuToggle svg{width:22px;height:22px}
+ #menuToggle[aria-expanded=true],#menuToggle:hover{background:#eaf4ef}
+ #topTools{gap:4px}
+ #resumeBtn{font-size:13px;gap:6px;padding:9px 11px}
+ #mainNav{display:none;position:absolute;right:0;top:55px;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 8px 24px #0b34351c;min-width:192px;z-index:2}
+ #mainNav.expanded{display:flex}
+ #mainNav button{height:44px;justify-content:flex-start;padding:0 14px;border-radius:8px;width:100%}
+ #mainNav button[aria-current]{background:#e9f5ef}
+ #mainNav button:hover{background:#eef7f1}
+ #mainNav:before,#mainNav button:after{display:none}
+ .pathRow{height:52px;display:flex;justify-content:space-between;gap:4px}
+ .navBack{margin-left:-6px;gap:4px;padding:6px;font-size:13px;min-height:40px}
+ .navBack svg{width:16px}
+ .pathTools{margin-right:-6px}
+ .pathTools button{padding:7px 6px;min-height:40px}
+ #startFresh{display:none}
+ #trailLabel{font-size:13px}
+ #steps{margin-left:auto;margin-right:-3px;gap:4px}
+ #steps:not([hidden])~.pathTools{display:none}
+ #steps button{font-size:13px;gap:4px;padding:5px 3px;min-height:40px}
+ #steps button+button{margin-left:10px}
+ #steps button+button:before{width:10px;left:-12px}
+ #steps button span{width:19px;height:19px;font-size:11px}
+ #steps button svg{width:12px;height:12px}
+}
+@media(max-width:510px){#resumeBtn .longLabel{display:none}}
+@media(max-width:455px){
+ #steps button{font-size:12px;gap:4px;padding:4px 2px}
+ #steps button+button{margin-left:7px}
+ #steps button+button:before{width:7px;left:-9px}
+ #trailLabel:not([hidden]){margin-left:auto;margin-right:6px}
+ .pathRow:has(#replay:not([hidden])) #trailLabel,.pathRow:has(#pilotLink:not([hidden])) #trailLabel{display:none}
+}
+@media(max-width:385px){
+ #steps button span,#steps button[aria-current] span{display:none}
+ #steps button[aria-current]{box-shadow:inset 0 -2px var(--accent);border-radius:0}
+ #steps button+button{margin-left:13px}
+ #steps button+button:before{width:10px;left:-14px}
+ #resumeBtn{padding:7px 9px;font-size:12px}
+}
+@media(max-width:345px){#resumeBtn svg{display:none}#steps button+button{margin-left:6px}#steps button+button:before{width:6px;left:-8px}#mast .brand{font-size:14px}}
 </style>
+<div id="resumeErr" role="alert" hidden><span id="errorMessage"></span><button class="plain" aria-label="Dismiss message" id="dismissErr">×</button></div>
 <section id="studio">
-<header class="mast">
- <div class="frame between">
-  <button class="brand homeBrand" id="brandHome" aria-label="Return home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#096a5e"/><path d="M8 17q0-7 8-8v4q-4 1-4 4h4v8H8zm12 0q0-7 8-8v4q-4 1-4 4h4v8h-8z" fill="#d8facb"/></svg>Insight Validator</button>
-  <div class="flex">
-   <span class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Local workspace</span>
-   <button id="resumeBtn">Open workspace</button><input type="file" hidden id="resumeFile" accept=".json">
-  </div>
- </div>
-</header>
-<main class="frame">
+<main class="frame shell">
 <noscript>Enable JavaScript to work with your local interviews.</noscript>
 <div id="startPage">
  <div id="startErr" class="errorLine" role="alert" hidden></div>
@@ -153,9 +232,10 @@
    <h1>Did your users<br><i>actually say that?</i></h1>
    <p>Check a research report against the interviews behind it. Trace each quote, spot unsupported claims and bring missed perspectives back into view.</p>
    <div class="flex actions">
-    <button id="begin" class="primary">New analysis <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <button id="begin" class="primary"><span id="beginText">New analysis</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     <button id="tryDemo">Try Tonightly demo</button>
    </div>
+   <button id="newFromHome" class="plain" hidden>＋ Start a new analysis</button>
   </div>
   <div class="specimen" aria-label="An example of a missing condition">
    <div class="paper draftLine"><span class="eyebrow">Sample finding</span><p>P04 wants personalized recommendations.</p></div>
@@ -175,7 +255,7 @@
  <div class="bottomLine between"><small>De-identify interviews before importing. Only fictional studies can use Claude Code.</small><button id="openStudy" class="plain">Import study JSON ↗</button><input type="file" hidden id="restoreStudy" accept=".json"></div>
 </div>
 <div id="sourcesPage" hidden>
- <div class="pageHeader"><div class="brow">01 &nbsp; / &nbsp; Add sources</div><h1>Start a new analysis</h1><p>Use authorized, de-identified interviews. Keep participant IDs consistent across both inputs.</p></div>
+ <div class="pageHeader"><h1>Add your study sources</h1><p>Use authorized, de-identified interviews. Keep participant IDs consistent across both inputs.</p></div>
  <div class="studyMeta">
   <label>Study name<input type="text" id="studyTitle" placeholder="e.g. Library room booking" maxlength="120"></label>
   <label>Data handling<select id="handling"><option value="deidentified">De-identified · Local session only</option><option value="synthetic">Fictional · Save local run records</option></select></label>
@@ -205,6 +285,7 @@
   <p>Use a CSV header of <code>participant_id,text,question,source_id</code>. The last two fields are optional. Paste a report as paragraphs or a list. Check line breaks, speaker labels and quote marks after converting PDFs or Word documents. Images and scanned pages need transcription first.</p>
   <p>Review up to 200 answers and 40 findings, with 2,000 pairs per run. Check fewer findings per batch when necessary, keeping all answers. The structured study must fit within 750 KB.</p>
  </details>
+ <div class="revision between" id="sourceRevision" hidden>These sources have changed. Preview them to update your findings.<button id="undoSources">Restore previous sources</button></div>
  <div id="sourceErr" class="errorLine" role="alert" hidden></div>
  <div class="between nextBar">
   <div><p id="handleHint" class="small"></p>
@@ -216,7 +297,7 @@
  </div>
 </div>
 <div id="previewPage" hidden>
- <div class="pageHeader"><button class="plain back" id="backSources">← Back to sources</button><div class="brow">02 &nbsp; / &nbsp; Confirm inputs</div><h1>Review the extracted findings</h1><p>Keep one claim per finding. Check the speaker IDs and quoted words. Remove irrelevant text and add anything missed.</p></div>
+ <div class="pageHeader"><h1>Review the extracted findings</h1><p>Keep one claim per finding. Check the speaker IDs and quoted words. Remove irrelevant text and add anything missed.</p></div>
  <div class="notice" id="reviewNotes" hidden></div>
  <div class="reviewGrid">
   <section class="panel">
@@ -228,22 +309,25 @@
    <label id="reviewChoice">Evidence check<select id="reviewMode"><option value="offline">Offline rules</option><option value="live">Claude Code + checks</option></select></label>
    <p class="small" id="checkHint"></p>
    <label class="check" id="liveNote" hidden><input type="checkbox" id="sendStudy">Send these fictional answers, questions, claims and quotes to Claude Code for one analysis call.</label>
+ <div class="revision between" id="planRevision" hidden>Run checks to review your revised inputs.<button id="undoFindings">Restore reviewed inputs</button></div>
    <div id="previewErr" class="errorLine" role="alert" hidden></div>
+   <button id="resumeReview" class="primary cta" hidden>Return to review →</button>
    <button class="primary cta" id="confirmAnalysis">Confirm &amp; analyze →</button>
   </aside>
  </div>
 </div>
 </main>
-<div id="wait" class="wait" role="status" hidden></div>
 </section>
+<div id="wait" role="status" hidden></div>
 <script>
 (()=>{
 'use strict';
-let docs=[], sourceChanged=false, imported=false, active='startPage';
-el('homeLink').hidden=false;
+let docs=[], sourceChanged=false, imported=false, active='home';
 el('workspaceSave').hidden=false;
 const clearError=id=>{el(id).hidden=true;el(id).textContent=''};
-const flag=(id,msg)=>{el(id).textContent=msg;el(id).hidden=false;el(id).scrollIntoView({block:'center'})};
+const flag=(id,msg)=>{
+ if(id==='errorMessage'){el(id).textContent=msg;el('resumeErr').hidden=false;return}
+ el(id).textContent=msg;el(id).hidden=false;el(id).scrollIntoView({block:'center'})};
 const failure=res=>res.error||'Unable to read this input. Verify the format.';
 async function post(path,data){
  const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify(data)});
@@ -253,55 +337,279 @@ async function post(path,data){
 }
 async function task(text,id,fn){
  if(busy)return;
- clearError(id);busy=true;el('wait').textContent=text;el('wait').hidden=false;
- const inputs=[...el('studio').querySelectorAll('button,input,select,textarea')].filter(b=>!b.disabled);
+ clearError(id);el('resumeErr').hidden=true;busy=true;el('mast').setAttribute('aria-busy','true');el('wait').textContent=text;el('wait').hidden=false;
+ const inputs=[...document.querySelectorAll('#studio button,#studio input,#studio select,#studio textarea,#desk button,#desk input,#desk select,#desk textarea')].filter(b=>!b.disabled);
  inputs.forEach(b=>b.disabled=true);
  try{await fn()}
  catch(e){flag(id,e instanceof TypeError?'Check that the local server is still running.':e.message)}
- finally{busy=false;inputs.forEach(b=>b.disabled=false);el('wait').hidden=true;el('sendReport').checked=el('sendStudy').checked=false}
+ finally{busy=false;el('mast').removeAttribute('aria-busy');inputs.forEach(b=>b.disabled=false);el('wait').hidden=true;finishNavigation();el('sendReport').checked=el('sendStudy').checked=false}
 }
-function page(name){
- active=name;previewing=name==='previewPage';
- el('studio').hidden=name==='desk';el('desk').hidden=name!=='desk';
- for(let key of ['startPage','sourcesPage','previewPage'])el(key).hidden=name!==key;
- el('resumeBtn').hidden=name!=='startPage';
- document.title=({startPage:'UX Research Insight Validator',sourcesPage:'Add sources',previewPage:'Confirm inputs',desk:'Evidence review'})[name]+' · Insight Validator';
- scrollTo(0,0)
+// One shared header for upload, preview and review. The browser history holds
+// only an index. Drafts, file contents, search text and notes stay in this tab.
+let plan=null, planTab=1, sourceKey='', lastStudy='', generation=0, savedLabel='', savedNotice='';
+const sessions=Object.create(null);
+const headings={home:'Home',sources:'Sources',preview:'Findings',review:'Review',demo:'Demo',replay:'Saved study'};
+const pages={home:'startPage',sources:'sourcesPage',preview:'previewPage'};
+const isDemo=name=>name==='demo'||name==='replay';
+const isStudy=name=>['sources','preview','review'].includes(name);
+const isReview=name=>name==='review'||isDemo(name);
+const routeLog=[];
+let position=0, pendingPosition=null;
+const tabID=Math.random().toString(36).slice(2);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+function sourceFingerprint(){
+ return imported?'import':JSON.stringify([docs,el('reportText').value,el('studyTitle').value,
+  el('handling').value,el('extractor').value])
 }
-function home(){
- if(busy)return;
- if((dirty||sourceChanged||active==='desk'||previewing)&&!confirm('Leave this study and clear the session? Save a workspace first to keep your changes.'))return;
- dirty=false;sourceChanged=false;location.reload()
+function readyPlan(){return !!plan&&sourceKey===sourceFingerprint()}
+function readyReview(ready=readyPlan()){return !!sessions.review&&ready&&sessions.review.plan===JSON.stringify(plan)}
+function replaceOK(){
+ return !(lastStudy&&(sourceChanged||sessions.review||plan))||
+  confirm('Replace your current analysis? Unsaved inputs and notes will be cleared. Cancel to keep working or export a copy first.')
 }
-el('brandHome').onclick=el('homeLink').onclick=home;
-window.addEventListener('beforeunload',event=>{if(sourceChanged){event.preventDefault();event.returnValue=''}});
-function present(audit,notes={}){
- a=audit;dirty=false;sourceChanged=false;decisions=notes;current=startIndex(a);
- tab=0;picked='';subset='focus';el('filter').value='all';page('desk');draw();
+function clearReview(){
+ const old=sessions.review;
+ delete sessions.review;
+ if(!old||a!==old.audit)return;
+ for(const id of ['list','choose','detail','title','mode','stats','footer','summary','comparison'])el(id).replaceChildren();
+ dirty=false;a=null;decisions={};picked=''
+}
+function clearAnalysis(){
+ generation++;
+ clearReview();plan=null;sourceChanged=false;imported=false;lastStudy='';sourceKey='';
  docs=[];draft=null;
- for(let key of ['originals','documents','previewForm','previewNav','reviewNotes'])el(key).replaceChildren();
- for(let key of ['reportText','studyTitle'])el(key).value='';
- if(privateStudy())toast('Checks complete. Save a workspace to keep this review.')
+ for(let id of ['originals','documents','previewForm','previewNav','reviewNotes','form','editnav'])el(id).replaceChildren();
+ for(let id of ['reportText','studyTitle','rawanswers','rawclaims'])el(id).value='';
+ for(let id of ['previewErr','sourceErr','startErr'])clearError(id);
+ el('reportLabel').textContent='Or paste the report';el('reportNotice').textContent='';
+ el('handling').value='deidentified';el('extractor').value='rules';el('sendReport').checked=el('sendStudy').checked=false;
+ savedLabel=savedNotice='';
 }
-el('tryDemo').onclick=()=>task('Checking the fictional pilot…','startErr',async()=>{
- const res=await fetch('/pilot');if(!res.ok)throw Error('The demo is unavailable. You can still start a new analysis.');
- present((await post('/analyze',{data:await res.json(),mode:'offline',consent:false})).audit)
+function newStudy(){
+ if(busy||!replaceOK())return;
+ clearAnalysis();docs=[newDoc()];renderDocs();handles();visit('sources')
+}
+function remember(){
+ if(active==='preview'&&draft===plan)planTab=editorTab;
+ if(!isReview(active)||!sessions[active]||a!==sessions[active].audit)return;
+ Object.assign(sessions[active],{current,tab,subset,picked,decisions,dirty,
+  filter:el('filter').value,search:el('search')?.value||'',expanded:el('history').open,
+  listTop:el('list').scrollTop})
+}
+function showReview(s){
+ a=s.audit;({current,tab,subset,picked,decisions,dirty}=s);
+ el('filter').value=s.filter;el('history').open=s.expanded;
+ draw();
+ if(tab===0&&s.search&&el('search')){el('search').value=s.search;turns()}
+ if(s.listTop!==undefined)el('list').scrollTop=s.listTop
+}
+function present(name,audit,notes={},saved=false){
+ sessions[name]={audit,decisions:notes,saved,dirty:false,current:startIndex(audit),tab:0,subset:'focus',
+  picked:'',filter:'all',expanded:false,plan:name==='review'?JSON.stringify(plan):null};
+ if(name==='review')sourceChanged=false;
+ visit(name)
+}
+function syncProgress(){
+ const previous=destination(routeLog[priorPosition()]);
+ el('backTarget').textContent=' to '+headings[previous].toLowerCase();
+ el('back').setAttribute('aria-label','Back to '+headings[previous].toLowerCase());
+
+ const ready=readyPlan(),result=readyReview(ready);
+ if(sessions.review&&!result)sourceChanged=true;
+ el('sourceRevision').hidden=!plan||ready||imported;
+ el('planRevision').hidden=!sessions.review||result;
+ const steps=[el('toSources'),el('toPreview'),el('toReview')];
+ steps[0].hidden=imported;
+ steps.forEach((b,i)=>{
+  b.disabled=i===0?imported:i===1?!ready:!result;
+  const here=b.dataset.path===active;
+  if(here)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  const done=!here&&!b.disabled&&i<steps.findIndex(n=>n.dataset.path===active);
+  const point=b.querySelector('span');point.setAttribute('aria-hidden','true');
+  point.innerHTML=done?'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 3 3 7-7"/></svg>':String(i+(imported?0:1))
+ });
+ el('resumeReview').hidden=!result;
+ el('confirmAnalysis').textContent=result?'Run checks again':'Confirm & analyze →';
+ el('confirmAnalysis').classList.toggle('primary',!result)
+}
+function closeNav(){
+ el('mainNav').classList.remove('expanded');
+ el('menuToggle').setAttribute('aria-expanded','false');
+ el('menuToggle').setAttribute('aria-label','Open navigation')
+}
+function destination(item){
+ if(!item||isStudy(item.name)&&item.generation!==generation)return 'home';
+ if(isStudy(item.name)&&item.name!=='sources'&&!readyPlan())return imported?'home':'sources';
+ if(item.name==='review'&&!readyReview())return 'preview';
+ return item.name
+}
+function priorPosition(){
+ let i=position-1;
+ while(i>=0&&destination(routeLog[i])===active)i--;
+ return i
+}
+function updateHeader(){
+ for(let [key,id] of [['home','homeLink'],['study','analysisLink'],['demo','demoLink']]){
+  if(key===(isStudy(active)?'study':isDemo(active)?'demo':'home'))el(id).setAttribute('aria-current','page');
+  else el(id).removeAttribute('aria-current')
+ }
+ el('trail').hidden=active==='home';document.documentElement.classList.toggle('inFlow',active!=='home');
+ el('steps').hidden=!isStudy(active);
+ el('trailLabel').hidden=!isDemo(active);
+ el('trailLabel').textContent=active==='demo'?'Tonightly demo':'Saved study';
+ el('startFresh').hidden=active!=='review';
+ el('editLabel').textContent=active==='replay'?'Edit a copy':'Edit study';
+ el('replay').hidden=active!=='demo';
+ el('pilotLink').hidden=active!=='replay';
+ const resume=lastStudy&&!!(plan||sourceChanged||sessions.review);
+ el('beginText').textContent=resume?'Resume analysis':'New analysis';
+ el('newFromHome').hidden=!resume;
+ syncProgress()
+}
+function visit(name,how='push',index=position){
+ // Let browser navigation made during a request take priority. Never
+ // insert a late result into a history stack the user has already left.
+ if(how==='push'&&pendingPosition!==null){
+  if(isStudy(name))lastStudy=name;
+  return
+ }
+ if(how==='push'&&active===name){
+  closeNav();moreMenu(false);
+  if(routeLog[position].generation===generation&&(!isReview(active)||sessions[active].audit===a)){
+   updateHeader();scrollTo(0,0);return
+  }
+  how='replace'
+ }
+ remember();
+ if(routeLog[position])routeLog[position].scroll=window.scrollY;
+ if(how==='history')position=index;
+ else{
+  if(how==='push')position++;
+  routeLog.splice(position,Infinity,{name,generation,scroll:0});
+  history[how==='push'?'pushState':'replaceState']({nav:tabID,index:position},'')
+ }
+ for(const box of ['savebox','editor'])if(el(box).open)el(box).close();
+ closeNav();moreMenu(false);clearTimeout(timer);el('toast').hidden=true;el('resumeErr').hidden=true;
+ active=name;if(isStudy(name))lastStudy=name;
+ previewing=name==='preview';
+ el('studio').hidden=isReview(name);el('desk').hidden=!isReview(name);
+ for(let [route,id] of Object.entries(pages))el(id).hidden=route!==name;
+ el('sendReport').checked=el('sendStudy').checked=el('agree').checked=false;
+ if(isReview(name))showReview(sessions[name]);
+ else{
+  dirty=false;
+  if(previewing){
+   draft=plan;editorTab=planTab;form()
+  }else if(name==='sources')handles()
+ }
+ updateHeader();
+ document.title=(name==='home'?'UX Research Insight Validator':headings[name]+' · Insight Validator');
+ const title=document.querySelector('#'+(pages[name]||'desk')+' h1');
+ if(title&&how!=='initial'){title.tabIndex=-1;title.focus({preventScroll:true})}
+ scrollTo(0,how==='history'?routeLog[position].scroll:0)
+}
+function finishNavigation(){
+ if(pendingPosition!==null){
+  const i=pendingPosition;pendingPosition=null;
+  if(routeLog[i]&&history.state?.index===i)visit(destination(routeLog[i]),'history',i)
+ }
+}
+window.addEventListener('popstate',e=>{
+ const state=e.state;
+ if(!state||state.nav!==tabID||!routeLog[state.index])return;
+ pendingPosition=state.index;
+ if(!busy)finishNavigation()
 });
+window.addEventListener('beforeunload',e=>{
+ const local=sessions.review;
+ if(sourceChanged||(local&&!local.saved&&local.audit.study.data_type==='deidentified')||
+    Object.values(sessions).some(s=>s.dirty&&(!isReview(active)||s.audit!==a))){
+  e.preventDefault();e.returnValue=''
+ }
+});
+el('back').onclick=()=>{
+ if(busy)return;
+ const i=priorPosition();
+ if(i<0)visit('home');else history.go(i-position)
+};
+el('brandHome').disabled=false;
+el('brandHome').setAttribute('aria-label','Insight Validator home');
+el('mainNav').hidden=el('topTools').hidden=false;el('staticLabel').hidden=true;
+el('brandHome').onclick=el('homeLink').onclick=()=>{if(!busy)visit('home')};
+el('analysisLink').onclick=el('begin').onclick=()=>{
+ if(busy)return;
+ if(!lastStudy)newStudy();else visit(destination({name:lastStudy,generation}))
+};
+el('startFresh').onclick=el('newFromHome').onclick=newStudy;
+el('menuToggle').onclick=()=>{
+ if(el('mainNav').classList.contains('expanded'))return closeNav();
+ el('mainNav').classList.add('expanded');el('menuToggle').setAttribute('aria-expanded','true');
+ el('menuToggle').setAttribute('aria-label','Close navigation');el('mainNav').querySelector('[aria-current]').focus()
+};
+const outsideNav=e=>{if(!el('menuToggle').contains(e.target)&&!el('mainNav').contains(e.target))closeNav()};
+document.addEventListener('click',outsideNav);
+document.addEventListener('focusin',outsideNav);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&el('mainNav').classList.contains('expanded')){closeNav();el('menuToggle').focus()}
+});
+el('dismissErr').onclick=()=>el('resumeErr').hidden=true;
+for(let key of ['toSources','toPreview','toReview']){
+ const b=el(key);
+ b.onclick=()=>{if(!busy&&!b.disabled)visit(b.dataset.path)}
+}
+el('resumeReview').onclick=()=>{if(!busy&&readyReview())visit('review')};
+el('sourcesPage').addEventListener('input',syncProgress);
+el('sourcesPage').addEventListener('change',syncProgress);
+el('previewForm').addEventListener('input',()=>{sourceChanged=true;syncProgress()});
+el('previewForm').addEventListener('change',()=>{sourceChanged=true;syncProgress()});
+el('tryDemo').onclick=el('demoLink').onclick=el('pilotLink').onclick=()=>{
+ closeNav();
+ if(busy)return;
+ if(sessions.demo){visit('demo');return}
+ task('Checking the fictional pilot…','errorMessage',async()=>{
+  const res=await fetch('/pilot');if(!res.ok)throw Error('The demo is unavailable. You can still start a new analysis.');
+  present('demo',(await post('/analyze',{data:await res.json(),mode:'offline',consent:false})).audit)
+ })
+};
+window.finishNavigation=finishNavigation;
+window.openReplay=()=>{if(!sessions.replay)return false;visit('replay');return true};
+window.showReplay=audit=>present('replay',audit);
+window.didEditStudy=()=>{
+ // The demo editor is independent of the imported study and the recorded replay.
+ present('demo',a);if(active==='demo')showReview(sessions.demo)
+};
+const editExample=el('input').onclick;
+el('input').onclick=()=>{
+ if(busy)return;
+ if(active==='replay'){
+  if(!replaceOK())return;
+  const copy=copyObject(a.study);
+  clearAnalysis();imported=true;setPlan({study:copy,notes:[]});visit('preview');
+  toast('Editing a separate copy. The recorded study is unchanged.');return
+ }
+ if(active==='review'){visit('preview');return}
+ editExample()
+};
 el('workspaceSave').onclick=()=>{
  download('insight-workspace-'+a.study_sha256.slice(0,10)+'.json',
           {schema:'insight.workspace.1',audit:a,decisions});
- el('savebox').close();dirty=false;toast('Keep the file private. Use Open workspace to resume.')
+ el('savebox').close();dirty=false;sessions[active].dirty=false;sessions[active].saved=true;toast('Keep the file private. Use Open workspace to resume.')
 };
-el('resumeBtn').onclick=()=>el('resumeFile').click();
+el('resumeBtn').onclick=()=>{if(!busy){closeNav();el('resumeFile').click()}};
 el('resumeFile').onchange=e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
- task('Rechecking this saved workspace…','startErr',async()=>{
+ task('Rechecking this saved workspace…','errorMessage',async()=>{
   if(f.size>32000000)throw Error('The workspace is larger than 32 MB.');
   let w;try{w=JSON.parse(await f.text())}catch{throw Error('Choose a valid workspace JSON.')}
   if(!w||w.schema!=='insight.workspace.1'||!w.audit||!w.decisions||typeof w.decisions!=='object'||Array.isArray(w.decisions))throw Error('Select a full workspace JSON. Study inputs use Import study JSON.');
   await post('/resume',w.audit);
   if(!validNotes(w.decisions,w.audit))throw Error('Review notes or source links do not match the findings.');
-  present(w.audit,w.decisions);toast('Workspace verified and restored. No model call.')
+  if(!replaceOK())return;
+  clearAnalysis();imported=true;
+  setPlan({study:w.audit.study,notes:[]});
+  present('review',w.audit,w.decisions,true);
+  toast('Workspace verified and restored. No model call.')
  })
 };
 el('openStudy').onclick=()=>el('restoreStudy').click();
@@ -311,19 +619,35 @@ el('restoreStudy').onchange=e=>{
   if(f.size>750000)throw Error('Choose a study JSON under 750 KB.');
   const res=await fetch('/import',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:await f.text()});
   const study=await res.json();if(!res.ok)throw Error(failure(study));
-  imported=true;showPreview({study,notes:[]})
+  if(!replaceOK())return;
+  clearAnalysis();imported=true;setPlan({study,notes:[]});visit('preview')
  })
+};
+el('undoSources').onclick=()=>{
+ if(busy||!plan||imported||!confirm('Discard the changes to the source files and report? Your previous findings will be available again.'))return;
+ const [previous,report,title,handling,method]=JSON.parse(sourceKey);
+ docs=previous;el('reportText').value=report;el('studyTitle').value=title;
+ el('reportLabel').textContent=savedLabel;el('reportNotice').textContent=savedNotice;
+ el('handling').value=handling;el('extractor').value=method;
+ renderDocs();handles();clearError('sourceErr');
+ sourceChanged=!readyReview();toast('Sources restored. Your earlier findings are available.')
+};
+el('undoFindings').onclick=()=>{
+ if(busy||!sessions.review||!confirm('Discard the current input edits? This restores the findings, answers and design details used in your last review.'))return;
+ draft=plan=JSON.parse(sessions.review.plan);sourceChanged=false;clearError('previewErr');form();
+ toast('Inputs restored. Return to review to see your notes.')
 };
 function handles(){
  let synthetic=el('handling').value==='synthetic';
  el('extractOpts').hidden=!synthetic;
  if(!synthetic)el('extractor').value='rules';
  el('sendReport').checked=false;el('extractConsent').hidden=el('extractor').value!=='claude';
+ syncProgress();
  el('handleHint').textContent=synthetic?'Fictional data only. Completed analyses save to data/private/insights.':'Local processing only. The app keeps this study in memory. Save a workspace if you want to reopen it.'
 }
 el('handling').onchange=el('extractor').onchange=handles;
 el('sourcesPage').addEventListener('input',e=>{sourceChanged=true;if(e.target!==el('sendReport'))el('sendReport').checked=false});
-el('begin').onclick=()=>{page('sourcesPage');docs=[newDoc()];renderDocs();handles();el('studyTitle').focus()};
+
 function newDoc(){return {speaker:'',name:'',text:'',format:'text',notice:''}}
 function renderDocs(){
  let host=el('documents');host.replaceChildren();
@@ -332,7 +656,7 @@ function renderDocs(){
   label.htmlFor=text.id='docText'+i;label.className='crumb';label.textContent=(d.name?'Transcript '+(i+1)+' · '+d.name:docs.length===1?'Or paste the interview':'Transcript '+(i+1));
   head.append(label,button(docs.length>1?'Remove':'Clear',()=>{
    if(d.text&&!confirm('Remove this transcript?'))return;
-   docs.splice(i,1);if(!docs.length)docs.push(newDoc());renderDocs();handles()
+   sourceChanged=true;docs.splice(i,1);if(!docs.length)docs.push(newDoc());renderDocs();handles()
   },'tiny plain'));
   text.className='fieldText';text.value=d.text;text.rows=6;text.placeholder='Interviewer: What would help you remember?\nP01: I want a booking reminder.\nP02: I do not want a booking reminder.';
   text.oninput=()=>d.text=text.value;
@@ -350,11 +674,11 @@ function renderDocs(){
 }
 el('addDoc').onclick=()=>{
  if(docs.length>=30)return flag('sourceErr','Up to 30 transcripts per study.');
- docs.push(newDoc());renderDocs();el('docText'+(docs.length-1)).focus()
+ docs.push(newDoc());renderDocs();handles();el('docText'+(docs.length-1)).focus()
 };
 el('clearReport').onclick=()=>{
  if(el('reportText').value&&!confirm('Clear this report?'))return;
- el('reportText').value='';el('reportLabel').textContent='Or paste the report';el('reportNotice').textContent='';handles()
+ sourceChanged=true;el('reportText').value='';el('reportLabel').textContent='Or paste the report';el('reportNotice').textContent='';handles()
 };
 async function readFile(file){
  if(!file.size||file.size>6*1024*1024)throw Error('Use a nonempty file up to 6 MiB.');
@@ -389,32 +713,29 @@ function dropzone(zone,input,isReport){
 }
 dropzone('dropInterviews','transcriptFiles',false);dropzone('dropReport','reportFile',true);
 el('preview').onclick=()=>task('Preparing editable findings…','sourceErr',async()=>{
+ if(readyPlan()){visit('preview');return}
  let method=el('extractor').value;
  if(docs.some(d=>!d.text.trim()))throw Error('Fill or remove empty transcripts. The report needs original interviews to check.');
  if(!el('reportText').value.trim())throw Error('Add a research report or paste at least one finding.');
  const data={documents:docs.map(({speaker,format,text})=>({speaker,format,text})),report:el('reportText').value,
   type:el('handling').value,method,consent:el('sendReport').checked,title:el('studyTitle').value.trim()||'Untitled study'};
  if(new TextEncoder().encode(JSON.stringify(data)).length>2000000)throw Error('Input is above 2 MB. Reduce the report length while keeping all answers.');
+ if(plan&&!confirm('Your sources changed. Create a new preview? This replaces previous finding edits and the associated review once the new preview is ready.'))return;
  let proposal=await post('/prepare',data);
- imported=false;showPreview(proposal)
+ imported=false;clearReview();setPlan(proposal);visit('preview')
 });
-function showPreview(result){
- clearError('previewErr');sourceChanged=true;page('previewPage');
- draft=copyObject(result.study);draft.extraction=draft.extraction||'rules';editorTab=1;
+function setPlan(result){
+ clearError('previewErr');sourceChanged=true;
+ savedLabel=el('reportLabel').textContent;savedNotice=el('reportNotice').textContent;
+ sourceKey=sourceFingerprint();plan=copyObject(result.study);planTab=1;
  el('reviewNotes').hidden=!result.notes.length;
  el('reviewNotes').innerHTML=result.notes.map(t=>'<p>'+esc(t)+'</p>').join('');
  el('originalPanel').hidden=imported;el('originalPanel').open=false;
  el('originals').textContent=imported?'':['REPORT\n'+el('reportText').value,...docs.map((d,i)=>'TRANSCRIPT '+(i+1)+'\n'+d.text)].join('\n\n');
- el('backSources').textContent=imported?'← Home':'← Back to sources';
- el('reviewMode').value='offline';el('reviewChoice').hidden=draft.data_type==='deidentified';
- form()
+ el('reviewMode').value='offline';el('reviewChoice').hidden=plan.data_type==='deidentified';
 }
-el('backSources').onclick=()=>{
- if(imported)return home();
- if(!confirm('Go back to your original sources? The next preview will replace these edits.'))return;
- page('sourcesPage');handles()
-};
 window.refreshCount=()=>{
+ syncProgress();
  const total=draft.answers.length*draft.cases.length,people=new Set(draft.answers.map(t=>t.participant_id)).size;
  const live=el('reviewMode').value==='live';
  el('sendStudy').checked=false;el('liveNote').hidden=!live;
@@ -430,8 +751,9 @@ el('confirmAnalysis').onclick=()=>task('Checking every answer…','previewErr',a
  if(mode==='live'&&!consent)throw Error('Confirm the Claude Code request before continuing.');
  const msg={data,mode,consent};
  if(new TextEncoder().encode(JSON.stringify(msg)).length>750000)throw Error('The structured study exceeds 750 KB. Reduce the number of claims.');
- present((await post('/analyze',msg)).audit)
+ if(sessions.review&&(sessions.review.dirty||!sessions.review.saved&&Object.keys(sessions.review.decisions).length)&&!confirm('Replace the previous review and its notes with a new analysis? Export the current workspace first to keep a copy.'))return;
+ present('review',(await post('/analyze',msg)).audit)
 });
-page('startPage');
+visit('home','initial');
 })();
 </script>
