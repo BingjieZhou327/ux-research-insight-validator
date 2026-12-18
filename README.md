@@ -182,3 +182,7 @@ and writes timestamped reports. It requires the original paired-terminal
 capture, pair and score to match their committed copies. It checks Git
 privacy patterns on tracked files and stops on mismatches. It cannot
 establish that every semantic judgment is sound or replace human review.
+
+## Commit IDs in the saved reports
+
+Use the [publication history](docs/publication-history.md) to match the original local IDs to commits with a privacy-preserving email address.
