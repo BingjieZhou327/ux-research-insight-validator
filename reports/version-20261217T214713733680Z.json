@@ -1,0 +1,24 @@
+{
+  "model_called": false,
+  "scored": false,
+  "status": "verified",
+  "counts": {
+    "participants": 5,
+    "answers": 15,
+    "cases": 12,
+    "retained": 10,
+    "proposed": 2
+  },
+  "candidate_sha256": "f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066",
+  "merged_labels_sha256": "98a5ea1d38cbfb9432a0b1c92bd258e3c885384409f0bb598372e015d8a6944a",
+  "manifest_sha256": "22b5c72e627a67aa6e4867c53558d047554023bdc2acc4a6e8a03c48c8c8fe69",
+  "time_utc": "2026-12-17T21:47:13.733680+00:00",
+  "command": "python3 -m scripts.reference_version --verify",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "scripts/check_review.py": "1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea",
+    "data/evaluation/frozen-v2.json": "22b5c72e627a67aa6e4867c53558d047554023bdc2acc4a6e8a03c48c8c8fe69"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "privacy": "passed",
+  "consistency": "passed",
+  "human_signature": "not_checked",
+  "model_calls": 0,
+  "screen": {
+    "tracked_files": 86,
+    "branch_commits": 17,
+    "distinct_blobs": 148,
+    "parent_commit": "e224ae684d20383d6b3eae7b3424505321e2e309",
+    "checked_index": "8ce43cfbecb2535f5c06abff5a16010079f51e3c"
+  },
+  "status": "checked",
+  "evidence": {
+    "views": {
+      "frozen_v2": {
+        "direct": 11,
+        "validator": 12,
+        "total": 12
+      },
+      "original_draft": {
+        "direct": 12,
+        "validator": 11,
+        "total": 12
+      },
+      "unchanged_verdicts": {
+        "direct": 11,
+        "validator": 11,
+        "total": 11
+      }
+    },
+    "summary": {
+      "direct": {
+        "verdict": 11,
+        "quote": 4,
+        "both": 11,
+        "mixed": 0
+      },
+      "validator": {
+        "verdict": 12,
+        "quote": 4,
+        "both": 12,
+        "mixed": 0
+      }
+    },
+    "quoted": 4,
+    "pair_sha256": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+    "comparison_commit": "65f9189bf3cafb573f685f50bbdb3852d2a79064",
+    "simulated_only": {
+      "case": "T05",
+      "source": "E-P05-Q2",
+      "missing_relation": "rejected",
+      "edited_prediction": "rejected",
+      "original_relation": "context",
+      "original": "insufficient_evidence",
+      "injected_relation": "support",
+      "simulated_verdict": "supported",
+      "simulated_citation": "wrong_participant",
+      "simulated_rows": 15
+    },
+    "checked_reports": 1
+  },
+  "time_utc": "2026-12-18T00:40:49.980689+00:00",
+  "command": "python3 -m scripts.evidence_gate",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/evidence_gate.py": "5089e8d231b2e7906312606eeac4242e03662090635e65f8af662aeb96731402",
+    "scripts/honest_run.py": "b7b913e5be5dc718cdd0e74c389d48957b8bfa7db33823f5eb3b4e5c577e30f3",
+    "scripts/review_pair.py": "c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6",
+    "scripts/paired_eval.py": "21735e643db07ce6f2a5365d07b616253e6ae45a2b70d615b37123f938171301",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "VERIFIED_DATA.md": "1fa2a9021353eee36fde587a21ec0e34925427a230ea6cee79236a41a130dd75",
+    "reports/pair-20261217T215239014048Z.json": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+    "reports/score-20261217T215239062610Z.json": "7761019b005b116dc81269f35782d97b3e022e8e7ec7653375844b7b17464cd5",
+    "reports/paired-terminal.txt": "5666657f8ef071d7b70f3894f3cccacdf7825b51f8e08f8d9331d33e5f2cbe59",
+    "reports/honest-20261217T220423708328Z.json": "38a4f2556881ec49bfb8d62bf482c3a026600d629b5a6a8bf87bb537b9ba7d5c",
+    "reports/honest-20261217T220423707993Z.md": "db2db67a87b13716423e9d7164333c8c17189993212fa0272f31ba9945e28f7c"
+  }
+}

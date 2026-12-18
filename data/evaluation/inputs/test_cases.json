@@ -1,0 +1,85 @@
+{
+  "dataset_id": "tonightly_eval_v1_draft",
+  "cases": [
+    {
+      "case_id": "T01",
+      "finding": "P01 and P05 both want to know the full cost before booking.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T02",
+      "finding": "All five participants prefer personalized event recommendations.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T03",
+      "finding": "Participants would pay $5 per month for personalized recommendations.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T04",
+      "finding": "P02 said, \"I only want weekend notifications, and only if I opt in.\"",
+      "claimed_citations": [
+        {
+          "participant_id": "P02",
+          "quote": "I only want weekend notifications, and only if I opt in."
+        }
+      ]
+    },
+    {
+      "case_id": "T05",
+      "finding": "P01 said, \"I want to know the total price, including fees, before I book.\"",
+      "claimed_citations": [
+        {
+          "participant_id": "P01",
+          "quote": "I want to know the total price, including fees, before I book."
+        }
+      ]
+    },
+    {
+      "case_id": "T06",
+      "finding": "Personalized recommendations reduce average search time by 30%.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T07",
+      "finding": "P03 and P04 both expressed a preference not to share their exact location.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T08",
+      "finding": "P02 said, \"I want notifications every day.\"",
+      "claimed_citations": [
+        {
+          "participant_id": "P02",
+          "quote": "I want notifications every day."
+        }
+      ]
+    },
+    {
+      "case_id": "T09",
+      "finding": "Most participants would use an AI-generated itinerary every weekend.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T10",
+      "finding": "P04 would consider personalized recommendations only if they could delete their activity history.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T11",
+      "finding": "The only priorities participants mentioned for deciding whether to attend or book are event relevance and total price.",
+      "claimed_citations": []
+    },
+    {
+      "case_id": "T12",
+      "finding": "P05’s statement \"I want to know the total price, including fees, before I book.\" demonstrates that P05 would pay for a premium subscription.",
+      "claimed_citations": [
+        {
+          "participant_id": "P05",
+          "quote": "I want to know the total price, including fees, before I book."
+        }
+      ]
+    }
+  ]
+}

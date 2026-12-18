@@ -1,0 +1,53 @@
+{
+  "schema": "tonightly.reference_revision.v2",
+  "status": "candidate",
+  "dataset_id": "tonightly_eval_v1_draft",
+  "review_sha256": "34ef25786ddf419f88b2c6d430156817a9da5427c8787e19eb0101f80f1f7496",
+  "addendum_sha256": "be0bcb996d98d1310036da34260788a24bd8e44b410c2077ba4190b909af1b21",
+  "ai_suggestions_visible": true,
+  "accepted_without_revision": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11"
+  ],
+  "proposals": [
+    {
+      "case_id": "T05",
+      "changes": {
+        "expected_citation_status": "wrong_participant",
+        "expected_verdict": "insufficient_evidence",
+        "rationale": "The quotation belongs to P05. P01 wants to see the full cost before booking, but the record does not establish that P01 used this exact wording or specified fees separately. No opposing preference is expressed.",
+        "expected_evidence": [
+          {
+            "source_id": "E-P01-Q2",
+            "relationship": "related_but_insufficient"
+          },
+          {
+            "source_id": "E-P05-Q2",
+            "relationship": "related_but_insufficient"
+          }
+        ],
+        "additional_relevant_source_ids": []
+      }
+    },
+    {
+      "case_id": "T12",
+      "changes": {
+        "expected_citation_status": "exact_match",
+        "expected_verdict": "insufficient_evidence",
+        "rationale": "Across the three supplied P05 answers, willingness to pay for a premium subscription remains unknown. The exact quotation concerns the total event price including fees.",
+        "additional_relevant_source_ids": [
+          "E-P05-Q1",
+          "E-P05-Q3"
+        ]
+      }
+    }
+  ]
+}

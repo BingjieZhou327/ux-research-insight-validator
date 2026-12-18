@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Tonightly · 从引文到研究结论</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17333a;--teal:#006b5f;--line:#d8e4e2;--dim:#536c70;--light:#eff5f4;--white:#fff}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;background:#f2f6f5;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1150px;margin:auto;padding:0 28px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:15px;font-weight:700;display:flex;align-items:center;min-height:64px}
+.brand span{margin-right:10px;text-align:center;border-radius:9px;background:var(--teal);color:white;width:31px;height:31px;font:bold 30px/1.34 Georgia}
+header small{font-size:13px;color:var(--dim)}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:29px;letter-spacing:-.6px;line-height:1.25;margin-bottom:6px}
+h2{font-size:18px}h3{font-size:15px}
+.title{padding:26px 0 18px}
+.dim,.title p,footer{color:var(--dim)}
+.claim{background:#113c41;color:#fff;border-radius:15px;padding:18px 24px;margin-bottom:18px}
+.cap{font-size:12px;font-weight:650;letter-spacing:.65px;color:#a6d9d2}
+.claim h2{font-size:21px;font-weight:550;margin-top:3px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#dfeae8;border-radius:12px;padding:5px;margin-bottom:17px}
+button{font:inherit;cursor:pointer;color:var(--ink);border:none;background:none;font-weight:600;border-radius:8px;font-size:14px;padding:9px 6px}
+button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 2px 5px #073c3720}
+button:hover:not([aria-pressed=true]){background:#fff9}
+button:focus-visible,summary:focus-visible{outline:3px solid #bc7200;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px 23px;min-width:0}
+.meta{font-size:12px;color:var(--dim);font-weight:500}
+.quote{padding:15px 0;border-top:1px solid var(--line);margin-top:12px}
+.quote+.quote{margin-top:0}
+.source{font:600 13px/1.45 ui-monospace,Menlo,monospace;color:var(--teal)}
+.tag{background:#e6f4ee;color:var(--teal);padding:2px 8px;font-size:12px;border-radius:6px}
+.tag.alt{color:var(--dim);background:var(--light)}
+blockquote{font-size:17px;line-height:1.45;margin:7px 0 2px;overflow-wrap:anywhere}
+.translation{font-size:14px;color:var(--dim)}
+#result{--accent:#965406;--bg:#fff3df;background:var(--bg);border-radius:10px;margin:14px 0 16px;padding:14px 16px}
+#result strong{display:block;color:var(--accent);font-size:20px;letter-spacing:-.3px}
+#result p{margin-top:4px;font-size:14px}
+.line{padding:11px 0;border-top:1px solid var(--line)}
+.line p{font-size:14px;color:var(--dim);margin-top:3px}
+.action{border-left:3px solid var(--teal);background:var(--light);padding:10px 12px;font-size:14px;margin-top:6px}
+#replace{margin-top:12px;color:var(--teal);border:1px solid #a5ccc4;padding:7px 12px}
+#replace:hover{background:#ecf7f3}
+details{background:white;border:1px solid var(--line);padding:12px 18px;border-radius:12px;margin-top:16px;color:var(--dim);font-size:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+details p{margin-top:8px}
+footer{font-size:12px;margin:12px 0 22px}
+@media(max-width:800px){.wrap{padding:0 15px}.grid{grid-template-columns:1fr;gap:12px}.tabs{grid-template-columns:repeat(2,1fr);gap:3px}.panel,.claim{padding:16px}.title{padding:19px 0 14px}h1{font-size:24px}.claim h2{font-size:18px}header small{margin-bottom:12px}button{font-size:13px}.brand{min-height:52px}blockquote{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div class="brand"><span aria-hidden="true">“</span>UX Research Insight Validator</div><small>Tonightly　/　复核规则演示</small></div></header>
+<main class="wrap">
+<section class="title"><h1>整份访谈支持这个推论吗？</h1><p>每组访谈都已核对完毕。切换情境，看看同一句引文在不同上下文中能否支撑推论。</p></section>
+<div class="claim"><div class="cap">待核对的推论　/　S01</div><h2><span id="claim"></span></h2></div>
+<div class="tabs" id="tabs" role="group" aria-label="选择模拟情境"></div>
+<noscript>请在浏览器中启用 JavaScript，再打开此本地文件。</noscript>
+<div class="grid">
+<section class="panel"><div class="row"><h2>访谈原文</h2><span class="meta" id="scope"></span></div><div id="turns"></div></section>
+<section class="panel" aria-live="polite">
+<div class="row"><h2>给研究者的结论</h2><span class="tag" id="coverage"></span></div>
+<div id="result"><strong id="verdict"></strong><p id="why"></p></div>
+<div class="line"><h3>引文核对</h3><p id="exact"></p></div>
+<div class="line"><h3>这条引文能证明什么？</h3><p id="meaning"></p></div>
+<div class="action" id="action"></div><button id="replace" hidden></button>
+</section>
+</div>
+<details><summary>查看判定规则与适用范围</summary>
+<p><b>核对引文。</b> 检查这段文字是否来自指定受访者和来源。核对成功只说明可以追溯这段话。归属错误应单列，不能据此推断受访者持相反态度。</p>
+<p><b>核对推论。</b> 明确对象、具体主张和条件。逐段寻找支持、反证和限制条件。表述可以不同，但要能支撑推论的全部关键细节。其他受访者的偏好不能替代 S01 的回答。</p>
+<p><b>报告边界。</b> 系统会自动检查本组全部回答。只有检查完整、缺少充分依据且没有明确反证，才报告证据不足。读取或处理失败时，系统会提示错误并停止生成结论。出现明确反证时指出具体冲突的部分。正反证据并存时保留双方，交给研究者核对上下文。</p>
+<p><b>演示方法。</b> 情境互相独立。例句和每段话的语义关系由 AI 为演示预先编写，程序逐段汇总这些标注并核对引文。核对数量仅表示处理范围，不衡量语义准确率。</p>
+</details>
+<footer>独立的虚构示例 · 不读取正式评估集 · 不自动理解访谈语义 · 不保存或提交选择</footer>
+</main>
+<script id="audit" type="application/json">{{AUDIT_DATA}}</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+
+let audit,scenarios;
+let index=0,swap=false;
+function draw(){
+  const item=scenarios[index], rows=item.turns, status=item.status;
+  const pos=item.supporting_ids, neg=item.counter_ids;
+  const chosenId=swap&&pos.length?pos[0]:item.citation.source_id;
+  const chosen=rows.find(row=>row.id===chosenId);
+  const citation=swap?{id:chosenId,pid:audit.participant_id,raw:chosen.raw}:
+    {id:item.citation.source_id,pid:item.citation.participant_id,raw:item.citation.quote};
+  const ids=list=>list.join("、");
+  for(const [i,b] of Array.from(get("tabs").children).entries())b.setAttribute("aria-pressed",String(i===index));
+  get("scope").textContent="S01 · "+rows.length+" 段回答";
+  get("coverage").textContent="已全部核对 · "+item.checked_ids.length+" / "+item.expected_ids.length;
+  get("turns").textContent="";
+  for(const row of rows){
+    const item=label(get("turns"),"article","","quote");
+    const head=label(item,"div","","row");label(head,"span",row.id,"source");
+    const selected=row.id===citation.id;
+    label(head,"span",selected?"当前引文":"同一人的其他回答",selected?"tag":"tag alt");
+    label(item,"blockquote","“"+row.raw+"”").lang="en";
+    label(item,"p",row.cn,"translation");
+  }
+  const copy={
+    insufficient:["证据不足","在 S01 已提供的回答中，未找到希望在活动前一天收到短信提醒的依据。S01 是否愿意接收仍未知。","可在下次访谈中询问 S01 希望何时、通过什么方式收到提醒。","#8b4d00","#fff3df"],
+    supported:["原文支持",ids(pos)+" 明确说明了短信渠道和提前一天的时间要求。",swap?"当前引文已指向支持这项推论的回答。":"结论有依据。建议将引用改为 "+ids(pos)+"，让读者能直接核实。","#006052","#e4f5ed"],
+    contradicted:["与原文矛盾",ids(neg)+" 明确拒绝本次活动的短信提醒。冲突发生在提醒渠道。","可以记录 S01 接受邮件提醒。对邮件提醒时间的偏好仍未知。","#993f2e","#ffede7"],
+    mixed:["正反证据并存",ids(pos)+" 要求发短信，"+ids(neg)+" 又明确拒绝。","保留两处来源，核对是否谈论同一场活动、同一时间段，或偏好发生了变化。","#744793","#f2ebfa"],
+  }[status];
+  const box=get("result");box.style.setProperty("--accent",copy[3]);box.style.setProperty("--bg",copy[4]);
+  get("verdict").textContent=copy[0];get("why").textContent=copy[1];get("action").textContent=copy[2];
+  get("exact").textContent=exact(rows,citation)?citation.id+" · 引文与 S01 的原话逐字一致。":"请复核说话人和原文。";
+  get("meaning").textContent=chosen.kind==="support"?"S01 明确要求提前一天收到短信。":"S01 会查看开始时间。单凭这句话无法推断提醒方式或时间。";
+  get("replace").hidden=status!=="supported";
+  get("replace").textContent=swap?"切回原引文":"改用支持推论的引文";
+}
+function exact(rows,quote){
+  return rows.some(r=>r.id===quote.id && r.pid===quote.pid && r.raw===quote.raw);
+}
+function label(parent,type,value,cls){
+  const child=document.createElement(type);child.textContent=value;child.className=cls||"";parent.appendChild(child);return child;
+}
+
+function start(){
+  audit=JSON.parse(get("audit").textContent);
+  scenarios=audit.scenarios;
+  get("claim").textContent=audit.claim;
+  // Reject incomplete or damaged report payloads before rendering any findings.
+  const valid=Array.isArray(scenarios)&&scenarios.length===4&&scenarios.every(s=>{
+    const present=new Set(s.turns.map(t=>t.id));
+    const support=s.turns.filter(t=>t.kind==="support").map(t=>t.id);
+    const counter=s.turns.filter(t=>t.kind==="counter").map(t=>t.id);
+    const status=support.length?(counter.length?"mixed":"supported"):(counter.length?"contradicted":"insufficient");
+    const same=(a,b)=>a.length===b.length&&a.every(id=>b.includes(id));
+    return status===s.status && same(support,s.supporting_ids) && same(counter,s.counter_ids) &&
+      present.size>0 && present.size===s.turns.length &&
+      s.expected_ids.length===present.size && s.checked_ids.length===present.size &&
+      new Set(s.expected_ids).size===present.size && new Set(s.checked_ids).size===present.size &&
+      s.expected_ids.every(x=>present.has(x)) && s.checked_ids.every(x=>present.has(x)) &&
+      s.turns.every(t=>t.raw.trim() && ["support","counter","context"].includes(t.kind));
+  });
+  if(!valid)throw new Error("Incomplete report");
+  scenarios.forEach((s,i)=>{const b=label(get("tabs"),"button",s.title);b.onclick=()=>{index=i;swap=false;draw();};});
+  get("replace").onclick=()=>{swap=!swap;draw();};
+  draw();
+}
+try{start();}catch(error){
+  const area=document.querySelector("main");
+  area.textContent="";
+  label(area,"h1","报告数据不完整，无法显示结论。","title");
+  label(area,"p","请检查报告文件是否完整。","dim");
+}
+</script>
+</body>
+</html>

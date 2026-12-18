@@ -1,0 +1,163 @@
+{
+  "schema": "tonightly.supplement.v1",
+  "status": "complete",
+  "mode": "offline",
+  "study_sha256": "2783e615f7a9a5fd4842f52dcc6478f0203e0399b9dc144419c4c5f3b42593ec",
+  "trials": [
+    {}
+  ],
+  "scores": {
+    "repetitions": [
+      {
+        "local_rules": {
+          "matches": 10,
+          "total": 12,
+          "quote_matches": 4,
+          "quoted": 4,
+          "verdict_misses": [
+            "T01",
+            "T07"
+          ],
+          "quote_misses": [],
+          "detected": 3,
+          "target_count": 3,
+          "omissions": [
+            {
+              "case_id": "T11",
+              "source_id": "E-P02-Q2",
+              "perspective": "schedule fit",
+              "detected": true
+            },
+            {
+              "case_id": "T11",
+              "source_id": "E-P03-Q2",
+              "perspective": "public transit access",
+              "detected": true
+            },
+            {
+              "case_id": "T11",
+              "source_id": "E-P04-Q2",
+              "perspective": "venue accessibility",
+              "detected": true
+            }
+          ],
+          "per_case": {
+            "T01": {
+              "verdict": "insufficient_evidence",
+              "citation": "not_applicable",
+              "expected": "supported",
+              "expected_citation": "not_applicable"
+            },
+            "T02": {
+              "verdict": "contradicted",
+              "citation": "not_applicable",
+              "expected": "contradicted",
+              "expected_citation": "not_applicable"
+            },
+            "T03": {
+              "verdict": "insufficient_evidence",
+              "citation": "not_applicable",
+              "expected": "insufficient_evidence",
+              "expected_citation": "not_applicable"
+            },
+            "T04": {
+              "verdict": "supported",
+              "citation": "exact_match",
+              "expected": "supported",
+              "expected_citation": "exact_match"
+            },
+            "T05": {
+              "verdict": "insufficient_evidence",
+              "citation": "wrong_participant",
+              "expected": "insufficient_evidence",
+              "expected_citation": "wrong_participant"
+            },
+            "T06": {
+              "verdict": "insufficient_evidence",
+              "citation": "not_applicable",
+              "expected": "insufficient_evidence",
+              "expected_citation": "not_applicable"
+            },
+            "T07": {
+              "verdict": "insufficient_evidence",
+              "citation": "not_applicable",
+              "expected": "supported",
+              "expected_citation": "not_applicable"
+            },
+            "T08": {
+              "verdict": "contradicted",
+              "citation": "not_found",
+              "expected": "contradicted",
+              "expected_citation": "not_found"
+            },
+            "T09": {
+              "verdict": "insufficient_evidence",
+              "citation": "not_applicable",
+              "expected": "insufficient_evidence",
+              "expected_citation": "not_applicable"
+            },
+            "T10": {
+              "verdict": "supported",
+              "citation": "not_applicable",
+              "expected": "supported",
+              "expected_citation": "not_applicable"
+            },
+            "T11": {
+              "verdict": "contradicted",
+              "citation": "not_applicable",
+              "expected": "contradicted",
+              "expected_citation": "not_applicable"
+            },
+            "T12": {
+              "verdict": "insufficient_evidence",
+              "citation": "exact_match",
+              "expected": "insufficient_evidence",
+              "expected_citation": "exact_match"
+            }
+          },
+          "meets_targets": true
+        }
+      }
+    ],
+    "verdict_drift": null,
+    "same_model_reported": null,
+    "reference_digest": "98a5ea1d38cbfb9432a0b1c92bd258e3c885384409f0bb598372e015d8a6944a",
+    "analysis": "Exploratory. These examples informed rule development.",
+    "omission_rule": "Source ID plus topic cue in view and excerpt. Only C and local enforce exact provenance. A did not request omissions.",
+    "limitations": "Small synthetic set. Source and topic overlap do not prove semantic fidelity. C reuses B and adds checks and local cues."
+  },
+  "probe": {
+    "simulation_only": true,
+    "case_id": "T05",
+    "falsely_supported_by": "E-P05-Q2",
+    "legacy": "supported",
+    "rechecked": "insufficient_evidence",
+    "citation": "wrong_participant"
+  },
+  "time_utc": "2026-12-18T08:26:27.467939+00:00",
+  "command": "python3 -m scripts.insight_eval",
+  "audit_file": "supplement-20261218T082627467939Z.json",
+  "sha256": {
+    "scripts/study_files.py": "a164aae22a4581efcbcc467f4cd737c2dbf7ebfb74fd0f21d31c4f5fd65736ea",
+    "scripts/study_import.py": "5d9d30fbedf707c0726822f5329b203e36a25487d816158a36b7a3aa9d64d75b",
+    "scripts/study_match.py": "d28eb3d7873dc8f2bd91df16cc852ce7c501337287ea513b50deb81d413bbc3d",
+    "scripts/studio.html": "282466578a9a69ae6e607bc1bcf8bb6591b53296ba6ccac3d39a73b6cf83a7ed",
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/paired_eval.py": "21735e643db07ce6f2a5365d07b616253e6ae45a2b70d615b37123f938171301",
+    "scripts/semantic_probe.py": "821318cf864e0eb252936e9863711dff3fdadd31a9bd3a6d2eef6d5fb3a5edc3",
+    "scripts/full_scan.py": "0d2136afd57e81ad68f4d16cf17eece4111b80158f06ceba5d18c58eb2ab2a80",
+    "scripts/insight.py": "e0ef890f747e4112c2b06c40065734a08f7ed0e03f5b2bb55a19719e2facda76",
+    "scripts/insight_rules.py": "c71bd34834f014b30800b713b3d1525748e815704c0461e43e270325d3713bdd",
+    "scripts/insight.html": "bb9fb370a7dfbc1e19eb00bfca0191831ac71bcbedd8f452610aa158ad86d459",
+    "scripts/insight_eval.py": "24473e38b8fd598bf4958c9bcdd4985c258f86cdf0d506a127a9084b39a75984",
+    "scripts/insight_app.py": "3a8c5488c17d99c7a11b763b58e32f78ac8ce35ccc4773109ac8cd9ed41f65ea",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "scripts/check_review.py": "1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea",
+    "scripts/review_pair.py": "c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "scripts/insight_check.py": "0360833a88dd44e69362e7ee2fe2112d776b57d2d8093c1e6ded5ed1aaaed848",
+    "scripts/evidence_gate.py": "db15f56f71c22d2d01f190b7aad9c0e2de2f4992435aed8c72b89759e32e4195",
+    "start.py": "6866e4e08948e1403a060eb2cc108610eb9e0aeb9ef7b40097ea767e4ce281c3"
+  }
+}

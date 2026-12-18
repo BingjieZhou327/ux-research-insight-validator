@@ -1,0 +1,114 @@
+{
+  "dataset_id": "tonightly_eval_v1_draft",
+  "data_type": "synthetic",
+  "provenance": "AI-assisted fictional interviews authored for a controlled evaluation; no real participants or observed product outcomes.",
+  "status": "draft_pending_student_review",
+  "language": "en",
+  "questions": {
+    "Q1": "How would you like to discover local events?",
+    "Q2": "What information or controls would you need before deciding whether to attend?",
+    "Q3": "What would you want from notifications or personalization?"
+  },
+  "participants": [
+    {
+      "participant_id": "P01",
+      "turns": [
+        {
+          "source_id": "E-P01-Q1",
+          "question_id": "Q1",
+          "text": "I would like recommendations that match my interests, but I still want to browse all events."
+        },
+        {
+          "source_id": "E-P01-Q2",
+          "question_id": "Q2",
+          "text": "I need to see the full cost before booking."
+        },
+        {
+          "source_id": "E-P01-Q3",
+          "question_id": "Q3",
+          "text": "I would use personalized suggestions if I could turn them off whenever I wanted."
+        }
+      ]
+    },
+    {
+      "participant_id": "P02",
+      "turns": [
+        {
+          "source_id": "E-P02-Q1",
+          "question_id": "Q1",
+          "text": "Personalized recommendations would help me spend less time searching."
+        },
+        {
+          "source_id": "E-P02-Q2",
+          "question_id": "Q2",
+          "text": "I need to know the event date and whether it fits my schedule before deciding to attend."
+        },
+        {
+          "source_id": "E-P02-Q3",
+          "question_id": "Q3",
+          "text": "I only want weekend notifications, and only if I opt in."
+        }
+      ]
+    },
+    {
+      "participant_id": "P03",
+      "turns": [
+        {
+          "source_id": "E-P03-Q1",
+          "question_id": "Q1",
+          "text": "I prefer browsing events myself rather than receiving personalized recommendations."
+        },
+        {
+          "source_id": "E-P03-Q2",
+          "question_id": "Q2",
+          "text": "I need to know whether the event is reachable by public transit before deciding to attend."
+        },
+        {
+          "source_id": "E-P03-Q3",
+          "question_id": "Q3",
+          "text": "I would rather enter a neighborhood manually than share my exact location."
+        }
+      ]
+    },
+    {
+      "participant_id": "P04",
+      "turns": [
+        {
+          "source_id": "E-P04-Q1",
+          "question_id": "Q1",
+          "text": "I would consider personalized recommendations only if I could delete my activity history."
+        },
+        {
+          "source_id": "E-P04-Q2",
+          "question_id": "Q2",
+          "text": "I need venue accessibility information before deciding whether to attend."
+        },
+        {
+          "source_id": "E-P04-Q3",
+          "question_id": "Q3",
+          "text": "I am comfortable sharing my approximate neighborhood, but not my exact location."
+        }
+      ]
+    },
+    {
+      "participant_id": "P05",
+      "turns": [
+        {
+          "source_id": "E-P05-Q1",
+          "question_id": "Q1",
+          "text": "I usually start by looking for events that fit my budget. I have no strong preference about personalized recommendations."
+        },
+        {
+          "source_id": "E-P05-Q2",
+          "question_id": "Q2",
+          "text": "I want to know the total price, including fees, before I book."
+        },
+        {
+          "source_id": "E-P05-Q3",
+          "question_id": "Q3",
+          "text": "I would like to filter events by price, and I do not need personalized notifications."
+        }
+      ]
+    }
+  ]
+}

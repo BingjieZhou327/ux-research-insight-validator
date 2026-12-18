@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "f60fc1cd1c81f8bcd1ea89bc9f69f13d3b6abf5a5b9c37504c4bab7b7ac0b066",
+  "counts": {
+    "answers": 15,
+    "cases": 12,
+    "participants": 5,
+    "proposed": 2,
+    "retained": 10
+  },
+  "files": {
+    "README.md": "60c12b94ddcb6956c0aeb0a780362ee861ff5e57f4b2a2e1fb4814666ab16aa3",
+    "inputs/test_cases.json": "6dc176d9c533edb0e887a76e923f97f0e9df48fb20a3d0793e6e3ed1adfec078",
+    "inputs/transcripts.json": "9db5e619c9b2a89f108ecbc15a24c9dd6bbe9426a5b4cd2f40085e3f416be56c",
+    "reference/ground_truth.json": "e6d2546ed1b0cffd5a7bd83f4ec9cc689b1278b400ec3e786cce73a0e7d55cb5",
+    "reference/revisions.json": "29f14920aa3f13254af45512dfcba4427c6d9170072dc289d241d117e9a1ef5b"
+  },
+  "merged_labels_sha256": "98a5ea1d38cbfb9432a0b1c92bd258e3c885384409f0bb598372e015d8a6944a",
+  "schema": "tonightly.reference_lock.v2",
+  "scope": "Synthetic interviews, student review with AI suggestions",
+  "version": "v2"
+}

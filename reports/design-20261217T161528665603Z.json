@@ -1,0 +1,171 @@
+{
+  "dataset_id": "tonightly_pilot_dev",
+  "question_id": "Q1",
+  "scenario": "Both proposals use personalized event recommendations.",
+  "label_origin": "AI-proposed development codes, pending human review",
+  "design_origin": "AI-proposed fictional design options and review criteria for the synthetic pilot. Impacts are hypotheses pending user research.",
+  "proposals": {
+    "A": {
+      "manual_browsing": true,
+      "privacy_controls": false,
+      "budget_filter": true
+    },
+    "B": {
+      "manual_browsing": true,
+      "privacy_controls": true,
+      "budget_filter": true
+    }
+  },
+  "topics": {
+    "independent_browsing": {
+      "rule": {
+        "feature": "manual_browsing",
+        "hypothesis": "A recommendations-only feed could make it harder to explore events independently.",
+        "usability_task": "Find an event without using the recommended list."
+      },
+      "sources": {
+        "D-P03-Q1": {
+          "participant_id": "P03",
+          "text": "I prefer browsing events myself. I do not want an algorithm deciding what I should see."
+        }
+      }
+    },
+    "privacy_condition": {
+      "rule": {
+        "feature": "privacy_controls",
+        "hypothesis": "Someone who needs control over their data may decline personalization.",
+        "usability_task": "Before using recommendations, change which personal data the app can use."
+      },
+      "sources": {
+        "D-P04-Q1": {
+          "participant_id": "P04",
+          "text": "I'm concerned about how my personal data is used. I would only consider personalized recommendations if I could control my privacy settings."
+        }
+      }
+    },
+    "price_priority": {
+      "rule": {
+        "feature": "budget_filter",
+        "hypothesis": "People with a spending limit may have to open several events to find an affordable one.",
+        "usability_task": "Find an event within your budget and verify the total price."
+      },
+      "sources": {
+        "D-P05-Q1": {
+          "participant_id": "P05",
+          "text": "Price matters more to me than personalization. I would rather have clear prices and budget filters."
+        }
+      }
+    }
+  },
+  "draft_checks": {
+    "clipped": [
+      {
+        "topic": "independent_browsing",
+        "participant_id": "P03",
+        "source_ids": [
+          "D-P03-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": true
+      },
+      {
+        "topic": "privacy_condition",
+        "participant_id": "P04",
+        "source_ids": [
+          "D-P04-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": false
+      },
+      {
+        "topic": "price_priority",
+        "participant_id": "P05",
+        "source_ids": [
+          "D-P05-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": true
+      }
+    ],
+    "restored": [
+      {
+        "topic": "independent_browsing",
+        "participant_id": "P03",
+        "source_ids": [
+          "D-P03-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": true
+      },
+      {
+        "topic": "privacy_condition",
+        "participant_id": "P04",
+        "source_ids": [
+          "D-P04-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": true
+      },
+      {
+        "topic": "price_priority",
+        "participant_id": "P05",
+        "source_ids": [
+          "D-P05-Q1"
+        ],
+        "speaker_cited": true,
+        "excerpt_found": true
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "draft": "clipped",
+      "proposal": "A",
+      "missing_excerpts": [
+        "privacy_condition"
+      ],
+      "missing_features": [
+        "privacy_controls"
+      ],
+      "unspecified_features": []
+    },
+    {
+      "draft": "clipped",
+      "proposal": "B",
+      "missing_excerpts": [
+        "privacy_condition"
+      ],
+      "missing_features": [],
+      "unspecified_features": []
+    },
+    {
+      "draft": "restored",
+      "proposal": "A",
+      "missing_excerpts": [],
+      "missing_features": [
+        "privacy_controls"
+      ],
+      "unspecified_features": []
+    },
+    {
+      "draft": "restored",
+      "proposal": "B",
+      "missing_excerpts": [],
+      "missing_features": [],
+      "unspecified_features": []
+    }
+  ],
+  "impact_status": "hypothesis_only",
+  "human_review_required": true,
+  "time_utc": "2026-12-17T16:15:28.665603+00:00",
+  "command": "python3 -m scripts.design_probe",
+  "sha256": {
+    "data/development/transcripts.json": "da8706f9590543a12eb2e89a49d88019ec0ef466e26ae70a538df981b747c176",
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "53d6db51385e81541ab0a32b058daa7861182ce86d264268627ed47edf0f8648",
+    "scripts/design_probe.py": "85a78e39c5aed5538611413155efbefacc4b9c319937dd54e3dda93f7900e911",
+    "scripts/viewpoint_probe.py": "dba9cbcad667728b9dcd672ad25d7460c0ebf27f9b3d544800a3e9b804fa9a6b",
+    "data/development/viewpoints.json": "8538636dc2f49032743738b2fcafab9e8519222b3d7799d95b425acc2e114409",
+    "data/development/designs.json": "18f232b9add1f211e4bb72de3178dc6fcea16ceb9e13e25998e9798192ed13f5"
+  }
+}

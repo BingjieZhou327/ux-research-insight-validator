@@ -1,0 +1,74 @@
+ad9325676b04d2835252c32cca02708796660c65
+Automated local app walkthrough on Linux with WebKitGTK
+The test client ran a local server, populated the fictional room study using
+browser File objects, triggered the UI controls and checked rendered state.
+It intercepted the workspace download in memory to exercise restore, and
+controlled confirmation choices for cancel and replace. No real interviews,
+model calls, external site or human participants were used. Device widths
+are browser viewports. Layout lines include hidden review fields.
+The app controls and browser history were exercised in the same tab.
+See docs/workbench/AGENTS.md for steps to repeat by hand.
+Test display ready
+nav-home layout 1340x880 page 1340 / startPage / / empty / empty
+Home YES /
+nav-sources layout 1340x880 page 1340 / sourcesPage / / empty / empty
+Start analysis / back visible YES /
+Back to home YES /
+Native forward returns source YES /
+nav-preview layout 1340x880 page 1340 / previewPage / / empty / empty
+Findings YES /
+Back with files YES /
+No second prepare or loss of edits YES /
+nav-review layout 1340x880 page 1340 / / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F01 / Evidence
+Review YES /
+Return to findings YES /
+Return to sources YES /
+Forward restores selected finding, notes and sources YES /
+Logo to home, resume visible YES /
+Resume YES /
+nav-demo layout 1340x880 page 1340 / / 5 participants · 8 answers · 40 of 40 answer–finding pairs checked / F01 / Evidence
+Demo does not replace analysis YES /
+nav-replay layout 1340x880 page 1340 / / 5 participants · 15 answers · 180 of 180 answer–finding pairs checked / T05 / Evidence
+Back restores demo notes YES /
+Prompt for background notes YES /
+Restore real session independently YES /
+nav-more layout 1340x880 page 1340 / / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F02 / Review ✓
+Escape closes more menu YES /
+Export notes YES /
+Edit study returns to findings YES /
+Block stale review on edits YES /
+Restore prior findings and working notes YES /
+Clear report blocks stale results YES /
+Restore previous report and notes YES /
+After source changes block previous results YES /
+No stale results on history YES /
+Cancel new analysis keeps draft YES /
+New analysis clears old fields YES /
+Resume using workspace file YES /
+Replace workspace while reviewing YES /
+Restored review with no personal input files YES /
+Replay is separate from editable demo YES /
+nav-home-mobile layout 390x844 page 390 / startPage / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F01 / Evidence
+nav-menu-mobile layout 390x844 page 390 / startPage / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F01 / Evidence
+nav-review-mobile layout 390x844 page 390 / / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F01 / Evidence
+Phone menu navigation YES /
+nav-preview-mobile layout 390x844 page 390 / previewPage / 3 participants · 5 answers · 25 of 25 answer–finding pairs checked / F01 / Evidence
+nav-sources-mobile layout 390x844 page 390 / sourcesPage / / empty / empty
+Fits 320 YES /
+Fits 375 YES /
+Fits 390 YES /
+Fits 420 YES /
+Fits 480 YES /
+Fits 640 YES /
+Fits 761 YES /
+Fits 820 YES /
+Fits 1001 YES /
+Fits 1280 YES /
+Native back during a request wins YES /
+Prepared findings available after delayed navigation YES /
+Editable demo is still available YES /
+Reanalyzing demo keeps its header and updates results YES /
+Real study was untouched by demo editor YES /
+Replay opens as separate editable copy YES /
+Back to unmodified saved study YES /
+PASS | Browser navigation

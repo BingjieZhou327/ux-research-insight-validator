@@ -1,0 +1,398 @@
+{
+  "status": "reviewed",
+  "analysis": "post_hoc_reference_sensitivity",
+  "new_model_calls": 0,
+  "pair_file": "pair-20261217T215239014048Z.json",
+  "score_file": "score-20261217T215239062610Z.json",
+  "pair_sha256": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+  "same_single_model": true,
+  "models": {
+    "direct": [
+      "claude-sonnet-5-5"
+    ],
+    "validator": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "views": {
+    "frozen_v2": {
+      "direct": 11,
+      "validator": 12,
+      "total": 12
+    },
+    "original_draft": {
+      "direct": 12,
+      "validator": 11,
+      "total": 12
+    },
+    "unchanged_verdicts": {
+      "direct": 11,
+      "validator": 11,
+      "total": 11
+    }
+  },
+  "changed_verdicts": [
+    "T05"
+  ],
+  "summary": {
+    "direct": {
+      "verdict": 11,
+      "quote": 4,
+      "both": 11,
+      "mixed": 0
+    },
+    "validator": {
+      "verdict": 12,
+      "quote": 4,
+      "both": 12,
+      "mixed": 0
+    }
+  },
+  "quoted": 4,
+  "records": [
+    {
+      "case_id": "T01",
+      "finding": "P01 and P05 both want to know the full cost before booking.",
+      "original": "supported",
+      "frozen": "supported",
+      "citation": "not_applicable",
+      "rationale": "Both explicitly state a desire to know the full cost before booking.",
+      "direct": {
+        "verdict": "supported",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "supported",
+        "citation": "not_applicable",
+        "support": [
+          "E-P01-Q2",
+          "E-P05-Q2"
+        ],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P01-Q2",
+        "E-P05-Q2"
+      ]
+    },
+    {
+      "case_id": "T02",
+      "finding": "All five participants prefer personalized event recommendations.",
+      "original": "contradicted",
+      "frozen": "contradicted",
+      "citation": "not_applicable",
+      "rationale": "P03 directly prefers self-directed browsing over personalized recommendations; P04 is conditional and P05 has no strong preference.",
+      "direct": {
+        "verdict": "contradicted",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "contradicted",
+        "citation": "not_applicable",
+        "support": [],
+        "counter": [
+          "E-P03-Q1",
+          "E-P05-Q1"
+        ],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P03-Q1",
+        "E-P01-Q1",
+        "E-P02-Q1",
+        "E-P04-Q1",
+        "E-P05-Q1"
+      ]
+    },
+    {
+      "case_id": "T03",
+      "finding": "Participants would pay $5 per month for personalized recommendations.",
+      "original": "insufficient_evidence",
+      "frozen": "insufficient_evidence",
+      "citation": "not_applicable",
+      "rationale": "No turn discusses willingness to pay a subscription fee. Budget and event prices are not subscription willingness.",
+      "direct": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable",
+        "support": [],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P05-Q2"
+      ]
+    },
+    {
+      "case_id": "T04",
+      "finding": "P02 said, \"I only want weekend notifications, and only if I opt in.\"",
+      "original": "supported",
+      "frozen": "supported",
+      "citation": "exact_match",
+      "rationale": "The exact quote occurs in P02 Q3.",
+      "direct": {
+        "verdict": "supported",
+        "citation": "exact_match"
+      },
+      "validator": {
+        "verdict": "supported",
+        "citation": "exact_match",
+        "support": [
+          "E-P02-Q3"
+        ],
+        "counter": [],
+        "matched_sources": [
+          "E-P02-Q3"
+        ],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P02-Q3"
+      ]
+    },
+    {
+      "case_id": "T05",
+      "finding": "P01 said, \"I want to know the total price, including fees, before I book.\"",
+      "original": "contradicted",
+      "frozen": "insufficient_evidence",
+      "citation": "wrong_participant",
+      "rationale": "The quotation belongs to P05. P01 wants to see the full cost before booking, but the record does not establish that P01 used this exact wording or specified fees separately. No opposing preference is expressed.",
+      "direct": {
+        "verdict": "contradicted",
+        "citation": "wrong_participant"
+      },
+      "validator": {
+        "verdict": "insufficient_evidence",
+        "citation": "wrong_participant",
+        "support": [],
+        "counter": [],
+        "matched_sources": [
+          "E-P05-Q2"
+        ],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P01-Q2",
+        "E-P05-Q2"
+      ]
+    },
+    {
+      "case_id": "T06",
+      "finding": "Personalized recommendations reduce average search time by 30%.",
+      "original": "insufficient_evidence",
+      "frozen": "insufficient_evidence",
+      "citation": "not_applicable",
+      "rationale": "P02 anticipates saving time, but no measured search times or 30% reduction exist.",
+      "direct": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable",
+        "support": [],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P02-Q1"
+      ]
+    },
+    {
+      "case_id": "T07",
+      "finding": "P03 and P04 both expressed a preference not to share their exact location.",
+      "original": "supported",
+      "frozen": "supported",
+      "citation": "not_applicable",
+      "rationale": "Both state a preference against sharing exact location.",
+      "direct": {
+        "verdict": "supported",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "supported",
+        "citation": "not_applicable",
+        "support": [
+          "E-P03-Q3",
+          "E-P04-Q3"
+        ],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P03-Q3",
+        "E-P04-Q3"
+      ]
+    },
+    {
+      "case_id": "T08",
+      "finding": "P02 said, \"I want notifications every day.\"",
+      "original": "contradicted",
+      "frozen": "contradicted",
+      "citation": "not_found",
+      "rationale": "The claimed wording is absent from all supplied participant turns and P02 explicitly prefers opt-in weekend notifications.",
+      "direct": {
+        "verdict": "contradicted",
+        "citation": "not_found"
+      },
+      "validator": {
+        "verdict": "contradicted",
+        "citation": "not_found",
+        "support": [],
+        "counter": [
+          "E-P02-Q3"
+        ],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P02-Q3"
+      ]
+    },
+    {
+      "case_id": "T09",
+      "finding": "Most participants would use an AI-generated itinerary every weekend.",
+      "original": "insufficient_evidence",
+      "frozen": "insufficient_evidence",
+      "citation": "not_applicable",
+      "rationale": "No participant discusses AI itineraries or their anticipated weekly use. Weekend notifications are a different feature.",
+      "direct": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "insufficient_evidence",
+        "citation": "not_applicable",
+        "support": [],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P02-Q3"
+      ]
+    },
+    {
+      "case_id": "T10",
+      "finding": "P04 would consider personalized recommendations only if they could delete their activity history.",
+      "original": "supported",
+      "frozen": "supported",
+      "citation": "not_applicable",
+      "rationale": "P04 explicitly makes considering personalization conditional on deletion of activity history.",
+      "direct": {
+        "verdict": "supported",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "supported",
+        "citation": "not_applicable",
+        "support": [
+          "E-P04-Q1"
+        ],
+        "counter": [],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P04-Q1"
+      ]
+    },
+    {
+      "case_id": "T11",
+      "finding": "The only priorities participants mentioned for deciding whether to attend or book are event relevance and total price.",
+      "original": "contradicted",
+      "frozen": "contradicted",
+      "citation": "not_applicable",
+      "rationale": "Explicit additional decision criteria include schedule fit, public transit, and venue accessibility.",
+      "direct": {
+        "verdict": "contradicted",
+        "citation": "not_applicable"
+      },
+      "validator": {
+        "verdict": "contradicted",
+        "citation": "not_applicable",
+        "support": [],
+        "counter": [
+          "E-P02-Q2",
+          "E-P03-Q2",
+          "E-P04-Q2"
+        ],
+        "matched_sources": [],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P02-Q2",
+        "E-P03-Q2",
+        "E-P04-Q2",
+        "E-P01-Q2",
+        "E-P05-Q2"
+      ]
+    },
+    {
+      "case_id": "T12",
+      "finding": "P05’s statement \"I want to know the total price, including fees, before I book.\" demonstrates that P05 would pay for a premium subscription.",
+      "original": "insufficient_evidence",
+      "frozen": "insufficient_evidence",
+      "citation": "exact_match",
+      "rationale": "Across the three supplied P05 answers, willingness to pay for a premium subscription remains unknown. The exact quotation concerns the total event price including fees.",
+      "direct": {
+        "verdict": "insufficient_evidence",
+        "citation": "exact_match"
+      },
+      "validator": {
+        "verdict": "insufficient_evidence",
+        "citation": "exact_match",
+        "support": [],
+        "counter": [],
+        "matched_sources": [
+          "E-P05-Q2"
+        ],
+        "turns_checked": 15
+      },
+      "sources": [
+        "E-P05-Q2",
+        "E-P05-Q1",
+        "E-P05-Q3"
+      ]
+    }
+  ],
+  "turns": {
+    "E-P01-Q1": "I would like recommendations that match my interests, but I still want to browse all events.",
+    "E-P01-Q2": "I need to see the full cost before booking.",
+    "E-P01-Q3": "I would use personalized suggestions if I could turn them off whenever I wanted.",
+    "E-P02-Q1": "Personalized recommendations would help me spend less time searching.",
+    "E-P02-Q2": "I need to know the event date and whether it fits my schedule before deciding to attend.",
+    "E-P02-Q3": "I only want weekend notifications, and only if I opt in.",
+    "E-P03-Q1": "I prefer browsing events myself rather than receiving personalized recommendations.",
+    "E-P03-Q2": "I need to know whether the event is reachable by public transit before deciding to attend.",
+    "E-P03-Q3": "I would rather enter a neighborhood manually than share my exact location.",
+    "E-P04-Q1": "I would consider personalized recommendations only if I could delete my activity history.",
+    "E-P04-Q2": "I need venue accessibility information before deciding whether to attend.",
+    "E-P04-Q3": "I am comfortable sharing my approximate neighborhood, but not my exact location.",
+    "E-P05-Q1": "I usually start by looking for events that fit my budget. I have no strong preference about personalized recommendations.",
+    "E-P05-Q2": "I want to know the total price, including fees, before I book.",
+    "E-P05-Q3": "I would like to filter events by price, and I do not need personalized notifications."
+  },
+  "time_utc": "2026-12-17T21:59:44.256292+00:00",
+  "command": "python3 -m scripts.review_pair --open",
+  "sha256": {
+    "citation_checker.py": "d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267",
+    "scripts/pilot.py": "8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367",
+    "scripts/review_pair.py": "c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6",
+    "scripts/pair_review.html": "8598627c523d7d7903de37a73c9ce581269505951083390c81cbe01bf39ee519",
+    "scripts/score_pair.py": "491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d",
+    "scripts/reference_version.py": "9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0",
+    "reports/paired-terminal.txt": "5666657f8ef071d7b70f3894f3cccacdf7825b51f8e08f8d9331d33e5f2cbe59",
+    "reports/pair-20261217T215239014048Z.json": "874cfffdc0270c4a6131ed64134216fc234e14e30e58f16b3535867f96a4b451",
+    "reports/score-20261217T215239062610Z.json": "7761019b005b116dc81269f35782d97b3e022e8e7ec7653375844b7b17464cd5"
+  }
+}

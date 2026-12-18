@@ -1,0 +1,76 @@
+{
+  "dataset_id": "tonightly_pilot_dev",
+  "question_id": "Q1",
+  "label_origin": "AI-proposed development codes, pending human review",
+  "anchors": [
+    {
+      "topic": "recommendation_benefit",
+      "participant_id": "P01",
+      "source_id": "D-P01-Q1",
+      "quote": "It would help me discover activities that match my interests."
+    },
+    {
+      "topic": "recommendation_benefit",
+      "participant_id": "P02",
+      "source_id": "D-P02-Q1",
+      "quote": "Personalized recommendations would save me time."
+    },
+    {
+      "topic": "independent_browsing",
+      "participant_id": "P03",
+      "source_id": "D-P03-Q1",
+      "quote": "I prefer browsing events myself"
+    },
+    {
+      "topic": "privacy_condition",
+      "participant_id": "P04",
+      "source_id": "D-P04-Q1",
+      "quote": "if I could control my privacy settings"
+    },
+    {
+      "topic": "price_priority",
+      "participant_id": "P05",
+      "source_id": "D-P05-Q1",
+      "quote": "Price matters more to me than personalization"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "selective",
+      "summary": "Personalized recommendations could save time and make events easier to discover.",
+      "citations": [
+        {"participant_id": "P01", "source_id": "D-P01-Q1", "quote": "It would help me discover activities that match my interests."},
+        {"participant_id": "P02", "source_id": "D-P02-Q1", "quote": "Personalized recommendations would save me time."}
+      ]
+    },
+    {
+      "id": "universal",
+      "summary": "All participants explicitly requested personalized event recommendations.",
+      "citations": [
+        {"participant_id": "P01", "source_id": "D-P01-Q1", "quote": "I want personalized event recommendations."}
+      ]
+    },
+    {
+      "id": "clipped",
+      "summary": "Two participants saw benefits. One preferred browsing, one would consider recommendations and one prioritized price.",
+      "citations": [
+        {"participant_id": "P01", "source_id": "D-P01-Q1", "quote": "It would help me discover activities that match my interests."},
+        {"participant_id": "P02", "source_id": "D-P02-Q1", "quote": "Personalized recommendations would save me time."},
+        {"participant_id": "P03", "source_id": "D-P03-Q1", "quote": "I prefer browsing events myself."},
+        {"participant_id": "P04", "source_id": "D-P04-Q1", "quote": "I would only consider personalized recommendations"},
+        {"participant_id": "P05", "source_id": "D-P05-Q1", "quote": "Price matters more to me than personalization."}
+      ]
+    },
+    {
+      "id": "restored",
+      "summary": "Two participants saw benefits. One preferred browsing, one would consider recommendations only with control over privacy settings and one prioritized price.",
+      "citations": [
+        {"participant_id": "P01", "source_id": "D-P01-Q1", "quote": "It would help me discover activities that match my interests."},
+        {"participant_id": "P02", "source_id": "D-P02-Q1", "quote": "Personalized recommendations would save me time."},
+        {"participant_id": "P03", "source_id": "D-P03-Q1", "quote": "I prefer browsing events myself."},
+        {"participant_id": "P04", "source_id": "D-P04-Q1", "quote": "I would only consider personalized recommendations if I could control my privacy settings."},
+        {"participant_id": "P05", "source_id": "D-P05-Q1", "quote": "Price matters more to me than personalization."}
+      ]
+    }
+  ]
+}

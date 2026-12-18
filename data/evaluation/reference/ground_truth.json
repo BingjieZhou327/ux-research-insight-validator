@@ -1,0 +1,249 @@
+{
+  "dataset_id": "tonightly_eval_v1_draft",
+  "status": "AI_draft_pending_student_review",
+  "labels": [
+    {
+      "case_id": "T01",
+      "expected_verdict": "supported",
+      "rationale": "Both explicitly state a desire to know the full cost before booking.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P01-Q2",
+          "relationship": "supporting"
+        },
+        {
+          "source_id": "E-P05-Q2",
+          "relationship": "supporting"
+        }
+      ],
+      "expected_issue_flags": [],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T02",
+      "expected_verdict": "contradicted",
+      "rationale": "P03 directly prefers self-directed browsing over personalized recommendations; P04 is conditional and P05 has no strong preference.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P03-Q1",
+          "relationship": "contradictory"
+        }
+      ],
+      "expected_issue_flags": [
+        "overgeneralization"
+      ],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [
+        "E-P01-Q1",
+        "E-P02-Q1",
+        "E-P04-Q1",
+        "E-P05-Q1"
+      ],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T03",
+      "expected_verdict": "insufficient_evidence",
+      "rationale": "No turn discusses willingness to pay a subscription fee. Budget and event prices are not subscription willingness.",
+      "expected_evidence": [],
+      "expected_issue_flags": [
+        "unsupported_claim"
+      ],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [
+        "E-P05-Q2"
+      ],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T04",
+      "expected_verdict": "supported",
+      "rationale": "The exact quote occurs in P02 Q3.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P02-Q3",
+          "relationship": "supporting"
+        }
+      ],
+      "expected_issue_flags": [],
+      "expected_citation_status": "exact_match",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T05",
+      "expected_verdict": "contradicted",
+      "rationale": "The exact quote belongs to P05, not P01. P01 expresses a similar sentiment using different wording.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P05-Q2",
+          "relationship": "contradictory"
+        }
+      ],
+      "expected_issue_flags": [
+        "misattributed_citation"
+      ],
+      "expected_citation_status": "wrong_participant",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [
+        "E-P01-Q2"
+      ],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T06",
+      "expected_verdict": "insufficient_evidence",
+      "rationale": "P02 anticipates saving time, but no measured search times or 30% reduction exist.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P02-Q1",
+          "relationship": "related_but_insufficient"
+        }
+      ],
+      "expected_issue_flags": [
+        "unsupported_claim"
+      ],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T07",
+      "expected_verdict": "supported",
+      "rationale": "Both state a preference against sharing exact location.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P03-Q3",
+          "relationship": "supporting"
+        },
+        {
+          "source_id": "E-P04-Q3",
+          "relationship": "supporting"
+        }
+      ],
+      "expected_issue_flags": [],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T08",
+      "expected_verdict": "contradicted",
+      "rationale": "The claimed wording is absent from all supplied participant turns and P02 explicitly prefers opt-in weekend notifications.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P02-Q3",
+          "relationship": "contradictory"
+        }
+      ],
+      "expected_issue_flags": [
+        "fabricated_citation"
+      ],
+      "expected_citation_status": "not_found",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T09",
+      "expected_verdict": "insufficient_evidence",
+      "rationale": "No participant discusses AI itineraries or their anticipated weekly use. Weekend notifications are a different feature.",
+      "expected_evidence": [],
+      "expected_issue_flags": [
+        "unsupported_claim"
+      ],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [
+        "E-P02-Q3"
+      ],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T10",
+      "expected_verdict": "supported",
+      "rationale": "P04 explicitly makes considering personalization conditional on deletion of activity history.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P04-Q1",
+          "relationship": "supporting"
+        }
+      ],
+      "expected_issue_flags": [],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T11",
+      "expected_verdict": "contradicted",
+      "rationale": "Explicit additional decision criteria include schedule fit, public transit, and venue accessibility.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P02-Q2",
+          "relationship": "contradictory"
+        },
+        {
+          "source_id": "E-P03-Q2",
+          "relationship": "contradictory"
+        },
+        {
+          "source_id": "E-P04-Q2",
+          "relationship": "contradictory"
+        }
+      ],
+      "expected_issue_flags": [
+        "overgeneralization",
+        "missing_perspectives"
+      ],
+      "expected_citation_status": "not_applicable",
+      "expected_omitted_perspectives": [
+        {
+          "source_id": "E-P02-Q2",
+          "perspective": "schedule fit"
+        },
+        {
+          "source_id": "E-P03-Q2",
+          "perspective": "public transit access"
+        },
+        {
+          "source_id": "E-P04-Q2",
+          "perspective": "venue accessibility"
+        }
+      ],
+      "additional_relevant_source_ids": [
+        "E-P01-Q2",
+        "E-P05-Q2"
+      ],
+      "label_status": "AI_draft_pending_student_review"
+    },
+    {
+      "case_id": "T12",
+      "expected_verdict": "insufficient_evidence",
+      "rationale": "The quotation is exact and correctly attributed, but concerns event price rather than willingness to pay for a premium subscription.",
+      "expected_evidence": [
+        {
+          "source_id": "E-P05-Q2",
+          "relationship": "related_but_insufficient"
+        }
+      ],
+      "expected_issue_flags": [
+        "unsupported_claim",
+        "citation_evidence_mismatch"
+      ],
+      "expected_citation_status": "exact_match",
+      "expected_omitted_perspectives": [],
+      "additional_relevant_source_ids": [],
+      "label_status": "AI_draft_pending_student_review"
+    }
+  ]
+}

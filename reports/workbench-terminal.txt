@@ -1,0 +1,30 @@
+$ python3 --version
+Python 3.12.16
+$ python3 -m scripts.insight_check
+PASS | limited privacy pattern screen | 107 files
+PASS | frozen data hashes, missing answer and false attribution controls
+PASS | Ran 155 tests in 1.264s
+PASS | offline | 40/40 links | JSON and HTML replay | insight-20261218T061722893280Z.json
+PASS | offline | 180/180 links | JSON and HTML replay | insight-20261218T061722938915Z.json
+PASS | saved | 180/180 links | JSON and HTML replay | insight-20261218T061722995580Z.json
+Supplemental | synthetic | post-hoc | frozen v2 agreement
+Run 1 | local_rules | verdict 10/12 | quoted 4/4 | omission cues 3/3
+Verdict misses | T01, T07
+T11 | E-P02-Q2 | schedule fit | found
+T11 | E-P03-Q2 | public transit access | found
+T11 | E-P04-Q2 | venue accessibility | found
+SIMULATION ONLY | T05 | supported -> insufficient_evidence | wrong_participant
+Coverage measures returned rows. Inspect meaning by hand.
+Audit: reports/supplement-20261218T061723060178Z.json
+PASS | offline checks finished | no model, signature or publication
+Check record: reports/workbench-check-20261218T061723092945Z.json
+$ python3 tests/launch_smoke.py
+PASS | start.py serves the local editor and a 40-link pilot
+PASS | wrong host, origin and missing token are blocked
+PASS | saved study through the local editor | 180 checks, no new model call
+PASS | new interview input, counterexample, saved HTML and verified JSON
+PASS | server exits on Control-C
+$ node tests/insight_ui.cjs
+PASS | Pasted interviews and findings | IDs, quotes, invalid line rejection
+PASS | Saved model replay | sensitivity table, T05 source comparison, T12 attribution
+PASS | UI logic with stubs | finding, cue, reviewer notes, filters, exports, restore, editor, consent, error

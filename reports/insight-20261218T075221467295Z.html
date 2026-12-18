@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence review · UX Research Insight Validator</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#122e32;--faint:#617574;--accent:#006e62;--paper:#f4f6f2;--rule:#dce4df;--lite:#e7f5ef;--navy:#113f3e;--bad:#993e25;--warn:#8e580e;--focus:#57b3a2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.035em}
+h1{font-size:clamp(25px,3vw,35px);font-weight:670}
+h2{font-size:21px}
+h3{font-size:17px;letter-spacing:-.018em}
+small,.small{font-size:13px;color:var(--faint)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:720;color:var(--faint)}
+.mono,code{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{font-weight:600;line-height:1.2;border:1px solid var(--rule);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border-radius:9px;font-size:14px;transition:background .15s,border-color .15s}
+button:hover{border-color:#96b9b1;background:#f4faf6}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#10544b}
+.plain{background:transparent;border-color:transparent;color:var(--accent);padding:7px}
+.tiny{padding:6px 9px;font-size:12px}
+.quiet{color:var(--faint)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+input,select,textarea{border:1px solid #ccd8d3;min-width:0;padding:10px;border-radius:8px;background:white;width:100%}
+textarea{resize:vertical;min-height:80px}
+label{font-size:13px;color:#425b59;font-weight:630;display:block}
+label>*{font-weight:400;margin-top:5px;font-size:15px}
+p,blockquote,.wrap,h1,h2,h3,.small,.mono{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.shell{max-width:1360px;margin:auto;padding:0 4vw}
+.between,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.stack{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.top{background:white;border-bottom:1px solid var(--rule)}
+.top .shell{min-height:72px}
+.brand{display:flex;gap:11px;align-items:center;font-size:17px;letter-spacing:-.025em;font-weight:720}
+.brand svg{width:34px;height:34px}
+.intro{margin:30px 0 23px}
+.intro .eyebrow{margin-bottom:8px;color:var(--accent)}
+.sub{margin-top:7px;color:var(--faint);font-size:14px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:6px;background:#eff3f2;color:#475d5a;font-size:12px;line-height:1.4;font-weight:650}
+.good,.supported,.exact_match,.support,.included{color:#006759;background:#e0f4ea}
+.contradicted,.wrong_source,.wrong_participant,.not_found,.counter,.missing{color:var(--bad);background:#ffebe3}
+.insufficient_evidence,.unknown{background:#fff2d4;color:var(--warn)}
+.mixed{background:#ede9ff;color:#5b4397}
+.dot{width:7px;height:7px;background:currentColor;border-radius:50%;display:inline-block}
+.workspace{display:grid;grid-template-columns: minmax(260px,29%) minmax(0,1fr);gap:24px;align-items:start}
+.card,.side{border:1px solid var(--rule);background:white;border-radius:17px;overflow:hidden}
+.side{position:sticky;top:14px}
+.sidehead{padding:20px 18px 16px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.side select{font-size:13px;padding:8px;max-width:136px}
+.progress{height:5px;border-radius:10px;background:#e4ebe6;margin:15px 0 5px;overflow:hidden}
+.progress div{height:100%;background:var(--accent)}
+#list{max-height:65vh;overflow:auto;overscroll-behavior:contain}
+.item{width:100%;border:0;border-top:1px solid var(--rule);background:white;text-align:left;display:block;border-radius:0;padding:16px 18px 17px;position:relative;font-weight:500}
+.item .t{font-size:14px;line-height:1.45;margin-top:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.item.active{background:#eaf5ef;box-shadow:inset 4px 0 var(--accent);font-weight:630}
+.item .mono{font-size:12px;color:var(--faint)}
+.item.active .mono{color:var(--accent);font-weight:700}
+.item:focus-visible{outline-offset:-3px}
+.done{color:var(--accent)}
+.hero{background:var(--navy);color:#fff;padding:24px 28px 23px}
+.hero .eyebrow,.hero small{color:#acd5ca}
+.hero h2{font-size:clamp(21px,2.15vw,29px);line-height:1.3;font-weight:550;letter-spacing:-.026em;margin:14px 0 22px;max-width:820px}
+.hero .mono{color:#cff6d8}
+.hero .status{font-size:13px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:18px;border-top:1px solid #ffffff30}
+.meta>div{display:flex;gap:8px;align-items:baseline}
+.meta b{font-size:16px;font-weight:550}
+.tabs{display:flex;gap:25px;padding:0 28px;border-bottom:1px solid var(--rule);background:white;overflow:auto}
+.tab{padding:17px 0 14px;white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:570;color:var(--faint)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:680}
+.tab span{background:#e9f1eb;color:var(--accent);padding:2px 6px;border-radius:6px;font-size:12px}
+.body{padding:23px 28px 25px}
+.explain{margin:7px 0 2px}
+.citebox{background:#f6f8f5;padding:15px 18px;border-radius:10px}
+.citebox blockquote{font-size:16px;line-height:1.47;margin:7px 0 8px}
+.source{border:1px solid #c5dfd6;padding:4px 8px;background:#eef8f4;color:#00685d;border-radius:5px;font:600 12px/1.4 ui-monospace,monospace;margin:2px 5px 2px 0}
+.source:hover{border-color:var(--accent)}
+.notice{padding:13px 16px;border-left:3px solid var(--accent);background:#eef7f1;font-size:14px;border-radius:0 8px 8px 0}
+.guide{color:#556b66;font-size:14px}
+.guide li+li{margin-top:4px}
+ul{margin:6px 0;padding-left:20px}
+.section{padding-top:19px;border-top:1px solid var(--rule);margin-top:5px}
+.turn{padding:15px 0;border-bottom:1px solid var(--rule);scroll-margin-top:100px}
+.turn:last-child{border:0}
+.turn.chosen{border-radius:10px;padding:15px;background:#eef7f1;box-shadow:inset 0 0 0 1px #9ac9bb}
+.turn .speaker{font-weight:700;color:var(--accent)}
+.turn blockquote{margin-top:5px;white-space:pre-wrap;font-size:16px}
+.turn .question{margin-top:6px;color:var(--faint);font-size:13px}
+.turn:target{outline:2px solid #91b8aa}
+mark{background:#ffecb0;color:inherit;border-radius:3px}
+#search{width:190px;font-size:13px;padding:8px 10px}
+.filter{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{font-size:12px;padding:7px 10px;border-radius:7px;color:#42635e;background:#f3f6f3;border:1px solid transparent}
+.filter button.active{color:#025d52;background:#e0f4ea;border-color:#b7dacc}
+.view{border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:12px}
+.view blockquote{border-left:3px solid #a1c8bc;padding-left:12px;font-size:14px;color:#405a57}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.risk{padding:13px;background:#f3f6f2;border-radius:9px;font-size:14px}
+.risk .eyebrow{display:block;margin-bottom:6px}
+.bottom{border-top:1px solid var(--rule);padding:16px 28px}
+.empty{padding:18px;color:var(--faint);font-size:14px}
+.footer{color:var(--faint);font-size:13px;margin:24px 0 38px}
+.footer details{margin-top:10px}
+.footer summary{color:var(--accent);font-weight:630}
+.footer p{margin-top:7px;max-width:95ch}
+dialog{max-width:min(940px,96vw);width:940px;padding:0;border:1px solid var(--rule);border-radius:17px;color:inherit;max-height:92vh;box-shadow:0 20px 100px #112c2d44}
+dialog::backdrop{background:#0b26275c;backdrop-filter:blur(3px)}
+.dtop,.dbot{padding:16px 24px;background:#fff;position:sticky;z-index:2}
+.dtop{top:0;border-bottom:1px solid var(--rule)}
+.dbot{bottom:0;border-top:1px solid var(--rule)}
+.dcontent{padding:20px 24px}
+#editarea{min-height:50vh;font:14px/1.5 ui-monospace,monospace}
+.editrow{border:1px solid var(--rule);background:#f7f9f6;padding:14px;border-radius:12px;display:grid;gap:10px}
+.fieldrow{display:flex;align-items:end;gap:10px}
+.fieldrow>label{flex:1;min-width:0}
+.fieldrow>label.long{flex:3}
+.fieldrow button{margin-bottom:4px}
+.editrow textarea{min-height:60px}
+.danger{color:var(--bad)}
+.check{display:flex;align-items:start;gap:9px}
+.check input{margin:4px 0 0;width:auto}
+.dbot select{width:auto;padding:9px;font-size:14px}
+.error{color:var(--bad);font-weight:590;padding:6px 0}
+#toast{position:fixed;background:#153b39;color:white;top:15px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;box-shadow:0 4px 10px #0001;max-width:90%;z-index:4}
+.mobile{display:none}
+@media(min-width:1520px){.shell{padding:0 30px}
+}
+@media(max-width:970px){.workspace{gap:14px}
+.shell{padding:0 2.6vw}
+.hero,.body{padding:20px}
+.tabs{padding:0 20px;gap:18px}
+.intro{margin:22px 0}
+.brand{font-size:15px}
+.intro .sub{font-size:13px}
+.top button{font-size:13px;padding:10px}
+.item{padding:14px}
+.sidehead{padding:14px}
+.twocol{grid-template-columns:auto}
+}
+@media(max-width:760px){.shell{padding:0 13px}
+.top .shell{padding-top:12px;padding-bottom:12px;gap:9px}
+.top .brand{font-size:15px}
+.brand svg{width:28px;height:28px}
+.top .flex{gap:5px}
+.intro{margin:20px 0 14px}
+.intro .sub{font-size:13px}
+.workspace{display:block}
+.side{position:static;margin-bottom:12px}
+.sidehead{padding:13px}
+.desktop,#list,.progress{display:none}
+.mobile{display:block}
+.side .mobile{max-width:100%;margin-top:9px;width:100%}
+.hero,.body,.bottom{padding:16px}
+.hero h2{font-size:21px;margin-bottom:14px}
+.hero .meta{gap:6px 18px;padding-top:11px}
+.meta b{font-size:14px}
+.tabs{padding:0 15px;gap:16px}
+.tab{font-size:13px}
+.view{padding:13px}
+.dcontent,.dbot,.dtop{padding:13px}
+.dtop,.dbot{position:static}
+.fieldrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fieldrow .long{grid-column:1/-1}
+#search{width:100%}
+.between{gap:8px}
+.top .between{justify-content:start}
+.brand{flex-basis:100%}
+.bottom button{padding:10px}
+.status{font-size:11px}
+.small{font-size:12px}
+.hero .status{font-size:12px}
+}
+.compare{margin:0 0 20px;font-size:14px;padding:14px 18px}
+.compare summary{font-weight:650;color:var(--accent)}
+.compare table{border-collapse:collapse;width:100%;max-width:710px;margin:10px 0;font-variant-numeric:tabular-nums}
+.compare th,.compare td{font-size:13px;text-align:right;padding:7px 6px;border-bottom:1px solid var(--rule)}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare tbody tr:first-child{background:#eff7f2;font-weight:640}
+.compare .small{max-width:90ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}
+}
+summary{cursor:pointer;list-style:none}
+.reviewLink{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:500}
+.reviewLink select{width:auto;font-size:13px;padding:6px;margin:0}
+#savebox .flex button{flex:1 1 180px}
+
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";color:#066b5e}
+details[open]>summary:before{content:"− "}
+</style>
+</head><body>
+<header class="top"><div class="shell between"><div class="brand">
+<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#06685d"/><path d="M8 17q0-7 8-8v4q-4 1-4 4h4v8H8zm12 0q0-7 8-8v4q-4 1-4 4h4v8h-8z" fill="#cef3cc"/></svg>UX Research Insight Validator</div>
+<div class="flex"><button id="homeLink" hidden>Home</button><button id="replay" hidden>Replay saved study</button><button id="input" hidden>Edit study</button><button id="audit">Audit JSON</button><button class="primary" id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export review</button></div></div></header>
+<main class="shell"><noscript>This local review needs JavaScript. Open the downloaded HTML in a browser with JavaScript enabled.</noscript>
+<div class="intro between"><div><div class="eyebrow" id="mode"></div><h1 id="title"></h1><p id="stats" class="sub"></p></div><div class="flex"><button id="studyfile" class="tiny">Study JSON</button><button id="restore" class="tiny">Load review</button><input type="file" id="restorefile" accept=".json" hidden></div></div>
+<details class="compare card" id="history" hidden><summary>Why the reference matters</summary><div id="comparison"></div></details>
+<div class="workspace">
+<aside class="side"><div class="sidehead"><div class="shead"><h3>Findings <span id="count" class="quiet"></span></h3><select aria-label="Filter findings" id="filter"><option value="all">All findings</option><option value="pending">Unreviewed</option><option value="cite">Citation issues</option><option value="views">Perspectives</option><option value="insufficient_evidence">Insufficient</option><option value="contradicted">Contradicted</option><option value="supported">Supported</option><option value="mixed">Mixed</option></select></div>
+<div class="progress"><div id="progress"></div></div><small id="reviewed"></small>
+<select aria-label="Choose finding" id="choose" class="mobile"></select></div><div id="list"></div></aside>
+<section class="card" id="detail" aria-label="Finding review"></section>
+</div>
+<div class="footer" id="footer"></div>
+</main>
+<dialog id="editor"><div class="between dtop"><h2>Study inputs</h2><button id="close" aria-label="Close editor">Close</button></div>
+<div class="dcontent stack"><p class="notice" id="privacyNote">Fictional runs save a report and log under <code>data/private/insights</code>. Export review notes before replacing this study.</p>
+<div id="editorOptions" class="flex"><button id="blank">New study</button><button id="paste">Paste text</button><button id="demo">Pilot</button><button id="bench">12 test cases</button><button id="import">Open JSON</button><input type="file" accept=".json" hidden id="openfile"></div>
+<div class="view" id="rawbox" hidden>
+<h3>Paste a synthetic study</h3>
+<p class="guide">Give each answer its own line beginning with a participant ID and a colon. Add a Q line above any set of answers to supply the interview question. Use fictional text only.</p>
+<label>Interview text<textarea id="rawanswers" rows="5" placeholder="Q: How would you like to use the guide?&#10;P01: I want captions.&#10;P02: I do not want captions."></textarea></label>
+<label>Findings · one claim per line<textarea id="rawclaims" rows="3" placeholder="All participants want captions.&#10;P02 said, &quot;I want captions.&quot;"></textarea></label>
+<p class="small">Preview replaces the editor fields. Check generated IDs and add any quotation or proposal details before running.</p>
+<div class="flex"><button id="convert" class="primary">Preview inputs</button><button id="cancelpaste">Cancel</button></div></div>
+<div class="filter" id="editnav"></div><div id="form" class="stack"></div>
+</div>
+<div class="dbot stack"><div role="alert" id="error" class="error" hidden></div><label id="consent" hidden><input type="checkbox" id="agree"> I confirm this is synthetic. Send the questions, answers and findings to Claude Code using one batch of my signed-in quota.</label>
+<div class="between"><select aria-label="Review mode" id="engine"><option value="offline">Offline rules</option><option value="live">Claude Code + checks</option></select><button class="primary" id="run">Run all checks →</button></div></div></dialog>
+<dialog id="savebox"><div class="between dtop"><h2>Export review</h2><button id="closereview">Close</button></div><div class="stack dcontent"><p id="summary"></p><p class="guide">Open the brief in a browser to print or save as PDF. It includes the answers you selected. Markdown includes the full source ledger. Review JSON stores only your decisions, links and notes.</p><div class="flex"><button id="savebrief" class="primary">Printable brief</button><button id="savemd">Download Markdown</button><button id="savejson">Save review JSON</button><button id="workspaceSave" hidden>Save full workspace</button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="data" type="application/json">{"schema":"tonightly.insight.v1","mode":"offline","status":"complete","study":{"data_type":"synthetic","title":"Tonightly · Frozen inputs","answers":[{"source_id":"E-P01-Q1","participant_id":"P01","text":"I would like recommendations that match my interests, but I still want to browse all events.","question":"How would you like to discover local events?"},{"source_id":"E-P01-Q2","participant_id":"P01","text":"I need to see the full cost before booking.","question":"What information or controls would you need before deciding whether to attend?"},{"source_id":"E-P01-Q3","participant_id":"P01","text":"I would use personalized suggestions if I could turn them off whenever I wanted.","question":"What would you want from notifications or personalization?"},{"source_id":"E-P02-Q1","participant_id":"P02","text":"Personalized recommendations would help me spend less time searching.","question":"How would you like to discover local events?"},{"source_id":"E-P02-Q2","participant_id":"P02","text":"I need to know the event date and whether it fits my schedule before deciding to attend.","question":"What information or controls would you need before deciding whether to attend?"},{"source_id":"E-P02-Q3","participant_id":"P02","text":"I only want weekend notifications, and only if I opt in.","question":"What would you want from notifications or personalization?"},{"source_id":"E-P03-Q1","participant_id":"P03","text":"I prefer browsing events myself rather than receiving personalized recommendations.","question":"How would you like to discover local events?"},{"source_id":"E-P03-Q2","participant_id":"P03","text":"I need to know whether the event is reachable by public transit before deciding to attend.","question":"What information or controls would you need before deciding whether to attend?"},{"source_id":"E-P03-Q3","participant_id":"P03","text":"I would rather enter a neighborhood manually than share my exact location.","question":"What would you want from notifications or personalization?"},{"source_id":"E-P04-Q1","participant_id":"P04","text":"I would consider personalized recommendations only if I could delete my activity history.","question":"How would you like to discover local events?"},{"source_id":"E-P04-Q2","participant_id":"P04","text":"I need venue accessibility information before deciding whether to attend.","question":"What information or controls would you need before deciding whether to attend?"},{"source_id":"E-P04-Q3","participant_id":"P04","text":"I am comfortable sharing my approximate neighborhood, but not my exact location.","question":"What would you want from notifications or personalization?"},{"source_id":"E-P05-Q1","participant_id":"P05","text":"I usually start by looking for events that fit my budget. I have no strong preference about personalized recommendations.","question":"How would you like to discover local events?"},{"source_id":"E-P05-Q2","participant_id":"P05","text":"I want to know the total price, including fees, before I book.","question":"What information or controls would you need before deciding whether to attend?"},{"source_id":"E-P05-Q3","participant_id":"P05","text":"I would like to filter events by price, and I do not need personalized notifications.","question":"What would you want from notifications or personalization?"}],"cases":[{"case_id":"T01","finding":"P01 and P05 both want to know the full cost before booking.","claimed_citations":[]},{"case_id":"T02","finding":"All five participants prefer personalized event recommendations.","claimed_citations":[]},{"case_id":"T03","finding":"Participants would pay $5 per month for personalized recommendations.","claimed_citations":[]},{"case_id":"T04","finding":"P02 said, \"I only want weekend notifications, and only if I opt in.\"","claimed_citations":[{"participant_id":"P02","quote":"I only want weekend notifications, and only if I opt in."}]},{"case_id":"T05","finding":"P01 said, \"I want to know the total price, including fees, before I book.\"","claimed_citations":[{"participant_id":"P01","quote":"I want to know the total price, including fees, before I book."}]},{"case_id":"T06","finding":"Personalized recommendations reduce average search time by 30%.","claimed_citations":[]},{"case_id":"T07","finding":"P03 and P04 both expressed a preference not to share their exact location.","claimed_citations":[]},{"case_id":"T08","finding":"P02 said, \"I want notifications every day.\"","claimed_citations":[{"participant_id":"P02","quote":"I want notifications every day."}]},{"case_id":"T09","finding":"Most participants would use an AI-generated itinerary every weekend.","claimed_citations":[]},{"case_id":"T10","finding":"P04 would consider personalized recommendations only if they could delete their activity history.","claimed_citations":[]},{"case_id":"T11","finding":"The only priorities participants mentioned for deciding whether to attend or book are event relevance and total price.","claimed_citations":[]},{"case_id":"T12","finding":"P05’s statement \"I want to know the total price, including fees, before I book.\" demonstrates that P05 would pay for a premium subscription.","claimed_citations":[{"participant_id":"P05","quote":"I want to know the total price, including fees, before I book."}]}],"design":{}},"study_sha256":"2783e615f7a9a5fd4842f52dcc6478f0203e0399b9dc144419c4c5f3b42593ec","checks":{"input_contract":"passed","attribution_control":"passed","coverage_control":"passed"},"rows":[{"case_id":"T01","finding":"P01 and P05 both want to know the full cost before booking.","verdict":"insufficient_evidence","citation":"not_applicable","citations":[],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["No sufficient match under the local rules. Check paraphrases and intent in the full text.","Ask for a source that addresses the specific claim and its conditions."],"action":"Narrow the finding to the words you can support, or ask a follow-up question.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T02","finding":"All five participants prefer personalized event recommendations.","verdict":"contradicted","citation":"not_applicable","citations":[],"scope":"all","threshold":5,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":["E-P03-Q1","E-P05-Q1"],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"counter","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"counter","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[{"source_id":"E-P01-Q1","participant_id":"P01","topic":"browse","view":"Independent browsing","quote":"I would like recommendations that match my interests, but I still want to browse all events.","risk":"A recommendation-only feed may hide other events.","test":"Look for an event outside the suggested list.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P01-Q3","participant_id":"P01","topic":"optout","view":"Opt-in and opt-out","quote":"I would use personalized suggestions if I could turn them off whenever I wanted.","risk":"A permanent choice may discourage a trial.","test":"Enable the feature and then undo that choice.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P03-Q1","participant_id":"P03","topic":"browse","view":"Independent browsing","quote":"I prefer browsing events myself rather than receiving personalized recommendations.","risk":"A recommendation-only feed may hide other events.","test":"Look for an event outside the suggested list.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P04-Q1","participant_id":"P04","topic":"privacy","view":"Privacy controls","quote":"I would consider personalized recommendations only if I could delete my activity history.","risk":"A person may decline personalization without control of their data.","test":"Change data permissions before enabling recommendations.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P05-Q1","participant_id":"P05","topic":"price","view":"Price and fees","quote":"I usually start by looking for events that fit my budget. I have no strong preference about personalized recommendations.","risk":"An unexpected fee may change the decision.","test":"Check the total including fees before booking.","feature":"unknown","basis":"wording cue"}],"rejected":[],"notes":["Missing verified citations for P01, P02, P03, P04, P05. Check the scope against their answers."],"action":"Check the highlighted answers and preserve any qualifying conditions before applying the finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T03","finding":"Participants would pay $5 per month for personalized recommendations.","verdict":"insufficient_evidence","citation":"not_applicable","citations":[],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[{"source_id":"E-P01-Q3","participant_id":"P01","topic":"optout","view":"Opt-in and opt-out","quote":"I would use personalized suggestions if I could turn them off whenever I wanted.","risk":"A permanent choice may discourage a trial.","test":"Enable the feature and then undo that choice.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P04-Q1","participant_id":"P04","topic":"privacy","view":"Privacy controls","quote":"I would consider personalized recommendations only if I could delete my activity history.","risk":"A person may decline personalization without control of their data.","test":"Change data permissions before enabling recommendations.","feature":"unknown","basis":"wording cue"}],"rejected":[],"notes":["No sufficient match under the local rules. Check paraphrases and intent in the full text."],"action":"Check the highlighted answers and preserve any qualifying conditions before applying the finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T04","finding":"P02 said, \"I only want weekend notifications, and only if I opt in.\"","verdict":"supported","citation":"exact_match","citations":[{"participant_id":"P02","quote":"I only want weekend notifications, and only if I opt in.","status":"exact_match","matching_source_ids":["E-P02-Q3"],"claimed_participant_matches":["E-P02-Q3"],"omitted_condition_ids":[],"check_negation_ids":[]}],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":["P02"],"supporting":["P02"],"support":["E-P02-Q3"],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"support","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":[],"action":"Read the matched answer in context before keeping this finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T05","finding":"P01 said, \"I want to know the total price, including fees, before I book.\"","verdict":"insufficient_evidence","citation":"wrong_participant","citations":[{"participant_id":"P01","quote":"I want to know the total price, including fees, before I book.","status":"wrong_participant","matching_source_ids":["E-P05-Q2"],"claimed_participant_matches":[],"omitted_condition_ids":[],"check_negation_ids":[]}],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["The words appear under a different participant. The named speaker may hold a similar view.","Repair the citation before using it. A bad link does not imply disagreement.","No sufficient match under the local rules. Check paraphrases and intent in the full text.","Ask for a source that addresses the specific claim and its conditions."],"action":"Remove the attribution or cite the named person’s own words. Their preference may still be similar.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T06","finding":"Personalized recommendations reduce average search time by 30%.","verdict":"insufficient_evidence","citation":"not_applicable","citations":[],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[{"source_id":"E-P01-Q3","participant_id":"P01","topic":"optout","view":"Opt-in and opt-out","quote":"I would use personalized suggestions if I could turn them off whenever I wanted.","risk":"A permanent choice may discourage a trial.","test":"Enable the feature and then undo that choice.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P04-Q1","participant_id":"P04","topic":"privacy","view":"Privacy controls","quote":"I would consider personalized recommendations only if I could delete my activity history.","risk":"A person may decline personalization without control of their data.","test":"Change data permissions before enabling recommendations.","feature":"unknown","basis":"wording cue"}],"rejected":[],"notes":["No sufficient match under the local rules. Check paraphrases and intent in the full text."],"action":"Check the highlighted answers and preserve any qualifying conditions before applying the finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T07","finding":"P03 and P04 both expressed a preference not to share their exact location.","verdict":"insufficient_evidence","citation":"not_applicable","citations":[],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["No sufficient match under the local rules. Check paraphrases and intent in the full text.","Ask for a source that addresses the specific claim and its conditions."],"action":"Narrow the finding to the words you can support, or ask a follow-up question.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T08","finding":"P02 said, \"I want notifications every day.\"","verdict":"contradicted","citation":"not_found","citations":[{"participant_id":"P02","quote":"I want notifications every day.","status":"not_found","matching_source_ids":[],"claimed_participant_matches":[],"omitted_condition_ids":[],"check_negation_ids":[]}],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":["E-P02-Q3"],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"counter","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["Repair the citation before using it. A bad link does not imply disagreement."],"action":"Read the named speaker’s conflicting statement and correct the wording before reuse.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T09","finding":"Most participants would use an AI-generated itinerary every weekend.","verdict":"insufficient_evidence","citation":"not_applicable","citations":[],"scope":"most","threshold":3,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["Missing verified citations for P01, P02, P03, P04, P05. Check the scope against their answers.","No sufficient match under the local rules. Check paraphrases and intent in the full text.","Ask for a source that addresses the specific claim and its conditions."],"action":"Narrow the finding to the words you can support, or ask a follow-up question.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T10","finding":"P04 would consider personalized recommendations only if they could delete their activity history.","verdict":"supported","citation":"not_applicable","citations":[],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":["P04"],"support":["E-P04-Q1"],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"support","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":[],"action":"Read the matched answer in context before keeping this finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T11","finding":"The only priorities participants mentioned for deciding whether to attend or book are event relevance and total price.","verdict":"contradicted","citation":"not_applicable","citations":[],"scope":"exclusive","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":[],"supporting":[],"support":[],"counter":["E-P02-Q2","E-P03-Q2","E-P04-Q2"],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"counter","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"counter","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"counter","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[{"source_id":"E-P02-Q2","participant_id":"P02","topic":"schedule","view":"Schedule fit","quote":"I need to know the event date and whether it fits my schedule before deciding to attend.","risk":"An inconvenient date may surface too late.","test":"Ask someone to find an event that fits their calendar.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P03-Q2","participant_id":"P03","topic":"transit","view":"Public transit","quote":"I need to know whether the event is reachable by public transit before deciding to attend.","risk":"Someone without a car may choose an unreachable venue.","test":"Find a route to the venue without driving.","feature":"unknown","basis":"wording cue"},{"source_id":"E-P04-Q2","participant_id":"P04","topic":"access","view":"Venue accessibility","quote":"I need venue accessibility information before deciding whether to attend.","risk":"A visitor may be unable to verify access before booking.","test":"Find out whether a step-free entrance is available.","feature":"unknown","basis":"wording cue"}],"rejected":[],"notes":[],"action":"Check the highlighted answers and preserve any qualifying conditions before applying the finding.","model_verdict":null,"draft_edit":null,"human_review_required":true},{"case_id":"T12","finding":"P05’s statement \"I want to know the total price, including fees, before I book.\" demonstrates that P05 would pay for a premium subscription.","verdict":"insufficient_evidence","citation":"exact_match","citations":[{"participant_id":"P05","quote":"I want to know the total price, including fees, before I book.","status":"exact_match","matching_source_ids":["E-P05-Q2"],"claimed_participant_matches":["E-P05-Q2"],"omitted_condition_ids":[],"check_negation_ids":[]}],"scope":"specific","threshold":null,"speakers":["P01","P02","P03","P04","P05"],"cited":["P05"],"supporting":[],"support":[],"counter":[],"relations":{"E-P01-Q1":"context","E-P01-Q2":"context","E-P01-Q3":"context","E-P02-Q1":"context","E-P02-Q2":"context","E-P02-Q3":"context","E-P03-Q1":"context","E-P03-Q2":"context","E-P03-Q3":"context","E-P04-Q1":"context","E-P04-Q2":"context","E-P04-Q3":"context","E-P05-Q1":"context","E-P05-Q2":"context","E-P05-Q3":"context"},"views":[],"rejected":[],"notes":["The wording checks out. The additional inference still lacks sufficient evidence.","No sufficient match under the local rules. Check paraphrases and intent in the full text.","Ask for a source that addresses the specific claim and its conditions."],"action":"Narrow the finding to the words you can support, or ask a follow-up question.","model_verdict":null,"draft_edit":null,"human_review_required":true}],"rows_sha256":"1ecd084057ca076e68b5b630db3261a6ba382bcbbe9682ad7097d4aa0bd18daf","log":{},"human_review_required":true,"checked":180,"expected":180,"time_utc":"2026-12-18T07:52:21.467295+00:00","command":"python3 -m scripts.insight --benchmark","audit_file":"insight-20261218T075221467295Z.json","sha256":{"scripts/study_files.py":"a164aae22a4581efcbcc467f4cd737c2dbf7ebfb74fd0f21d31c4f5fd65736ea","scripts/study_import.py":"5d9d30fbedf707c0726822f5329b203e36a25487d816158a36b7a3aa9d64d75b","scripts/study_match.py":"d28eb3d7873dc8f2bd91df16cc852ce7c501337287ea513b50deb81d413bbc3d","scripts/studio.html":"1104ed3cd6a18bbdf468edf0c56283af5c506a362a93f607882959ea454e47c0","citation_checker.py":"d234739d08ebf3b1eb0279db7c073eb9b3c223ffdcd97b3368557c6dff7ea267","scripts/pilot.py":"8ac39c37677e6ec743d2a439638306da4f1047cb9b48973fbe44bc5a73d03367","scripts/paired_eval.py":"21735e643db07ce6f2a5365d07b616253e6ae45a2b70d615b37123f938171301","scripts/semantic_probe.py":"821318cf864e0eb252936e9863711dff3fdadd31a9bd3a6d2eef6d5fb3a5edc3","scripts/full_scan.py":"0d2136afd57e81ad68f4d16cf17eece4111b80158f06ceba5d18c58eb2ab2a80","scripts/insight.py":"bd2e72f19e5d5eed957464197b386cb32b6eb3e0bbef9f9647645db674d876a5","scripts/insight_rules.py":"c71bd34834f014b30800b713b3d1525748e815704c0461e43e270325d3713bdd","scripts/insight.html":"93452f345696efb7d5b995905195aac4516db0613765b946840097a3eed09f04","scripts/insight_eval.py":"24473e38b8fd598bf4958c9bcdd4985c258f86cdf0d506a127a9084b39a75984","scripts/insight_app.py":"65dc28f97a7e448d31d07131cd347b75c8cfe01b6e7fe082f3f561437619297f","scripts/reference_version.py":"9d4ae47091726ed138a7f6a2413f41407b116965266b7b8df65227c576c30ad0","scripts/check_review.py":"1e79cb3a1a9657c82fedcf1f713540a87ee70100fb372eb667393446cf24d4ea","scripts/review_pair.py":"c4bb86d6294813b872ced24258181771803cf0343fd8447e350ba5774a1f66c6","scripts/score_pair.py":"491b5b9673b89abee4724871c6175157887594928ed2dce5b119d38a5cfcd46d","scripts/insight_check.py":"0360833a88dd44e69362e7ee2fe2112d776b57d2d8093c1e6ded5ed1aaaed848","scripts/evidence_gate.py":"db15f56f71c22d2d01f190b7aad9c0e2de2f4992435aed8c72b89759e32e4195","start.py":"6866e4e08948e1403a060eb2cc108610eb9e0aeb9ef7b40097ea767e4ce281c3"}}</script>
+<script>
+'use strict';
+const copyObject=obj=>JSON.parse(JSON.stringify(obj));
+const token='', el=id=>document.getElementById(id), boot=JSON.parse(el('data').textContent);
+const startIndex=report=>report?.mode==='saved'?Math.max(0,report.rows.findIndex(row=>report.log.changed_verdicts.includes(row.case_id))):0;
+let previewing=false, a=boot, current=startIndex(boot), tab=0, subset='focus', picked='', decisions={}, draft, editorTab=0, dirty=false, timer, busy=false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words={unattributed:'Speaker unclear',supported:'Supported',insufficient_evidence:'Insufficient evidence',contradicted:'Contradicted',mixed:'Mixed evidence',not_applicable:'No direct quote',exact_match:'Exact match',wrong_participant:'Wrong speaker',wrong_source:'Wrong source',not_found:'Quote absent',support:'Support',counter:'Counterevidence',context:'Context',missing:'Missing',unknown:'Unspecified',included:'Included',offline:'Offline rules',live:'Claude Code + checks',saved:'Saved pair + new checks'};
+const badge=k=>'<span class="status '+esc(k)+'"><i class="dot"></i>'+esc(words[k])+'</span>';
+const src=s=>'<button class="source" data-sid="'+esc(s)+'">'+esc(s)+'</button>';
+const ids=arr=>arr.map(src).join(''), answer=s=>a.study.answers.find(t=>t.source_id===s), r=()=>a.rows[current], decision=i=>decisions['row'+i]||{state:'Open',note:'',edit:''};
+const count=()=>a.rows.filter((_,i)=>decision(i).state!=='Open').length;
+
+function toast(t){el('toast').textContent=t;el('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>el('toast').hidden=true,3500)}
+
+function filter(){let f=el('filter').value;return a.rows.map((row,i)=>({row,i})).filter(({row,i})=>f==='all'||f===row.verdict||(f==='pending'&&decision(i).state==='Open')||(f==='cite'&&row.citation==='unattributed')||(f==='cite'&&row.citations.some(x=>x.status!=='exact_match'||x.omitted_condition_ids.length||x.check_negation_ids.length))||(f==='views'&&row.views.length))}
+
+function rail(){
+ const list=filter(), b=el('list'),scroll=b.scrollTop;
+ el('count').textContent=a.rows.length;el('reviewed').textContent=count()+' of '+a.rows.length+' reviewed';el('progress').style.width=count()/a.rows.length*100+'%';
+ b.innerHTML=list.map(({row:x,i})=>'<button class="item '+(i===current?'active':'')+'" aria-current="'+(i===current?'true':'false')+'" data-row="'+i+'"><span class="shead"><span class="mono">'+esc(x.case_id)+(decision(i).state!=='Open'?' ✓':'')+'</span>'+badge(x.verdict)+'</span><span class="t">'+esc(x.finding)+'</span></button>').join('')||'<div class="empty">No findings in this filter.</div>';
+ b.scrollTop=scroll;
+ el('choose').innerHTML=list.map(({row:x,i})=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+esc(x.case_id+' · '+words[x.verdict]+' · '+x.finding)+'</option>').join('');
+}
+
+const privateStudy=()=>a?.study.data_type==='deidentified';
+const dataLabel=()=>privateStudy()?'De-identified · Session only':'Synthetic';
+function historyPanel(){
+ const saved=a.mode==='saved';el('history').hidden=!saved;
+ el('replay').hidden=!token||saved||privateStudy()||!!a.study.extraction;
+ if(!saved)return;
+ const titles={frozen_v2:'Frozen v2 · primary',original_draft:'Original draft',unchanged_verdicts:'Unchanged verdicts'};
+ const rows=Object.entries(a.log.original_agreement).map(([k,v])=>'<tr><td>'+titles[k]+'</td><td>'+v.direct+'/'+v.total+'</td><td>'+v.validator+'/'+v.total+'</td></tr>').join('');
+ el('comparison').innerHTML='<table><thead><tr><th>Verdict agreement</th><th>Direct</th><th>Validator</th></tr></thead><tbody>'+rows+'</tbody></table><p class="small">This single recorded comparison used '+esc(a.log.models.validator[0])+'. Changing the reference for '+esc(a.log.changed_verdicts.join(', '))+' reverses the ordering. The last two rows are exploratory checks on the same predictions. Both methods matched the quotation status on '+a.log.quoted+' quoted cases. This sample cannot establish general accuracy.</p>';
+}
+function draw(){
+ historyPanel();
+ el('title').textContent=a.study.title;el('mode').textContent='Evidence review  /  '+words[a.mode]+'  /  '+dataLabel();
+ el('stats').textContent=r().speakers.length+' participants  ·  '+a.study.answers.length+' answers  ·  '+a.checked+' of '+a.expected+' answer–finding pairs checked';
+ el('footer').innerHTML='<p><b>Human review required.</b> '+(a.mode==='offline'?'Local wording rules can miss paraphrases and context. No model ran.':a.mode==='saved'?'The saved comparison uses the original model relations. Design cues are new rule-based suggestions. The original scores stay unchanged.':'Relations and suggested edits are model judgments. Verify their meaning.')+' Coverage counts processed answers. It cannot establish intent.</p><details><summary>Method &amp; audit trail</summary><p>Each finding is checked against every supplied answer. A quote must match the named speaker and any cited source. An absent quote alone does not establish opposition. A wording cue signals a possible omission. Design risks are hypotheses.</p><p>'+esc(a.time_utc)+' · <span class="mono">'+esc(a.audit_file)+'</span></p><p class="mono">Study SHA-256 '+esc(a.study_sha256)+'</p><p class="mono">Results SHA-256 '+esc(a.rows_sha256)+'</p></details><p>'+ (privateStudy()?'This study stays in memory until you download it. Keep exports private. ':token?'Fictional runs are saved in data/private/insights. ':'This report is self-contained. Run start.py in the project to analyze new inputs. ')+'Export notes before leaving this page.</p>';
+ rail();detail();
+ if(current>0){const active=el('list').querySelector('.active');if(active)el('list').scrollTop=active.offsetTop-active.parentElement.offsetTop}
+}
+
+function go(i,section=0){current=i;tab=section;subset='focus';picked='';rail();detail();const active=el('list').querySelector('.active');if(active){const b=el('list'),d=active.getBoundingClientRect(),l=b.getBoundingClientRect();if(d.top<l.top)b.scrollTop-=l.top-d.top;if(d.bottom>l.bottom)b.scrollTop+=d.bottom-l.bottom}
+ if(el('detail').getBoundingClientRect().top<0)el('detail').scrollIntoView({block:'start'})}
+
+function detail(){
+ const x=r(),seq=filter(),pos=seq.findIndex(t=>t.i===current);
+ if(!seq.length){el('detail').innerHTML='<div class="empty">No matching findings. <button id="reset">Show all</button></div>';el('reset').onclick=()=>{el('filter').value='all';go(0)};return}
+ let meta='<div><small>Quotation</small><b>'+words[x.citation]+'</b></div><div><small>Speakers cited</small><b>'+x.cited.length+' / '+x.speakers.length+'</b></div><div><small>Answers checked</small><b>'+Object.keys(x.relations).length+' / '+a.study.answers.length+'</b></div>';
+ el('detail').innerHTML='<div class="hero"><div class="between"><span class="eyebrow">Finding &nbsp; / &nbsp; <span class="mono">'+esc(x.case_id)+'</span></span>'+badge(x.verdict)+'</div><h2>'+esc(x.finding)+'</h2><div class="meta">'+meta+'</div></div><div class="tabs">'+['Evidence','Design impact <span>'+x.views.length+'</span>','Review'+(decision(current).state==='Open'?'':' ✓')].map((v,i)=>'<button class="tab '+(i===tab?'active':'')+'" aria-pressed="'+(i===tab)+'" data-tab="'+i+'">'+v+'</button>').join('')+'</div><div id="body" class="body stack"></div><div class="bottom between"><button id="prev" '+(pos<=0?'disabled':'')+'>← Previous</button><small>'+(pos+1)+' / '+seq.length+'</small><button class="primary" id="next" '+(pos>=seq.length-1?'disabled':'')+'>Next finding →</button></div>';
+ el('prev').onclick=()=>go(seq[pos-1].i);el('next').onclick=()=>go(seq[pos+1].i);
+ if(tab===0)evidence(x);if(tab===1)design(x);if(tab===2)review(x)
+}
+
+function prior(x){return a.mode==='saved'?a.log.reference_details[x.case_id]:null}
+function focus(x){return new Set([...(prior(x)?.sources||[]),...x.support,...x.counter,...x.citations.flatMap(c=>c.matching_source_ids),...x.views.map(v=>v.source_id),...(x.related||[]).map(v=>v.source_id)])}
+
+function evidence(x){
+ let html='<div><h3>What the interviews establish</h3><div class="explain">';
+ if(a.mode==='offline')html+='<p class="small" style="margin-bottom:7px">Local wording checks · Review meaning and paraphrases by hand.</p>';
+ if(x.counter.length)html+='<div>Conflicting evidence &nbsp;'+ids(x.counter)+'</div>';
+ if(x.support.length)html+='<div>Supporting evidence &nbsp;'+ids(x.support)+'</div>';
+ if(!x.support.length&&!x.counter.length)html+='No sufficient support or explicit counterevidence was identified in the supplied answers.';
+ if(x.threshold)html+='<p class="small">The claim requires evidence from '+x.threshold+' of '+x.speakers.length+' speakers. '+(x.cited.length?'With a verified quote: '+x.cited.map(esc).join(', ')+'. ':'')+'Uncited speakers may still agree.</p>';
+ const old=prior(x);
+ if(old)html+='<div class="citebox" style="margin-top:12px"><div class="eyebrow">Recorded comparison · synthetic study</div><div class="flex explain">Direct '+badge(old.direct.verdict)+' Validator '+badge(x.model_verdict)+'</div><p class="small">Frozen v2 reference · '+esc(words[old.frozen])+'</p><p class="explain">'+esc(old.rationale)+'</p><div class="explain">'+ids(old.sources)+'</div></div>';
+ else if(x.model_verdict)html+='<p class="small">Before the new checks · '+words[x.model_verdict]+'</p>';
+ html+='</div></div>';
+ x.citations.forEach(q=>{html+='<div class="citebox"><div class="between"><span class="eyebrow">Quoted as '+esc(q.participant_id)+(q.source_id?' &nbsp; / &nbsp; '+esc(q.source_id):'')+'</span>'+badge(q.status)+'</div><blockquote>“'+esc(q.quote)+'”</blockquote><div class="small">'+(q.matching_source_ids.length?'Wording found in '+q.matching_source_ids.map(s=>src(s)+' '+esc(answer(s).participant_id)).join(' &nbsp; '):'No verbatim match in the supplied text.')+'</div>'+(q.omitted_condition_ids.length?'<p class="explain">Check a condition outside this excerpt. '+ids(q.omitted_condition_ids)+'</p>':'')+(q.check_negation_ids.length?'<p class="explain">Check nearby negation. '+ids(q.check_negation_ids)+'</p>':'')+'</div>'});
+ const item=a.study.cases[current];
+ if(item.report_text)html+='<details class="citebox"><summary>View original · '+esc(item.origin)+'</summary><p style="white-space:pre-wrap;margin-top:8px">'+esc(item.report_text)+'</p></details>';
+ if(x.related?.length)html+='<div><h3>Passages to inspect</h3><p class="small">Shared terms only. Read each answer before treating it as evidence.</p><div style="margin-top:7px">'+x.related.map(v=>'<span style="display:inline-block;margin:2px 13px 2px 0">'+src(v.source_id)+'<small>'+esc(v.shared.join(', '))+'</small></span>').join('')+'</div></div>';
+ if(x.notes.length)html+='<ul class="guide">'+x.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+ html+='<div class="notice">'+esc(x.action)+(x.views.length?' <button class="tiny plain" data-tab="1">View '+x.views.length+' design cues →</button>':'')+'</div>';
+ const f=focus(x);if(!f.size)subset='all';
+ html+='<div class="section"><div class="between"><h3>Interview answers</h3><input type="search" id="search" placeholder="Find text or source ID" aria-label="Search answers"></div><div class="filter" style="margin-top:12px">'+[['focus','Linked '+f.size],['all','All '+a.study.answers.length],['support','Support '+x.support.length],['counter','Counter '+x.counter.length]].map(([k,v])=>'<button data-sub="'+k+'" class="'+(subset===k?'active':'')+'">'+v+'</button>').join('')+'</div><div id="turns"></div></div>';
+ el('body').innerHTML=html;el('search').oninput=turns;turns()
+}
+
+function turns(){const x=r(),f=focus(x),query=el('search').value.trim().toLowerCase();
+ const rows=a.study.answers.filter(t=>(query?Object.values(t).join(' ').toLowerCase().includes(query):subset==='all'||(subset==='focus'?f.has(t.source_id):x.relations[t.source_id]===subset)));
+ document.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('active',!query&&b.dataset.sub===subset));
+ el('turns').innerHTML=rows.map(t=>{let q=x.citations.find(c=>c.matching_source_ids.includes(t.source_id)),body=esc(t.text);
+ if(q&&t.text.includes(q.quote))body=body.replace(esc(q.quote),()=>'<mark>'+esc(q.quote)+'</mark>');
+ return '<article class="turn '+(picked===t.source_id?'chosen':'')+'" id="s-'+esc(t.source_id)+'"><div class="between"><div class="flex"><span class="speaker">'+esc(t.participant_id)+'</span><span class="mono quiet">'+esc(t.source_id)+(t.origin?' · '+esc(t.origin):'')+'</span></div>'+badge(x.relations[t.source_id])+'</div><div class="question">'+esc(t.question)+'</div><blockquote>'+body+'</blockquote>'+pinControl(t)+'</article>'}).join('')||'<p class="empty">No matching answers. Search covers all supplied responses.</p>'
+}
+
+function design(x){el('body').innerHTML='<div><h3>Perspectives to check</h3><p class="guide explain">Read each cue in context. Feature status comes from the proposal. These risks are hypotheses for a usability test.</p></div>'+x.views.map(v=>'<div class="view"><div class="between"><h3>'+esc(v.view)+'</h3>'+badge(v.feature)+'</div><div>'+src(v.source_id)+'<span class="small">'+esc(v.participant_id)+' · '+esc(v.basis)+'</span></div><blockquote>“'+esc(v.quote??answer(v.source_id).text)+'”</blockquote><div class="twocol"><div class="risk"><span class="eyebrow">Potential impact</span>'+esc(v.risk)+'</div><div class="risk"><span class="eyebrow">Usability task</span>'+esc(v.test)+'</div></div></div>').join('')+(x.views.length?'':'<div class="notice">No cue was flagged. A person still needs to check for overlooked viewpoints.</div>')+x.rejected.map(v=>'<p class="danger">Excerpt excluded · '+esc(v.source_id)+' · '+esc(v.reason)+'</p>').join('')}
+
+function review(x){let d=decision(current);
+ el('body').innerHTML='<div><h3>Researcher decision</h3><p class="guide explain">Check the original answers before deciding. Your edits are kept separately from the recorded run.</p></div><div class="notice">'+esc(x.action)+'</div>'+reviewedSources(d)+(x.draft_edit?'<div class="citebox"><div class="eyebrow">Model suggestion · verify first</div><p>'+esc(x.draft_edit)+'</p></div>':'')+'<label>Disposition<select id="state">'+['Open','Keep','Revise','Remove','Follow up'].map(k=>'<option '+(d.state===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>Revised finding<textarea maxlength="2000" id="edit" placeholder="Keep the speaker, wording and conditions intact.">'+esc(d.edit)+'</textarea></label><label>Review notes<textarea maxlength="4000" id="note" placeholder="Record a source ID and what it establishes.">'+esc(d.note)+'</textarea></label><small>Changes stay in this tab until you export your review. This does not sign an attestation.</small>';
+ ['state','note','edit'].forEach(k=>el(k).oninput=()=>{decisions['row'+current]={...decision(current),state:el('state').value,edit:el('edit').value,note:el('note').value};dirty=true;if(el('filter').value==='pending'&&el('state').value!=='Open'){el('filter').value='all';detail()}rail();document.querySelector('[data-tab="2"]').textContent=decision(current).state==='Open'?'Review':'Review ✓'})
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+ if(d.row!==undefined)go(+d.row);
+ if(d.tab!==undefined){tab=+d.tab;detail()}
+ if(d.sid){picked=d.sid;subset='focus';tab=0;detail();el('s-'+picked)?.scrollIntoView({block:'center'})}
+ if(d.sub){subset=d.sub;picked='';el('search').value='';turns()}
+});
+el('filter').onchange=()=>go(filter()[0]?.i??0);el('choose').onchange=e=>go(+e.target.value);
+
+const annotations=['Support','Counterevidence','Qualification','Context'];
+function validNotes(notes,audit){
+ if(!notes||typeof notes!=='object'||Array.isArray(notes))return false;
+ return Object.entries(notes).every(([k,v])=>{
+  if(!/^row(0|[1-9]\d*)$/.test(k)||!audit.rows[+k.slice(3)]||!v||!['Open','Keep','Revise','Remove','Follow up'].includes(v.state)||typeof v.edit!=='string'||typeof v.note!=='string'||v.edit.length>2000||v.note.length>4000)return false;
+  if(v.pins===undefined)return true;
+  return Array.isArray(v.pins)&&new Set(v.pins.map(p=>p.sid)).size===v.pins.length&&v.pins.every(p=>p&&annotations.includes(p.basis)&&audit.study.answers.some(t=>t.source_id===p.sid))
+ })
+}
+function annotate(sid,basis){
+ if(!answer(sid)||basis&&!annotations.includes(basis))return;
+ const prior=decision(current),pins=(prior.pins||[]).filter(p=>p.sid!==sid);
+ if(basis)pins.push({sid,basis});
+ decisions['row'+current]={...prior,pins};dirty=true;
+ const label=document.querySelector('[data-tab="2"]');
+ if(label)label.textContent='Review'+(prior.state==='Open'?'':' ✓')+(pins.length?' · '+pins.length:'')
+}
+document.addEventListener('change',e=>{
+ if(e.target.dataset.pin)annotate(e.target.dataset.pin,e.target.value)
+});
+function pinControl(t){
+ const basis=decision(current).pins?.find(p=>p.sid===t.source_id)?.basis;
+ return '<label class="reviewLink">Your evidence <select aria-label="Your evidence for '+esc(t.source_id)+'" data-pin="'+esc(t.source_id)+'"><option value="">Add to review…</option>'+annotations.map(z=>'<option '+(basis===z?'selected':'')+'>'+z+'</option>').join('')+'</select></label>'
+}
+function reviewedSources(d){
+ if(!d.pins?.length)return '<small>To attach an answer, choose its role under Your evidence in the Evidence tab.</small>';
+ return '<section class="citebox"><h3>Evidence you selected</h3>'+d.pins.map(p=>'<p class="explain">'+src(p.sid)+esc(p.basis)+' · '+esc(answer(p.sid).participant_id)+'</p><blockquote>'+esc(answer(p.sid).text)+'</blockquote>').join('')+'</section>'
+}
+function brief(){
+ const mark=t=>'<p>'+esc(t)+'</p>';
+ const body=a.rows.map((x,i)=>{
+  const d=decision(i);
+  let evidence=(d.pins||[]).map(p=>{
+   const t=answer(p.sid);
+   return '<blockquote><small>'+esc(p.basis)+' · '+esc(t.participant_id)+' · '+esc(t.source_id)+' · '+esc(t.origin||t.question)+'</small>'+mark(t.text)+'</blockquote>'
+  }).join('');
+  return '<article><small>'+esc(x.case_id)+' &nbsp; / &nbsp; '+esc(d.state)+'</small><h2>'+esc(x.finding)+'</h2><div class="verdict">'+esc(words[x.verdict])+' &nbsp; · &nbsp; '+esc(words[x.citation])+'</div>'+
+    (d.edit?'<h3>Researcher rewrite</h3>'+mark(d.edit):'')+(d.note?'<h3>Reviewer notes</h3>'+mark(d.note):'')+
+    (evidence?'<h3>Evidence selected by reviewer</h3>'+evidence:'<p class="muted">No source selected by the reviewer.</p>')+
+    '<h3>Checks to revisit</h3>'+x.notes.map(mark).join('')+mark(x.action)+x.citations.map(q=>mark('Quoted as '+q.participant_id+' · '+words[q.status]+' · '+(q.matching_source_ids.join(', ')||'No match'))).join('')+
+    x.views.map(v=>'<h3>'+esc(v.view)+' · '+esc(v.source_id)+'</h3>'+mark(v.risk)+mark('Try this task — '+v.test)).join('')+'</article>'
+ }).join('');
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>Research review · '+esc(a.study.title)+'</title><style>body{margin:3em auto;padding:0 6%;max-width:820px;font:16px/1.5 -apple-system,system-ui,sans-serif;color:#183834;overflow-wrap:anywhere}p,blockquote,h2{white-space:pre-wrap}p{margin:.45em 0}h1,h2{letter-spacing:-.035em;line-height:1.22;margin:.45em 0}h3{margin:1.2em 0 0;font-size:1em}.muted,footer{color:#546361;font-size:.9em}article{border-top:1px solid #aac5bf;padding:2em 0;margin-top:1em}small{color:#006960;font-weight:650}.verdict{color:#0d685c;font-weight:600}blockquote{border-left:3px solid #0b7166;margin:1em 0;padding:.6em 1em;background:#edf7f2}footer{margin:2em 0}@media print{body{margin:0;font-size:11pt}h2,h3,small{break-after:avoid}blockquote,article{break-inside:avoid}}</style><body><small>UX RESEARCH &nbsp; / &nbsp; EVIDENCE REVIEW</small><h1>'+esc(a.study.title)+'</h1>'+mark((privateStudy()?'De-identified study':'Fictional study')+' · '+words[a.mode]+' · '+count()+' of '+a.rows.length+' reviewed · '+a.checked+' answer–finding pairs')+
+ '<p class="muted">This brief includes reviewer-selected excerpts only. Checks describe the original claims. Rewrites require a separate check. Risks are hypotheses. Keep this file private.</p>'+body+'<footer>'+esc(a.time_utc)+' · '+esc(a.audit_file)+'<br>Study digest · '+esc(a.study_sha256)+'</footer></body></html>'
+}
+el('savebrief').onclick=()=>{download('insight-brief-'+a.study_sha256.slice(0,10)+'.html',brief(),'text/html');el('savebox').close()};
+
+function download(name,data,mime='application/json'){const u=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data)],{type:mime+';charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+el('audit').onclick=()=>download(privateStudy()?'local-study-'+a.study_sha256.slice(0,10)+'.json':a.audit_file,a);
+el('studyfile').onclick=()=>download(privateStudy()?'local-study.json':'synthetic-study.json',a.study);
+el('export').onclick=()=>{el('summary').textContent=count()+' of '+a.rows.length+' findings reviewed. '+(privateStudy()?'Briefs, Markdown and workspace files can include interview text. Store them privately. ':'')+(token?'Save a full workspace to reopen your study and notes from Home.':'');el('savebox').showModal()};
+el('closereview').onclick=()=>el('savebox').close();
+el('savejson').onclick=()=>{download('insight-notes-'+a.study_sha256.slice(0,10)+'.json',{schema:'review.v1',study:a.study_sha256,results:a.rows_sha256,decisions});dirty=false;el('savebox').close()};
+const md=s=>String(s||'').replace(/([\\<>\[\]*_#~|!])/g,'\\$1').replace(/\x60/g,'\\'+String.fromCharCode(96)).replace(/\r?\n/g,' ');
+el('savemd').onclick=()=>{
+ let out=['# '+md(a.study.title),dataLabel()+' · '+words[a.mode]+' · Human review required',count()+' of '+a.rows.length+' reviewed · '+a.checked+' source checks',md(a.audit_file)+' · '+a.time_utc,'This handoff records suggested changes separately. Uncited does not imply disagreement. Potential impact is hypothetical.'];
+ a.rows.forEach((x,i)=>{const d=decision(i);out.push('## '+md(x.case_id)+' · '+md(x.finding),'**'+words[x.verdict]+'** · '+words[x.citation]+' · '+x.cited.length+'/'+x.speakers.length+' speakers cited',...x.citations.map(q=>'Quote as '+md(q.participant_id)+' · “'+md(q.quote)+'” · '+words[q.status]+' · '+q.matching_source_ids.map(md).join(', ')),md(a.study.cases[i].origin),md(a.study.cases[i].report_text),...x.notes.map(md),md(x.action),...x.views.map(v=>'**'+md(v.view)+'** ('+md(v.source_id)+', '+words[v.feature]+') · '+md(v.risk)+' '+md(v.test)),'**Researcher** · '+d.state,md(d.edit),md(d.note),...(d.pins||[]).map(p=>'Reviewer link · '+md(p.sid)+' · '+md(p.basis)),'### Source ledger',...a.study.answers.map(t=>'- '+md(t.source_id)+' · '+md(t.participant_id)+' · '+md(t.origin)+' · '+md(t.question)+' · '+words[x.relations[t.source_id]]+' · '+md(t.text)))});
+ download('insight-review-'+a.study_sha256.slice(0,10)+'.md',out.filter(Boolean).join('\n\n'),'text/markdown');el('savebox').close()
+};
+el('restore').onclick=()=>el('restorefile').click();el('restorefile').onchange=async e=>{
+ try{const file=e.target.files[0];if(!file||file.size>5000000)throw Error();const b=JSON.parse(await file.text());
+ if(b.schema!=='review.v1'||b.study!==a.study_sha256||b.results!==a.rows_sha256||typeof b.decisions!=='object'||Array.isArray(b.decisions))throw Error();
+ if(!validNotes(b.decisions,a))throw Error();
+ if(dirty&&!confirm('Replace your unsaved notes with this review?'))return;
+ decisions=b.decisions;dirty=false;el('filter').value='all';go(0,2);toast('Review loaded.')
+ }catch{toast('Choose a review JSON from these exact results.')}finally{e.target.value=''}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+const topics={schedule:'Schedule fit',transit:'Public transit',access:'Venue accessibility',privacy:'Privacy controls',location:'Location sharing',browse:'Independent browsing',price:'Price and fees',alerts:'Notification choice',optout:'Opt-in and opt-out',personal:'Personalization',language:'Language choice',offline:'Offline access'};
+const blankAnswer=i=>({source_id:'S'+i,participant_id:'P'+i,question:'Interview',text:''}),blankCase=i=>({case_id:'F'+i,finding:'',claimed_citations:[]});
+
+function error(t=''){el('error').hidden=!t;el('error').textContent=t}
+
+function reset(d){
+ const local=d.data_type==='deidentified';
+ el('editorOptions').hidden=local;
+ el('privacyNote').textContent=local?'De-identified study. Edits and checks stay in this session. Save your work before closing.':'Use fictional material here. Reports and logs are saved under data/private/insights.';
+ el('engine').value='offline';el('engine').hidden=local;el('consent').hidden=true;
+ el('rawbox').hidden=true;el('run').disabled=false;draft=copyObject(d);editorTab=0;el('agree').checked=false;error();form()}
+
+function field(label,obj,key,area=false,wide=false){let f=document.createElement('label');f.textContent=label;if(wide)f.className='long';let input=document.createElement(area?'textarea':'input');input.value=obj[key]||'';input.oninput=()=>{obj[key]=input.value;if(previewing)window.refreshCount();el('agree').checked=false};f.append(input);return f}
+
+function group(cls='stack'){let d=document.createElement('div');d.className=cls;return d}
+
+function button(title,action,cls='tiny'){let b=document.createElement('button');b.className=cls;b.textContent=title;b.onclick=action;return b}
+
+function remove(list,i){return button('Remove',()=>{list.splice(i,1);form()},'tiny danger')}
+
+function form(){
+ const nav=el(previewing?'previewNav':'editnav'),host=el(previewing?'previewForm':'form');
+ if(previewing)window.refreshCount();nav.replaceChildren();host.replaceChildren();el('agree').checked=false;
+ ['Answers · '+draft.answers.length,'Findings · '+draft.cases.length,'Design features'].forEach((t,i)=>nav.append(button(t,()=>{editorTab=i;form()},editorTab===i?'active':'')));
+ host.append(field('Study title',draft,'title'));
+ if(editorTab===0){
+ draft.answers.forEach((t,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Source ID',t,'source_id'),field('Participant',t,'participant_id'),field('Question',t,'question',false,true),remove(draft.answers,i));if(t.origin){let hint=group('small');hint.textContent=t.origin;box.append(hint)}box.append(row,field('Answer',t,'text',true));host.append(box)});
+ host.append(button('+ Add answer',()=>{let n=1;while(draft.answers.some(x=>x.source_id==='S'+n))n++;draft.answers.push(blankAnswer(n));form();host.lastChild.scrollIntoView({block:'center'})},''))
+ }else if(editorTab===1){
+ draft.cases.forEach((c,i)=>{let box=group('editrow'),row=group('fieldrow');row.append(field('Finding ID',c,'case_id'),field('Claim to check',c,'finding',true,true),remove(draft.cases,i));
+ if(c.report_text){let original=document.createElement('details'),title=document.createElement('summary'),text=document.createElement('p');title.textContent=c.origin+' · Compare original';text.textContent=c.report_text;original.className='small';original.append(title,text);box.append(original)}
+ box.append(row);
+ c.claimed_citations.forEach((q,j)=>{let row=group('fieldrow');row.append(field('Attributed to',q,'participant_id'),field('Source ID (optional)',q,'source_id'),field('Verbatim quote',q,'quote',true,true),remove(c.claimed_citations,j));box.append(row)});
+ box.append(button('+ Add quotation',()=>{c.claimed_citations.push({participant_id:'',quote:''});form()}));host.append(box)});
+ host.append(button('+ Add finding',()=>{let n=1;while(draft.cases.some(x=>x.case_id==='F'+n))n++;draft.cases.push(blankCase(n));form();host.lastChild.scrollIntoView({block:'center'})},''))
+ }else{let g=group('twocol');for(let [k,name] of Object.entries(topics)){let f=document.createElement('label');f.textContent=name;let sel=document.createElement('select');for(let key of ['unknown','included','missing']){let o=new Option(words[key],key);sel.add(o)}sel.value=draft.design[k]||'unknown';sel.onchange=()=>draft.design[k]=sel.value;f.append(sel);g.append(f)}host.append(g)}
+}
+function fromText(text,claims){
+ const lines=s=>s.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const answers=[],cases=[];let question='Interview';
+ for(const line of lines(text)){
+  const m=line.match(/^([a-zA-Z0-9][a-zA-Z0-9_.-]{0,47})\s*[:：]\s*(.+)$/);
+  if(!m)throw Error('Each answer needs an ID and a colon. Example: P01: I want captions.');
+  if(m[1].toUpperCase()==='Q'){
+   if(question!=='Interview'&&(!answers.length||answers.at(-1).question!==question))throw Error('Add an answer after each question.');
+   question=m[2].trim();continue
+  }
+  answers.push({source_id:'S'+(answers.length+1),participant_id:m[1],question,text:m[2].trim()})
+ }
+ if(!answers.length||answers.at(-1).question!==question)throw Error('Add answers to the interview.');
+ for(const finding of lines(claims)){
+  const c=blankCase(cases.length+1);c.finding=finding;
+  const m=finding.match(/^([\w.-]+) (?:said|stated|reported|wrote)\s*[:,]?\s*["“](.+)["”][.!]?$/i);
+  if(m)c.claimed_citations.push({participant_id:m[1],quote:m[2]});
+  cases.push(c)
+ }
+ if(!cases.length)throw Error('Add at least one finding.');
+ return {title:'New synthetic study',data_type:'synthetic',answers,cases,design:{}}
+}
+
+if(token){
+ const dlg=el('editor');el('input').hidden=false;
+ el('replay').onclick=async()=>{
+  if(busy||dirty&&!confirm('Replace this review and its unsaved notes?'))return;
+  busy=true;el('replay').disabled=true;el('input').disabled=true;
+  try{
+   const load=await fetch('/inputs');if(!load.ok)throw Error();
+   const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({data:await load.json(),mode:'saved',consent:false})});
+   const body=await res.json();if(!res.ok){toast('Replay stopped. '+body.error);return}
+   a=body.audit;decisions={};dirty=false;current=startIndex(a);tab=0;picked='';subset='focus';el('filter').value='all';draw();scrollTo(0,0);toast('Replayed the recorded comparison. No new model call.')
+  }catch{toast('Replay failed. Check the local server and original audits.')}
+  finally{busy=false;el('replay').disabled=false;el('input').disabled=false}
+ };
+
+ el('input').onclick=()=>{reset(a.study);el('engine').value='offline';el('consent').hidden=true;dlg.showModal();dlg.scrollTop=0};
+ el('close').onclick=()=>dlg.close();dlg.oncancel=e=>{if(busy)e.preventDefault()};
+ el('paste').onclick=()=>{el('rawbox').hidden=false;el('run').disabled=true;el('agree').checked=false;error();el('rawanswers').focus()};
+ el('cancelpaste').onclick=()=>{el('rawbox').hidden=true;el('run').disabled=false;error()};
+ el('convert').onclick=()=>{
+  try{const parsed=fromText(el('rawanswers').value,el('rawclaims').value);
+   reset(parsed);el('rawanswers').value='';el('rawclaims').value='';
+   el('engine').value='offline';el('consent').hidden=true;dlg.scrollTop=0;
+  }catch(e){error(e.message)}
+ };
+ el('blank').onclick=()=>reset({title:'New synthetic study',data_type:'synthetic',answers:[blankAnswer(1)],cases:[blankCase(1)],design:{}});
+ el('demo').onclick=async()=>{try{if(boot)return reset(boot.study);const res=await fetch('/pilot');if(!res.ok)throw Error();reset(await res.json())}catch{error('Could not load the pilot.')}};
+ el('bench').onclick=async()=>{try{let res=await fetch('/inputs');if(!res.ok)throw Error();reset(await res.json())}catch{error('Unable to load frozen inputs. Check the local server and input hashes.')}};
+ el('import').onclick=()=>el('openfile').click();
+ el('openfile').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>750000)throw Error();const res=await fetch('/import',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:await f.text()});
+ const b=await res.json();if(!res.ok){error(b.error);return}reset(b)}catch{error('Choose a valid study JSON smaller than 750 KB.')}finally{e.target.value=''}};
+ el('engine').onchange=()=>{el('consent').hidden=el('engine').value==='offline';el('agree').checked=false};
+ el('run').onclick=async()=>{
+ if(busy)return;
+ if(!el('rawbox').hidden)return;
+ const mode=el('engine').value;
+ if(mode==='live'&&!el('agree').checked){error('Confirm one Claude Code batch before continuing.');return}
+ if(dirty&&!confirm('Replace this review and its unsaved notes?'))return;
+ const d=copyObject(draft);for(let c of d.cases)for(let q of c.claimed_citations)if(!q.source_id?.trim())delete q.source_id;
+ busy=true;error();dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=true);el('run').textContent='Checking every answer…';
+ try{const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify({data:d,mode,consent:el('agree').checked})});const body=await res.json();
+ if(!res.ok){error('Stopped. '+body.error+' Previous results are unchanged.');return}
+ a=body.audit;decisions={};dirty=false;current=0;tab=0;picked='';subset='focus';el('filter').value='all';dlg.close();draw();el('list').scrollTop=0;scrollTo(0,0);toast(body.folder?'Report saved in '+body.folder:'Complete. Your review stays in this session.')
+ }catch{error('Connection lost. Check the local server and run log before retrying.')}
+ finally{busy=false;dlg.querySelectorAll('button,select,input,textarea').forEach(b=>b.disabled=false);el('run').textContent='Run all checks →';el('agree').checked=false}
+ }
+}
+if(a)draw();
+</script></body></html>

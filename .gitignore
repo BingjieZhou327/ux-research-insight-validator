@@ -8,3 +8,11 @@ venv/
 data/private/
 *.key
 *.pem
+tonightly-review-*.json
+tonightly-review*.md
+synthetic-study*.json
+insight-workspace*.json
+insight-notes*.json
+insight-brief*.html
+insight-review*.md
+local-study*.json

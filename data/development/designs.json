@@ -1,0 +1,28 @@
+{
+  "dataset_id": "tonightly_pilot_dev",
+  "question_id": "Q1",
+  "scenario": "Both proposals use personalized event recommendations.",
+  "provenance": "AI-proposed fictional design options and review criteria for the synthetic pilot. Impacts are hypotheses pending user research.",
+  "draft_ids": ["clipped", "restored"],
+  "rules": {
+    "independent_browsing": {
+      "feature": "manual_browsing",
+      "hypothesis": "A recommendations-only feed could make it harder to explore events independently.",
+      "usability_task": "Find an event without using the recommended list."
+    },
+    "privacy_condition": {
+      "feature": "privacy_controls",
+      "hypothesis": "Someone who needs control over their data may decline personalization.",
+      "usability_task": "Before using recommendations, change which personal data the app can use."
+    },
+    "price_priority": {
+      "feature": "budget_filter",
+      "hypothesis": "People with a spending limit may have to open several events to find an affordable one.",
+      "usability_task": "Find an event within your budget and verify the total price."
+    }
+  },
+  "proposals": {
+    "A": {"manual_browsing": true, "privacy_controls": false, "budget_filter": true},
+    "B": {"manual_browsing": true, "privacy_controls": true, "budget_filter": true}
+  }
+}
