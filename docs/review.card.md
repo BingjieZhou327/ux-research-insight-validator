@@ -107,3 +107,9 @@ relation blocks a verdict and changing a prediction blocks scoring.
 Then examine the deliberate wrong-speaker simulation. A plausible but
 incorrect relation may survive the format checks. Read the cited speaker's
 words and flag any conflict before making a design decision.
+
+Before sharing, inspect the index and run `python3 -m scripts.evidence_gate`
+offline. Compare the new gate audit's evidence.views with VERIFIED_DATA.md.
+Resolve a privacy warning locally. A failed replay blocks release. A clean
+scan can still miss personal details. Read the proposed statement and
+review the source excerpts before supplying your own signature.

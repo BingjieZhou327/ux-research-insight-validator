@@ -241,3 +241,15 @@ keeps all IDs valid but deliberately treats another speaker's words as
 support for a verbatim attribution. The procedure leaves the live record
 intact. Read the honest-run audit for the observed behavior. No resulting
 simulation is a model error observed in the original comparison.
+
+## 2026-12-17 — Distinguish a complete response from a credible interpretation
+
+The recorded T05 injection kept every source ID and changed one relation.
+The software returned supported together with wrong_participant. That
+combination came from a controlled mutation, separate from the original
+model reply. Reviewing the source and its speaker remains a human task.
+
+ChatGPT helped draft the data boundary table and the offline privacy and
+consistency checks. The checks compare the staged files with the working
+copies and replay the original comparison. They cannot establish that a
+human reviewed the claims. Signature fields are reserved for the student.

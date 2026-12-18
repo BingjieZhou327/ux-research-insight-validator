@@ -143,3 +143,10 @@ a clean source check and score replay. Stop if either structural fault
 passes or if the inputs do not match. Record the complete but semantically
 false relation separately as a limitation. Never score simulated faults,
 approve human review or replace the first pair.
+
+Before release, read VERIFIED_DATA.md and inspect the staged file list.
+Run `python3 -m scripts.evidence_gate` with a full checkout, matching index
+and working files. Inspect the new gate audit and RUN_LOG.md. Stop before
+release on a privacy hit, altered evidence or missing human review. Keep
+sensitive details out of logs. Never select a signature, mark a review box
+or infer student approval from an automated result.

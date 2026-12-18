@@ -1,5 +1,11 @@
 # UX Research Insight Validator
 
+## Evidence for the first paired run
+
+Read the [verified-data attestation](VERIFIED_DATA.md), [recorded terminal output](reports/paired-terminal.txt)
+and [run log](RUN_LOG.md). The reference decision for T05 changes the
+ordering. Inspect the sensitivity report before interpreting the comparison.
+
 ## What it checks
 
 The validator traces claims about event discovery to fictional Tonightly interviews. It checks who was cited, which selected passages survived editing and whether a proposed design addresses the conditions in those passages.
@@ -79,7 +85,7 @@ generalization. Check source IDs and meanings by hand before using a result.
 
 Compare the **Clipped** and **Restored** drafts for P04. A baseline that only counts cited speakers gives 5/5 for both. The excerpt check gives 2/3 and 3/3 because only the latter quote retains the privacy condition from `D-P04-Q1`. Hold the draft fixed and switch A to B to see which proposal lists privacy controls. In **Universal**, P01 is the only cited speaker. The four others need citations before a reviewer can check whether everyone agreed.
 
-These are controlled development examples. Trace each count to `drafts` and `sources` in the run's JSON. The integration tests also change one speaker ID and check that the run stops before producing a design review. The formal evaluation and independent human judgments are pending.
+These are controlled development examples. Trace each count to `drafts` and `sources` in the run's JSON. The integration tests also change one speaker ID and check that the run stops before producing a design review. The separate frozen comparison is documented in [the verified-data attestation](VERIFIED_DATA.md). Independent review remains unavailable.
 
 ## Why the checks are separate
 
