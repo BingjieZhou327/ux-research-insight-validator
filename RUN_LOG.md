@@ -295,3 +295,104 @@ LIMIT | a complete response can still misread the speaker
 Human review and signature are separate. No signature issued.
 Audit: reports/gate-20261218T011423183463Z.json
 ```
+
+## 2026-12-18T06:17:22.893280+00:00 — Insight review
+
+Command: python3 -m scripts.insight
+
+    offline | synthetic | 5 findings | 40/40 links checked
+    F01 | contradicted | exact_match | 3 review cues
+    F02 | insufficient_evidence | exact_match | 1 review cues
+    F03 | insufficient_evidence | exact_match | 0 review cues
+    F04 | insufficient_evidence | wrong_participant | 0 review cues
+    F05 | supported | exact_match | 0 review cues
+    Audit: reports/insight-20261218T061722893280Z.json
+    Report: reports/insight-20261218T061722893280Z.html
+
+## 2026-12-18T06:17:22.938915+00:00 — Insight review
+
+Command: python3 -m scripts.insight --benchmark
+
+    offline | synthetic | 12 findings | 180/180 links checked
+    T01 | insufficient_evidence | not_applicable | 0 review cues
+    T02 | contradicted | not_applicable | 5 review cues
+    T03 | insufficient_evidence | not_applicable | 2 review cues
+    T04 | supported | exact_match | 0 review cues
+    T05 | insufficient_evidence | wrong_participant | 0 review cues
+    T06 | insufficient_evidence | not_applicable | 2 review cues
+    T07 | insufficient_evidence | not_applicable | 0 review cues
+    T08 | contradicted | not_found | 0 review cues
+    T09 | insufficient_evidence | not_applicable | 0 review cues
+    T10 | supported | not_applicable | 0 review cues
+    T11 | contradicted | not_applicable | 3 review cues
+    T12 | insufficient_evidence | exact_match | 0 review cues
+    Audit: reports/insight-20261218T061722938915Z.json
+    Report: reports/insight-20261218T061722938915Z.html
+
+## 2026-12-18T06:17:22.995580+00:00 — Insight review
+
+Command: python3 -m scripts.insight --saved
+
+    saved | synthetic | 12 findings | 180/180 links checked
+    T01 | supported | not_applicable | 0 review cues
+    T02 | contradicted | not_applicable | 5 review cues
+    T03 | insufficient_evidence | not_applicable | 2 review cues
+    T04 | supported | exact_match | 0 review cues
+    T05 | insufficient_evidence | wrong_participant | 0 review cues
+    T06 | insufficient_evidence | not_applicable | 2 review cues
+    T07 | supported | not_applicable | 0 review cues
+    T08 | contradicted | not_found | 0 review cues
+    T09 | insufficient_evidence | not_applicable | 0 review cues
+    T10 | supported | not_applicable | 0 review cues
+    T11 | contradicted | not_applicable | 3 review cues
+    T12 | insufficient_evidence | exact_match | 0 review cues
+    Audit: reports/insight-20261218T061722995580Z.json
+    Report: reports/insight-20261218T061722995580Z.html
+
+## 2026-12-18T06:17:23.060178+00:00 — Insight review
+
+Command: python3 -m scripts.insight_eval
+
+    Supplemental | synthetic | post-hoc | frozen v2 agreement
+    Run 1 | local_rules | verdict 10/12 | quoted 4/4 | omission cues 3/3
+    Verdict misses | T01, T07
+    T11 | E-P02-Q2 | schedule fit | found
+    T11 | E-P03-Q2 | public transit access | found
+    T11 | E-P04-Q2 | venue accessibility | found
+    SIMULATION ONLY | T05 | supported -> insufficient_evidence | wrong_participant
+    Coverage measures returned rows. Inspect meaning by hand.
+    Audit: reports/supplement-20261218T061723060178Z.json
+
+## 2026-12-18T06:17:23.092945+00:00 — Insight review
+
+Command: python3 -m scripts.insight_check
+
+    PASS | limited privacy pattern screen | 107 files
+    PASS | frozen data hashes, missing answer and false attribution controls
+    PASS | Ran 155 tests in 1.264s
+    PASS | offline | 40/40 links | JSON and HTML replay | insight-20261218T061722893280Z.json
+    PASS | offline | 180/180 links | JSON and HTML replay | insight-20261218T061722938915Z.json
+    PASS | saved | 180/180 links | JSON and HTML replay | insight-20261218T061722995580Z.json
+    Supplemental | synthetic | post-hoc | frozen v2 agreement
+    Run 1 | local_rules | verdict 10/12 | quoted 4/4 | omission cues 3/3
+    Verdict misses | T01, T07
+    T11 | E-P02-Q2 | schedule fit | found
+    T11 | E-P03-Q2 | public transit access | found
+    T11 | E-P04-Q2 | venue accessibility | found
+    SIMULATION ONLY | T05 | supported -> insufficient_evidence | wrong_participant
+    Coverage measures returned rows. Inspect meaning by hand.
+    Audit: reports/supplement-20261218T061723060178Z.json
+    PASS | offline checks finished | no model, signature or publication
+    Audit: reports/workbench-check-20261218T061723092945Z.json
+
+## 2026-12-18T06:17:25.141332+00:00 — Pre-publication evidence checks
+
+Command: `python3 -m scripts.evidence_gate`
+
+```text
+PASS | privacy patterns | index, tracked files and HEAD history
+PASS | honesty checks | replay, scores, source links and simulated faults
+LIMIT | a complete response can still misread the speaker
+Human review and signature are separate. No signature issued.
+Audit: reports/gate-20261218T061725141332Z.json
+```
